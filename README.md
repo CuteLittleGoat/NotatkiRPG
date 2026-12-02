@@ -397,12 +397,16 @@ Przyjęte na tym etapie — każdą można zmienić:
    Wersja 3 dodała widoczność zakładek (`zakladki`) i zablokowała usunięte zakładki
    Postęp i Powiązania; wersja 4 — widoczność kampanii (`widoczna` w `kampanie/{id}`);
    wersja 5 — zasłanianie i odkrywanie miejsc (`elementyWidoczne` w ustawieniach).
-3. **Mapy:** dwie zakładki — **Okolice** (panel A rysunku; domyślnie widoczna) i
-   **Kopiec** (panel B; domyślnie ukryta). Przekrój (panel C) pominięty — to materiał MG.
-   Każda mapa to osobny plik SVG (zamiast jednego pliku z widokami), bo admin może
+3. **Mapy:** (od 2026-12-02, Twoja prośba) sześć zakładek w kolejności: **Okolice
+   Iliac**, **Miasto Iliac**, **Herb Daggerfall**, **Herb Sentinel**, **Herb Wayrest**,
+   **Herb Scorii** — wszystkie domyślnie widoczne; każda z osobnego rysunku. Dawny
+   rysunek z panelami i mapy „Okolice” i „Kopiec” usunięte (notatki do nich były
+   testowe). Każda mapa to osobny plik SVG (zamiast jednego pliku z widokami), bo admin może
    ukryć zakładkę, a z jednego pliku dałoby się podejrzeć ukrytą część przez oddalenie.
-4. **Miejsca na start:** 23 miejsca z polecenia + `kopiec-iliac` (doszło w nowym
-   rysunku). Część domyślnie dostępna, część czeka na zaznaczenie przez admina —
+4. **Miejsca na start:** miejsca z nowych rysunków (Twoje decyzje z 2026-12-02): dawne
+   miejsca zachowały ustawienia, nowe miejsca na Okolicach i w Mieście są od razu
+   klikalne, a 25 punktów na każdym herbie to miejsca do odkrycia (zasłonięte; po
+   odkryciu od razu klikalne). Część dawnych miejsc czeka na zaznaczenie przez admina —
    lista w [`kampanie/Iliac/README.md`](kampanie/Iliac/README.md).
 5. **Miejsce niedostępne** wygląda jak tło mapy dla graczy: bez narożników,
    podświetlenia, podpowiedzi i bez reakcji na kliknięcie. Podpisy narysowane na
@@ -489,8 +493,8 @@ Przyjęte na tym etapie — każdą można zmienić:
     każdym miejscu pola 👁 „widoczne” i ◈ „klikalne” (◈ nieaktywne bez 👁); odkrycie z
     potwierdzeniem, zasłonięcie odznacza ◈; przyciski zbiorcze nigdy nie odkrywają;
     gracze dostają napis „Nowe odkrycie…”, a miejsce mruga kilka sekund; znacznik
-    rysunku `data-nalezy-do`. Mapy Iliac bez zmian (będą rysowane od nowa według
-    nowych zasad). Zasady rysowania i przykłady: folder `Template/`.
+    rysunku `data-nalezy-do`. Mapy Iliac narysowano od nowa według nowych zasad
+    (decyzja 3). Zasady rysowania i przykłady: folder `Template/`.
 26. **Folder `Template/`** (Twoja prośba): specyfikacja rysunku map (przeniesiona z
     katalogu głównego), kopie przykładowych rysunków, zgłoszenia problemów
     (`Template/Problemy/`) i dziennik zmian (`Template/Changelog.md`) — do przekazania

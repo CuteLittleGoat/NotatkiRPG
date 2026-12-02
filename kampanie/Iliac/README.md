@@ -6,14 +6,17 @@ Ogólne zasady (konwencja rysunku, nowa wersja mapy, pola manifestu):
 
 ## Pliki
 
+Każda mapa ma **osobny rysunek** (jak w kampanii Wzór).
+
 | Plik | Co to jest |
 |---|---|
 | `kampania.json` | manifest: mapy, miejsca, opisy, ustawienia domyślne |
-| `mapa_okolice.svg` | mapa „Okolice” dla graczy (Data-Slate) — wygenerowana skryptem |
-| `mapa_kopiec.svg` | mapa „Kopiec” dla graczy (Data-Slate) — wygenerowana skryptem |
-| `Rysunki_kopca_Iliac.svg` | **rysunek od MG ze znacznikami — spoilery**; źródło dla skryptu, aplikacja go nie wczytuje |
-| `Rysunki_kopca_Iliac_gracze.svg` | wersja dla graczy w stylu pergaminu (od MG); aplikacja jej nie używa |
+| `Rysunek_Iliac_okolice.svg` | **rysunek od MG ze znacznikami — spoilery**; źródło mapy „Okolice Iliac” |
+| `Rysunek_Iliac_przekroj_poziomy.svg` | **rysunek od MG ze znacznikami — spoilery**; źródło mapy „Miasto Iliac” (przekrój poziomy miasta) |
+| `Herb_rodu_Daggerfall.svg`, `Herb_rodu_Sentinel.svg`, `Herb_rodu_Wayrest.svg`, `Herb_Scorii.svg` | rysunki herbów ze znacznikami — po 25 punktów do odkrycia (siatka 5 × 5); źródła map z herbami |
+| `mapa_okolice.svg`, `mapa_miasto.svg`, `mapa_herb-daggerfall.svg`, `mapa_herb-sentinel.svg`, `mapa_herb-wayrest.svg`, `mapa_herb-scorii.svg` | mapy dla graczy (Data-Slate) — **robi je skrypt**, nie edytuj ręcznie |
 
+Aplikacja nie wczytuje rysunków od MG ani rysunków herbów — tylko pliki `mapa_*.svg`.
 Mapy odtwarza polecenie (z katalogu głównego repozytorium):
 
 ```bash
@@ -22,25 +25,35 @@ python3 narzedzia/przygotuj_mape.py kampanie/Iliac
 
 ## Mapy (zakładki)
 
-| Zakładka | Fragment rysunku (`obszar`) | Na start dla graczy |
-|---|---|---|
-| **Okolice** (`okolice`) | panel A — `20 84 1160 740` | widoczna |
-| **Kopiec** (`kopiec`) | panel B — `20 844 1160 810` | **ukryta** (odsłania admin) |
+W tej kolejności w aplikacji:
 
-Panel C rysunku (przekrój) nie jest używany — w obecnej postaci to materiał MG.
+| Zakładka | Rysunek (`obszar`) | Na start dla graczy |
+|---|---|---|
+| **Okolice Iliac** (`okolice`) | `Rysunek_Iliac_okolice.svg` — `0 0 1600 1100` | widoczna |
+| **Miasto Iliac** (`miasto`) | `Rysunek_Iliac_przekroj_poziomy.svg` — `20 20 1600 889` | widoczna |
+| **Herb Daggerfall** (`herb-daggerfall`) | `Herb_rodu_Daggerfall.svg` — `0 0 1000 1000` | widoczna |
+| **Herb Sentinel** (`herb-sentinel`) | `Herb_rodu_Sentinel.svg` — `0 0 1000 1000` | widoczna |
+| **Herb Wayrest** (`herb-wayrest`) | `Herb_rodu_Wayrest.svg` — `0 0 1000 1000` | widoczna |
+| **Herb Scorii** (`herb-scorii`) | `Herb_Scorii.svg` — `0 0 1000 1000` | widoczna |
+
+Wszystkie mapy domyślnie w kolorach oryginału; admin może zmienić kolor i ukryć
+zakładkę w aplikacji.
 
 ## Miejsca i ustawienia początkowe
 
 Admin może to zmienić w aplikacji w każdej chwili; tabela pokazuje stan, dopóki
-nic nie zmieniono (`dostepnyDomyslnie` w manifeście).
+nic nie zmieniono (`widocznyDomyslnie`, `dostepnyDomyslnie` w manifeście).
 
-| Mapa | Dostępne od początku | Czekają na zaznaczenie przez admina |
-|---|---|---|
-| Okolice | `kopiec-iliac`, `ocean-sciekow`, `droga-wybrzeza`, `trakt` | `kanion-gorniczy`, `szkielet-karnozaura`, `brassyl` |
-| Kopiec | `zatoka`, `iglica-daggerfall`, `dzielnica-smoka`, `iglica-sentinel`, `iglica-wayrest`, `port-sw-betony`, `iglica-cumownicza`, `szprychy`, `wieza-chlodnicy` | `wrothgar`, `balfiera`, `hala-cryngaine`, `reich-gradkeep`, `menevia`, `cybiades`, `woodborne-hall`, `orsinium` |
+| Mapa | Klikalne od początku | Widoczne, czekają na zaznaczenie ◈ przez admina | Do odkrycia (zasłonięte, admin odkrywa 👁) |
+|---|---|---|---|
+| Okolice Iliac | `kopiec-iliac`, `ocean-sciekow`, `droga-wybrzeza`, `trakt`, `rowniny-alkaliczne`, `ruchome-piaski`, `upadle-miasto`, `dzielnica-polnocny-brzeg`, `dzielnica-poludniowy-wschod`, `ruina-stacji-wybrzeze`, `stacja-przekaznikowa-wschod` | `brassyl` | — |
+| Miasto Iliac | `zatoka`, `iglica-daggerfall`, `dzielnica-smoka`, `iglica-sentinel`, `iglica-wayrest`, `port-sw-betony`, `iglica-cumownicza`, `szprychy`, `wieza-chlodnicy`, `promy`, `magistrale`, `smoczy-ogon`, `ujecia-wody`, `wieza-wschodnia`, `trakt-miasto`, `droga-wybrzeza-port` | `wrothgar`, `balfiera`, `hala-cryngaine`, `reich-gradkeep`, `menevia`, `cybiades`, `woodborne-hall`, `orsinium` | — |
+| Herby (każdy z czterech) | — | — | 25 punktów: `daggerfall-punkt-01` … `-25`, `sentinel-punkt-…`, `wayrest-punkt-…`, `scoria-punkt-…` — po odkryciu od razu klikalne |
 
-Miejsce `kopiec-iliac` doszło w rysunku ze znacznikami (nie było go na liście w
-poleceniu). W karcie tego miejsca jest przycisk „Otwórz mapę: Kopiec”, gdy
-zakładka Kopiec jest dostępna.
+W karcie miejsca `kopiec-iliac` jest przycisk „Otwórz mapę: Miasto Iliac”.
+
+Wersja map z 2026-12-02 zastąpiła wcześniejszy rysunek z panelami
+(`Rysunki_kopca_Iliac.svg`) i mapy „Okolice” i „Kopiec”. Miejsca, których nie ma na
+nowych rysunkach, usunięto z manifestu; notatki zapisane wcześniej były testowe.
 
 Opisy miejsc w manifeście są robocze i minimalne — do uzupełnienia.

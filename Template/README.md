@@ -2,8 +2,8 @@
 
 Folder dla każdego, kto **rysuje mapy** do aplikacji NotatkiRPG — człowieka albo
 agenta AI, także takiego, który nie ma dostępu do repozytorium (wystarczy przekazać mu
-pliki z tego folderu). Nowe mapy (także mapy kampanii Iliac, które będą rysowane od
-początku) przygotowuje się według tego wzoru.
+pliki z tego folderu). Nowe mapy (tak przygotowano też mapy kampanii Iliac)
+przygotowuje się według tego wzoru.
 
 ## Co tu jest
 

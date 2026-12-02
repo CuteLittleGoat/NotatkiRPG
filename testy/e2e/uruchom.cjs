@@ -38,6 +38,11 @@ const NOTATKI_STARTOWE = {
 // Rejestr kampanii w teście: prawdziwy + druga, domyślnie ukryta kampania próbna.
 const REJESTR = JSON.parse(fs.readFileSync(path.join(KORZEN, "kampanie.json"), "utf8"));
 REJESTR.kampanie.push({ id: "proba", nazwa: "Kampania próbna", folder: "kampanie/Iliac" });
+// Manifest kampanii Iliac w teście: prawdziwy, ale z zakładką „Miasto Iliac” ukrytą na start
+// (w prawdziwym manifeście wszystkie zakładki są widoczne) — test sprawdza na niej ukrywanie
+// i odsłanianie zakładek.
+const MANIFEST_ILIAC = JSON.parse(fs.readFileSync(path.join(KORZEN, "kampanie", "Iliac", "kampania.json"), "utf8"));
+MANIFEST_ILIAC.mapy.find((m) => m.id === "miasto").widocznaDomyslnie = false;
 const POLE_ILIAC = '#kampanie input[aria-label="Kampania Kopiec Iliac widoczna dla graczy"]';
 const POLE_PROBNEJ = '#kampanie input[aria-label="Kampania Kampania próbna widoczna dla graczy"]';
 
@@ -68,6 +73,7 @@ async function nowyKontekst(przegladarka, opcje = {}) {
     r.fulfill({ contentType: "text/javascript", body: fs.readFileSync(path.join(FALSZYWY, "firebase-app-check.js"), "utf8") })
   );
   await ctx.route(/\/kampanie\.json(\?.*)?$/, (r) => r.fulfill({ contentType: "application/json", body: JSON.stringify(REJESTR) }));
+  await ctx.route(/\/kampanie\/Iliac\/kampania\.json(\?.*)?$/, (r) => r.fulfill({ contentType: "application/json", body: JSON.stringify(MANIFEST_ILIAC) }));
   // Nic nie może wyjść do prawdziwych usług Google (reCAPTCHA, App Check, Firestore).
   await ctx.route(/(google\.com\/recaptcha|firebaseappcheck\.googleapis\.com|firestore\.googleapis\.com)/, (r) => r.abort());
   if (!process.env.CZCIONKI) {
@@ -230,13 +236,13 @@ async function bezPrzewijaniaWBok(strona) {
     zalozenie((await s.$$(".plansza")).length === 0, "mapa ukrytej kampanii została wczytana");
   });
 
-  await krok("gracz: Notatki jako pierwsza i domyślna zakładka, potem Okolice; bez Kopca i Admina", async () => {
+  await krok("gracz: Notatki jako pierwsza i domyślna zakładka, potem Okolice; bez Miasta i Admina", async () => {
     await s.goto(`${ADRES}/kampania.html?k=iliac`);
     await s.waitForSelector("#widok-notatki:not([hidden]) .lista-wpisow");
     const zakladki = await s.$$eval("#zakladki .zakladka", (z) => z.map((x) => x.textContent.trim()));
     zalozenie(zakladki[0].includes("NOTATKI"), `pierwsza zakładka: ${zakladki[0]}`);
     zalozenie(zakladki.some((z) => z.includes("OKOLICE")), `brak Okolic: ${zakladki}`);
-    zalozenie(!zakladki.some((z) => /KOPIEC|ADMIN/.test(z)), `nieoczekiwane zakładki: ${zakladki}`);
+    zalozenie(!zakladki.some((z) => /MIASTO|ADMIN/.test(z)), `nieoczekiwane zakładki: ${zakladki}`);
     zalozenie((await s.textContent('#zakladki [aria-selected="true"]')).includes("NOTATKI"), "domyślnie nie otwiera się zakładka Notatki");
     zalozenie((await s.$$("#zakladki .zakladka-pole")).length === 0, "gracz widzi przełączniki widoczności zakładek");
     zalozenie(await s.$eval("#widok-notatki button:has-text('NOWA NOTATKA')", (b) => b.hidden), "gracz może dodać notatkę");
@@ -251,7 +257,7 @@ async function bezPrzewijaniaWBok(strona) {
       Object.fromEntries(g.map((x) => [x.dataset.element, { klik: x.classList.contains("el-dostepny"), tab: x.getAttribute("tabindex"), aria: x.getAttribute("aria-label") }]))
     );
     for (const id of ["kopiec-iliac", "ocean-sciekow", "droga-wybrzeza", "trakt"]) zalozenie(stany[id]?.klik && stany[id].tab === "0", `${id} powinien być klikalny`);
-    for (const id of ["kanion-gorniczy", "szkielet-karnozaura", "brassyl"]) {
+    for (const id of ["brassyl"]) {
       zalozenie(!stany[id].klik && stany[id].tab === null && stany[id].aria === null, `${id} powinien wyglądać jak tło`);
     }
     // Niedostępny element: bez narożników i bez reakcji na wskaźnik.
@@ -266,8 +272,8 @@ async function bezPrzewijaniaWBok(strona) {
 
   await krok("gracz: indeks pokazuje tylko dostępne miejsca", async () => {
     const nazwy = await s.$$eval("#indeks .indeks-pozycje .indeks-nazwa", (n) => n.map((x) => x.textContent));
-    zalozenie(nazwy.length === 4, `oczekiwano 4 miejsc, jest ${nazwy.length}: ${nazwy}`);
-    zalozenie(!nazwy.some((n) => /Brassyl|Kanion|Szkielet/.test(n)), `w indeksie są ukryte miejsca: ${nazwy}`);
+    zalozenie(nazwy.length === 11, `oczekiwano 11 miejsc, jest ${nazwy.length}: ${nazwy}`);
+    zalozenie(!nazwy.some((n) => /Brassyl/.test(n)), `w indeksie są ukryte miejsca: ${nazwy}`);
     await s.fill("#indeks .indeks-szukaj", "brassyl");
     await s.waitForTimeout(300);
     const poSzukaniu = await s.$$eval("#indeks .indeks-pozycje .indeks-nazwa", (n) => n.length);
@@ -275,16 +281,17 @@ async function bezPrzewijaniaWBok(strona) {
     await s.fill("#indeks .indeks-szukaj", "trakt");
     await s.waitForTimeout(300);
     const trakt = await s.$$eval("#indeks .indeks-pozycje .indeks-nazwa", (n) => n.map((x) => x.textContent));
-    zalozenie(trakt.length === 1 && trakt[0] === "Trakt", `szukanie „trakt”: ${trakt}`);
+    // „Stara stacja przekaźnikowa” — przez opis („…na północ od Traktu”).
+    zalozenie(JSON.stringify([...trakt].sort()) === JSON.stringify(["Stara stacja przekaźnikowa", "Trakt"]), `szukanie „trakt”: ${trakt}`);
     await s.fill("#indeks .indeks-szukaj", "");
   });
 
-  await krok("gracz: adres #kopiec (ukryta mapa) → pierwsza dostępna zakładka", async () => {
-    await s.goto(`${ADRES}/kampania.html?k=iliac#kopiec`);
+  await krok("gracz: adres #miasto (ukryta mapa) → pierwsza dostępna zakładka", async () => {
+    await s.goto(`${ADRES}/kampania.html?k=iliac#miasto`);
     await s.waitForSelector("#widok-notatki:not([hidden])");
     const aktywna = await s.textContent('#zakladki [aria-selected="true"]');
     zalozenie(aktywna.includes("NOTATKI"), `aktywna zakładka: ${aktywna}`);
-    zalozenie((await s.$$('.plansza svg[data-mapa="kopiec"]')).length === 0, "ukryta mapa została wczytana");
+    zalozenie((await s.$$('.plansza svg[data-mapa="miasto"]')).length === 0, "ukryta mapa została wczytana");
     await s.goto(`${ADRES}/kampania.html?k=iliac#okolice`);
     await s.waitForSelector('.plansza:not([hidden]) svg[data-mapa="okolice"]');
   });
@@ -542,41 +549,49 @@ async function bezPrzewijaniaWBok(strona) {
     await s2.waitForSelector(".plansza svg .el", { timeout: 6000 });
   });
 
-  await krok("admin: kampania z listy — zakładki Kopiec (ukryta) i Admin, przełącznik przy każdej zakładce", async () => {
+  await krok("admin: kampania z listy — zakładki Miasto (ukryta) i Admin, przełącznik przy każdej zakładce", async () => {
     await sa.goto(`${ADRES}/kampania.html?k=iliac#okolice`);
     await sa.waitForSelector(".plansza svg");
     zalozenie((await sa.textContent("#konto")).includes("KONTO: test-admin"), "zły login u góry");
     zalozenie((await sa.textContent("#status .status-konto")) === "KONTO: Admin", "zła nazwa konta u dołu");
     const zakladki = await sa.$$eval("#zakladki .zakladka", (z) => z.map((x) => x.textContent.trim()));
-    zalozenie(zakladki.some((z) => z.includes("KOPIEC") && z.includes("⊘")), `brak ukrytej zakładki Kopiec: ${zakladki}`);
+    zalozenie(zakladki.some((z) => z.includes("MIASTO") && z.includes("⊘")), `brak ukrytej zakładki Miasto: ${zakladki}`);
     zalozenie(zakladki.some((z) => z.includes("ADMIN")), "brak zakładki Admin");
     const pola = await sa.$$eval("#zakladki .zakladka-pole", (p) => p.map((x) => [x.getAttribute("aria-label"), x.checked]));
-    zalozenie(pola.length === 3, `oczekiwano 3 przełączników (Notatki, Okolice, Kopiec): ${JSON.stringify(pola)}`);
-    zalozenie(JSON.stringify(pola) === JSON.stringify([["Widoczna dla graczy: Notatki", true], ["Widoczna dla graczy: Okolice", true], ["Widoczna dla graczy: Kopiec", false]]), `stan przełączników: ${JSON.stringify(pola)}`);
+    const oczekiwane = [
+      ["Widoczna dla graczy: Notatki", true],
+      ["Widoczna dla graczy: Okolice Iliac", true],
+      ["Widoczna dla graczy: Miasto Iliac", false],
+      ["Widoczna dla graczy: Herb Daggerfall", true],
+      ["Widoczna dla graczy: Herb Sentinel", true],
+      ["Widoczna dla graczy: Herb Wayrest", true],
+      ["Widoczna dla graczy: Herb Scorii", true]
+    ];
+    zalozenie(JSON.stringify(pola) === JSON.stringify(oczekiwane), `stan przełączników: ${JSON.stringify(pola)}`);
   });
 
   await krok("admin: indeks na mapie — wszystkie miejsca TEJ mapy z polami wyboru; na Notatkach — wszystkich map", async () => {
     await sa.waitForSelector("#indeks .indeks-admin");
     const ile = await sa.$$eval("#indeks .indeks-admin", (n) => n.length);
-    zalozenie(ile === 7, `oczekiwano 7 miejsc mapy Okolice w indeksie admina, jest ${ile}`);
+    zalozenie(ile === 12, `oczekiwano 12 miejsc mapy Okolice w indeksie admina, jest ${ile}`);
     const mapy = await sa.$$eval("#indeks .indeks-naglowek", (h) => h.map((x) => x.textContent));
-    zalozenie(JSON.stringify(mapy) === JSON.stringify(["◈ OKOLICE", "▤ NOTATKI"]), `sekcje indeksu na mapie Okolice: ${mapy}`);
+    zalozenie(JSON.stringify(mapy) === JSON.stringify(["◈ OKOLICE ILIAC", "▤ NOTATKI"]), `sekcje indeksu na mapie Okolice: ${mapy}`);
     await sa.fill("#indeks .indeks-szukaj", "brassyl");
     await sa.waitForTimeout(300);
     zalozenie((await sa.$$("#indeks .indeks-admin")).length === 1, "admin nie znalazł ukrytego miejsca");
     await sa.fill("#indeks .indeks-szukaj", "");
-    await sa.waitForFunction(() => document.querySelectorAll("#indeks .indeks-admin").length === 7);
+    await sa.waitForFunction(() => document.querySelectorAll("#indeks .indeks-admin").length === 12);
     await sa.screenshot({ path: path.join(WYNIKI, "05_admin_okolice.png") });
-    // Zakładka Notatki: przycisk INDEKS w nagłówku — miejsca wszystkich map (Okolice 7 + Kopiec 17).
+    // Zakładka Notatki: przycisk INDEKS w nagłówku — miejsca wszystkich map (Okolice 12 + Miasto 24 + herby 4 × 25).
     await sa.click("#zakladki .zakladka:has-text('NOTATKI')");
     await sa.waitForSelector("#widok-notatki:not([hidden])");
     if (await sa.$eval("#indeks", (x) => x.hidden)) await sa.click("#widok-notatki button:has-text('INDEKS')");
     await sa.waitForSelector("#indeks:not([hidden]) .indeks-admin");
-    zalozenie((await sa.$$eval("#indeks .indeks-admin", (n) => n.length)) === 24, "na zakładce Notatki indeks nie ma miejsc wszystkich map");
+    zalozenie((await sa.$$eval("#indeks .indeks-admin", (n) => n.length)) === 136, "na zakładce Notatki indeks nie ma miejsc wszystkich map");
     await sa.screenshot({ path: path.join(WYNIKI, "05b_admin_notatki_indeks.png") });
     await sa.click("#zakladki .zakladka:has-text('OKOLICE')");
     await sa.waitForSelector('.plansza:not([hidden]) svg[data-mapa="okolice"]');
-    await sa.waitForFunction(() => document.querySelectorAll("#indeks .indeks-admin").length === 7);
+    await sa.waitForFunction(() => document.querySelectorAll("#indeks .indeks-admin").length === 12);
   });
 
   await krok("admin: przegląda wpisy, ale nie ma przycisków edycji", async () => {
@@ -609,33 +624,33 @@ async function bezPrzewijaniaWBok(strona) {
     await s.waitForSelector('[data-element="brassyl"].el-dostepny.el-ma-notatki', { timeout: 4000 });
   });
 
-  await krok("admin → gracz na żywo: odsłonięcie zakładki Kopiec i kolor bursztynowy", async () => {
+  await krok("admin → gracz na żywo: odsłonięcie zakładki Miasto i kolor bursztynowy", async () => {
     await sa.click("#zakladki .zakladka:has-text('ADMIN')");
     await sa.waitForSelector("#widok-admin .admin-mapa");
-    await sa.check('#widok-admin input[aria-label="Zakładka Kopiec widoczna dla graczy"]');
-    await s.waitForSelector("#zakladki .zakladka:has-text('KOPIEC')", { timeout: 4000 });
-    await sa.selectOption('#widok-admin select[aria-label="Kolor mapy Okolice"]', "bursztynowy");
+    await sa.check('#widok-admin input[aria-label="Zakładka Miasto Iliac widoczna dla graczy"]');
+    await s.waitForSelector("#zakladki .zakladka:has-text('MIASTO')", { timeout: 4000 });
+    await sa.selectOption('#widok-admin select[aria-label="Kolor mapy Okolice Iliac"]', "bursztynowy");
     await s.waitForFunction(() => document.body.classList.contains("motyw-bursztynowy"), null, { timeout: 4000 });
     await s.screenshot({ path: path.join(WYNIKI, "06_gracz_okolice_bursztyn.png") });
-    await s.click("#zakladki .zakladka:has-text('KOPIEC')");
-    await s.waitForSelector('.plansza:not([hidden]) svg[data-mapa="kopiec"]');
+    await s.click("#zakladki .zakladka:has-text('MIASTO')");
+    await s.waitForSelector('.plansza:not([hidden]) svg[data-mapa="miasto"]');
     // Mapa bez koloru ustawionego przez admina — domyślnie w kolorach oryginału.
     await s.waitForFunction(() => document.body.classList.contains("motyw-oryginalny"));
     const dostepne = await s.$$eval('.plansza:not([hidden]) svg [data-element].el-dostepny', (g) => g.map((x) => x.dataset.element));
-    zalozenie(dostepne.includes("iglica-sentinel") && !dostepne.includes("wrothgar"), `dostępne na Kopcu: ${dostepne}`);
+    zalozenie(dostepne.includes("iglica-sentinel") && !dostepne.includes("wrothgar"), `dostępne w Mieście: ${dostepne}`);
     await s.waitForTimeout(500);
-    await s.screenshot({ path: path.join(WYNIKI, "07_gracz_kopiec.png") });
+    await s.screenshot({ path: path.join(WYNIKI, "07_gracz_miasto.png") });
   });
 
-  await krok("admin → gracz na żywo: kolor czerwony i kolory oryginału mapy Kopiec", async () => {
+  await krok("admin → gracz na żywo: kolor czerwony i kolory oryginału mapy Miasto", async () => {
     // Kolor interfejsu: bez „kolorów oryginału”, domyślnie zielony.
     const listaEkranu = await sa.$$eval('#widok-admin select[aria-label="Kolor interface"] option', (o) => o.map((x) => x.value));
     zalozenie(JSON.stringify(listaEkranu) === JSON.stringify(["zielony", "bursztynowy", "czerwony"]), `lista kolorów interfejsu: ${listaEkranu}`);
     zalozenie((await sa.$eval('#widok-admin select[aria-label="Kolor interface"]', (x) => x.value)) === "zielony", "interfejs domyślnie nie jest zielony");
     // Kolor mapy: „kolory oryginału” pierwsze na liście i domyślne.
-    const listaMapy = await sa.$$eval('#widok-admin select[aria-label="Kolor mapy Kopiec"] option', (o) => o.map((x) => x.value));
+    const listaMapy = await sa.$$eval('#widok-admin select[aria-label="Kolor mapy Miasto Iliac"] option', (o) => o.map((x) => x.value));
     zalozenie(JSON.stringify(listaMapy) === JSON.stringify(["oryginalny", "zielony", "bursztynowy", "czerwony"]), `lista kolorów mapy: ${listaMapy}`);
-    zalozenie((await sa.$eval('#widok-admin select[aria-label="Kolor mapy Kopiec"]', (x) => x.value)) === "oryginalny", "mapa domyślnie nie jest w kolorach oryginału");
+    zalozenie((await sa.$eval('#widok-admin select[aria-label="Kolor mapy Miasto Iliac"]', (x) => x.value)) === "oryginalny", "mapa domyślnie nie jest w kolorach oryginału");
     const etykiety = await sa.$$eval("#widok-admin .etykieta-pozioma > span", (e) => e.map((x) => x.textContent));
     zalozenie(etykiety.includes("Kolor interface:") && etykiety.includes("Kolor map:"), `nazwy pól kolorów: ${etykiety}`);
     zalozenie(!/poza mapami|Kolor mapy:/.test(await sa.textContent("#widok-admin")), "stare nazwy pól kolorów");
@@ -643,7 +658,7 @@ async function bezPrzewijaniaWBok(strona) {
     // Kolor fosforu i kolor z atrybutu rysunku pierwszego wypełnionego kształtu mapy.
     const kolory = () =>
       s.evaluate(() => {
-        const svg = document.querySelector('.plansza:not([hidden]) svg[data-mapa="kopiec"]');
+        const svg = document.querySelector('.plansza:not([hidden]) svg[data-mapa="miasto"]');
         const k = [...svg.querySelectorAll("[fill^='#']")].find((x) => [...x.classList].some((c) => /^ds-f\d+$/.test(c)));
         const hex = k.getAttribute("fill");
         const rgb = `rgb(${[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(", ")})`;
@@ -657,25 +672,25 @@ async function bezPrzewijaniaWBok(strona) {
         };
       });
 
-    await sa.selectOption('#widok-admin select[aria-label="Kolor mapy Kopiec"]', "czerwony");
+    await sa.selectOption('#widok-admin select[aria-label="Kolor mapy Miasto Iliac"]', "czerwony");
     await s.waitForFunction(() => document.body.classList.contains("motyw-czerwony"), null, { timeout: 4000 });
     let k = await kolory();
     zalozenie(k.tlo === "#0d0303" && k.fosfor === "#ff5c4d", `zmienne motywu czerwonego: ${JSON.stringify(k)}`);
     zalozenie(k.wypelnienie !== k.oryginal && /^rgb\(\d+, \d+, \d+\)$/.test(k.wypelnienie), `mapa nie jest w kolorach fosforu: ${JSON.stringify(k)}`);
     const czerwony = k.wypelnienie;
     await s.waitForTimeout(300);
-    await s.screenshot({ path: path.join(WYNIKI, "07a_gracz_kopiec_czerwony.png") });
+    await s.screenshot({ path: path.join(WYNIKI, "07a_gracz_miasto_czerwony.png") });
 
-    await sa.selectOption('#widok-admin select[aria-label="Kolor mapy Kopiec"]', "oryginalny");
+    await sa.selectOption('#widok-admin select[aria-label="Kolor mapy Miasto Iliac"]', "oryginalny");
     await s.waitForFunction(() => document.body.classList.contains("motyw-oryginalny"), null, { timeout: 4000 });
     k = await kolory();
     zalozenie(k.wypelnienie === k.oryginal, `mapa nie jest w kolorach oryginału: ${JSON.stringify(k)}`);
     zalozenie(k.fosfor === "#6cf58c", `interfejs w trybie oryginalnym nie jest zielony: ${JSON.stringify(k)}`);
     zalozenie(k.skan === "none", "linie skanowania na mapie w kolorach oryginału");
     await s.waitForTimeout(300);
-    await s.screenshot({ path: path.join(WYNIKI, "07b_gracz_kopiec_oryginal.png") });
+    await s.screenshot({ path: path.join(WYNIKI, "07b_gracz_miasto_oryginal.png") });
 
-    await sa.selectOption('#widok-admin select[aria-label="Kolor mapy Kopiec"]', "zielony");
+    await sa.selectOption('#widok-admin select[aria-label="Kolor mapy Miasto Iliac"]', "zielony");
     await s.waitForFunction(() => document.body.classList.contains("motyw-zielony"), null, { timeout: 4000 });
     k = await kolory();
     zalozenie(k.wypelnienie !== k.oryginal && k.wypelnienie !== czerwony, `po powrocie do zielonego: ${JSON.stringify(k)}`);
@@ -692,34 +707,34 @@ async function bezPrzewijaniaWBok(strona) {
   });
 
   await krok("admin: ukrycie zakładki w indeksie i odsłonięcie przełącznikiem przy zakładce (na żywo u gracza)", async () => {
-    await sa.click("#zakladki .zakladka:has-text('KOPIEC')");
-    await sa.waitForSelector('.plansza:not([hidden]) svg[data-mapa="kopiec"]');
+    await sa.click("#zakladki .zakladka:has-text('MIASTO')");
+    await sa.waitForSelector('.plansza:not([hidden]) svg[data-mapa="miasto"]');
     if (!(await sa.$eval("#indeks", (x) => !x.hidden))) await sa.click("#przycisk-indeks");
-    const pole = '#indeks input[aria-label="Zakładka Kopiec widoczna dla graczy"]';
+    const pole = '#indeks input[aria-label="Zakładka Miasto Iliac widoczna dla graczy"]';
     await sa.waitForSelector(pole);
     zalozenie(await sa.$eval(pole, (x) => x.checked), "pole w indeksie nie pokazuje, że zakładka jest widoczna");
     await sa.uncheck(pole);
-    await s.waitForFunction(() => ![...document.querySelectorAll("#zakladki .zakladka")].some((z) => z.textContent.includes("KOPIEC")), null, { timeout: 4000 });
+    await s.waitForFunction(() => ![...document.querySelectorAll("#zakladki .zakladka")].some((z) => z.textContent.includes("MIASTO")), null, { timeout: 4000 });
     // Ukrytą zakładkę wyróżnia tylko przerywana ramka i przełącznik — bez paska na mapie.
-    await sa.waitForSelector("#zakladki .zakladka-grupa-ukryta:has-text('KOPIEC')", { timeout: 4000 });
+    await sa.waitForSelector("#zakladki .zakladka-grupa-ukryta:has-text('MIASTO')", { timeout: 4000 });
     zalozenie((await sa.$$("#pasek-ukrycia, #przycisk-odslon")).length === 0, "na mapie jest jeszcze pasek „ODSŁOŃ GRACZOM”");
     await sa.screenshot({ path: path.join(WYNIKI, "08a_admin_ukryta_zakladka.png") });
-    await sa.check('#zakladki input[aria-label="Widoczna dla graczy: Kopiec"]');
-    await sa.waitForSelector("#zakladki .zakladka-grupa:not(.zakladka-grupa-ukryta):has-text('KOPIEC')", { timeout: 4000 });
-    await s.waitForSelector("#zakladki .zakladka:has-text('KOPIEC')", { timeout: 4000 });
+    await sa.check('#zakladki input[aria-label="Widoczna dla graczy: Miasto Iliac"]');
+    await sa.waitForSelector("#zakladki .zakladka-grupa:not(.zakladka-grupa-ukryta):has-text('MIASTO')", { timeout: 4000 });
+    await s.waitForSelector("#zakladki .zakladka:has-text('MIASTO')", { timeout: 4000 });
   });
 
   await krok("admin: podgląd gracza ukrywa niedostępne miejsca", async () => {
-    await sa.click("#zakladki .zakladka:has-text('KOPIEC')");
-    await sa.waitForSelector('.plansza:not([hidden]) svg[data-mapa="kopiec"]');
+    await sa.click("#zakladki .zakladka:has-text('MIASTO')");
+    await sa.waitForSelector('.plansza:not([hidden]) svg[data-mapa="miasto"]');
     await sa.waitForTimeout(400);
     const przed = await sa.$$eval('.plansza:not([hidden]) svg .el-dostepny', (g) => g.length);
     await sa.check("#podglad-gracza");
     await sa.waitForTimeout(200);
     const po = await sa.$$eval('.plansza:not([hidden]) svg .el-dostepny', (g) => g.length);
-    zalozenie(przed === 17 && po < przed, `przed: ${przed}, po: ${po}`);
+    zalozenie(przed === 24 && po < przed, `przed: ${przed}, po: ${po}`);
     await sa.uncheck("#podglad-gracza");
-    await sa.screenshot({ path: path.join(WYNIKI, "08_admin_kopiec.png") });
+    await sa.screenshot({ path: path.join(WYNIKI, "08_admin_miasto.png") });
   });
 
   await krok("admin: status App Check w panelu (działa / nie działa)", async () => {
@@ -740,15 +755,15 @@ async function bezPrzewijaniaWBok(strona) {
     await sa.waitForSelector("#admin-log .log-wpis");
     const wpisy = await sa.$$eval("#admin-log .log-wpis .log-tekst", (w) => w.map((x) => x.textContent));
     for (const oczekiwany of [
-      /^Zakładka „Kopiec” widoczna dla graczy\.$/,
+      /^Zakładka „Miasto Iliac” widoczna dla graczy\.$/,
       /^Zakładka „Notatki” ukryta przed graczami\.$/,
       /^Miejsce „Brassyl[^”]*” klikalne dla graczy\.$/,
-      /^Kolor mapy „Okolice”: bursztynowy\.$/,
+      /^Kolor mapy „Okolice Iliac”: bursztynowy\.$/,
       /^Kampania „Kampania próbna” widoczna dla graczy\.$/
     ]) {
       zalozenie(wpisy.some((w) => oczekiwany.test(w)), `brak w logu: ${oczekiwany} (są: ${wpisy.slice(0, 6).join(" | ")}…)`);
     }
-    zalozenie(wpisy[0] === "Zakładka „Kopiec” widoczna dla graczy.", `najnowszy wpis nie jest na górze: ${wpisy[0]}`);
+    zalozenie(wpisy[0] === "Zakładka „Miasto Iliac” widoczna dla graczy.", `najnowszy wpis nie jest na górze: ${wpisy[0]}`);
     // Pole stałej wielkości z własnym przewijaniem; godzina przy każdym wpisie.
     const lista = await sa.$eval("#admin-log .log-lista", (x) => ({ wys: x.clientHeight, przewijanie: getComputedStyle(x).overflowY }));
     zalozenie(lista.przewijanie === "auto" && lista.wys >= 100, `log nie jest polem z przewijaniem: ${JSON.stringify(lista)}`);
@@ -765,7 +780,7 @@ async function bezPrzewijaniaWBok(strona) {
   });
 
   await krok("admin: błędy zapisu — najwyżej dwa komunikaty na ekranie, wpisy w logu", async () => {
-    const pole = '#widok-admin input[aria-label="Zakładka Okolice widoczna dla graczy"]';
+    const pole = '#widok-admin input[aria-label="Zakładka Okolice Iliac widoczna dla graczy"]';
     await sa.evaluate(() => localStorage.setItem("falszywa-baza-odmowa", "1"));
     for (let i = 0; i < 3; i++) {
       await sa.click(pole);
@@ -1026,10 +1041,10 @@ async function bezPrzewijaniaWBok(strona) {
 
   await krok("admin: wylogowanie czyści sesję i log", async () => {
     await sa.click("#zakladki .zakladka:has-text('ADMIN')");
-    await sa.click('#widok-admin input[aria-label="Zakładka Okolice widoczna dla graczy"]');
+    await sa.click('#widok-admin input[aria-label="Zakładka Okolice Iliac widoczna dla graczy"]');
     await sa.waitForSelector("#admin-log .log-wpis");
     zalozenie((await sa.evaluate(() => sessionStorage.getItem("notatkirpg.log"))) !== null, "log nie jest zapisany w sesji");
-    await sa.click('#widok-admin input[aria-label="Zakładka Okolice widoczna dla graczy"]');
+    await sa.click('#widok-admin input[aria-label="Zakładka Okolice Iliac widoczna dla graczy"]');
     await sa.click("#konto button:has-text('WYLOGUJ')");
     await sa.waitForURL(/index\.html$/);
     const { sesja, log } = await sa.evaluate(() => ({ sesja: sessionStorage.getItem("notatkirpg.sesja"), log: sessionStorage.getItem("notatkirpg.log") }));
@@ -1397,7 +1412,7 @@ async function bezPrzewijaniaWBok(strona) {
       await t.screenshot({ path: path.join(WYNIKI, `14_${plik}_admin_kampanie.png`) });
       await t.goto(`${ADRES}/kampania.html?k=iliac#admin`);
       await t.waitForSelector("#widok-admin .admin-mapa");
-      await t.click('#widok-admin input[aria-label="Zakładka Okolice widoczna dla graczy"]');
+      await t.click('#widok-admin input[aria-label="Zakładka Okolice Iliac widoczna dla graczy"]');
       await t.waitForSelector("#admin-log .log-wpis");
       // Log widoczny na ekranie od razu (z boku albo przyklejony u dołu zakładki).
       const r = await t.$eval("#admin-log", (x) => {
@@ -1407,7 +1422,7 @@ async function bezPrzewijaniaWBok(strona) {
       zalozenie(r.gora >= 0 && r.dol <= r.okno + 1 && r.wys < r.okno * 0.6, `log nie mieści się na ekranie: ${JSON.stringify(r)}`);
       await bezPrzewijaniaWBok(t);
       await t.screenshot({ path: path.join(WYNIKI, `14_${plik}_admin.png`) });
-      await t.click('#widok-admin input[aria-label="Zakładka Okolice widoczna dla graczy"]');
+      await t.click('#widok-admin input[aria-label="Zakładka Okolice Iliac widoczna dla graczy"]');
     });
     await c.close();
   }

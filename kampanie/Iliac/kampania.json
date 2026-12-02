@@ -3,26 +3,62 @@
   "nazwa": "Kopiec Iliac",
   "naglowek": "KOPIEC ILIAC",
   "system": "Warhammer 40,000 / Wrath & Glory",
-  "wersjaMapy": "2026-11-10",
+  "wersjaMapy": "2026-12-02",
   "kolor": "zielony",
   "mapy": [
     {
       "id": "okolice",
-      "nazwa": "Okolice",
+      "nazwa": "Okolice Iliac",
       "plik": "mapa_okolice.svg",
       "kolor": "oryginalny",
       "widocznaDomyslnie": true,
-      "start": { "x": 650, "y": 470 },
-      "zrodlo": { "plik": "Rysunki_kopca_Iliac.svg", "obszar": "20 84 1160 740" }
+      "start": { "x": 850, "y": 610 },
+      "zrodlo": { "plik": "Rysunek_Iliac_okolice.svg", "obszar": "0 0 1600 1100" }
     },
     {
-      "id": "kopiec",
-      "nazwa": "Kopiec",
-      "plik": "mapa_kopiec.svg",
+      "id": "miasto",
+      "nazwa": "Miasto Iliac",
+      "plik": "mapa_miasto.svg",
       "kolor": "oryginalny",
-      "widocznaDomyslnie": false,
-      "start": { "x": 560, "y": 1232 },
-      "zrodlo": { "plik": "Rysunki_kopca_Iliac.svg", "obszar": "20 844 1160 810" }
+      "widocznaDomyslnie": true,
+      "start": { "x": 720, "y": 470 },
+      "zrodlo": { "plik": "Rysunek_Iliac_przekroj_poziomy.svg", "obszar": "20 20 1600 889" }
+    },
+    {
+      "id": "herb-daggerfall",
+      "nazwa": "Herb Daggerfall",
+      "plik": "mapa_herb-daggerfall.svg",
+      "kolor": "oryginalny",
+      "widocznaDomyslnie": true,
+      "start": { "x": 500, "y": 500 },
+      "zrodlo": { "plik": "Herb_rodu_Daggerfall.svg", "obszar": "0 0 1000 1000" }
+    },
+    {
+      "id": "herb-sentinel",
+      "nazwa": "Herb Sentinel",
+      "plik": "mapa_herb-sentinel.svg",
+      "kolor": "oryginalny",
+      "widocznaDomyslnie": true,
+      "start": { "x": 500, "y": 500 },
+      "zrodlo": { "plik": "Herb_rodu_Sentinel.svg", "obszar": "0 0 1000 1000" }
+    },
+    {
+      "id": "herb-wayrest",
+      "nazwa": "Herb Wayrest",
+      "plik": "mapa_herb-wayrest.svg",
+      "kolor": "oryginalny",
+      "widocznaDomyslnie": true,
+      "start": { "x": 500, "y": 500 },
+      "zrodlo": { "plik": "Herb_rodu_Wayrest.svg", "obszar": "0 0 1000 1000" }
+    },
+    {
+      "id": "herb-scorii",
+      "nazwa": "Herb Scorii",
+      "plik": "mapa_herb-scorii.svg",
+      "kolor": "oryginalny",
+      "widocznaDomyslnie": true,
+      "start": { "x": 500, "y": 500 },
+      "zrodlo": { "plik": "Herb_Scorii.svg", "obszar": "0 0 1000 1000" }
     }
   ],
   "kategorie": {
@@ -32,7 +68,8 @@
     "budowla": "Budowle",
     "szlak": "Szlaki i połączenia",
     "teren": "Teren i wody",
-    "orbita": "Orbita"
+    "orbita": "Orbita",
+    "punkt": "Punkty herbu"
   },
   "elementy": [
     {
@@ -40,9 +77,9 @@
       "nazwa": "Kopiec Iliac",
       "aliasy": [],
       "kategoria": "kopiec",
-      "opis": "Miasto-kopiec Iliac, ok. 30 km szerokości.",
+      "opis": "Miasto-kopiec Iliac, ok. 200 km długości.",
       "mapa": "okolice",
-      "mapaSzczegolowa": "kopiec",
+      "mapaSzczegolowa": "miasto",
       "dostepnyDomyslnie": true
     },
     {
@@ -73,24 +110,6 @@
       "dostepnyDomyslnie": true
     },
     {
-      "id": "kanion-gorniczy",
-      "nazwa": "Kanion górniczy",
-      "aliasy": [],
-      "kategoria": "teren",
-      "opis": "Kanion na północny wschód od kopca.",
-      "mapa": "okolice",
-      "dostepnyDomyslnie": false
-    },
-    {
-      "id": "szkielet-karnozaura",
-      "nazwa": "Szkielet karnozaura",
-      "aliasy": [],
-      "kategoria": "teren",
-      "opis": "Szkielet przy Drodze Wybrzeża, na północ od kopca.",
-      "mapa": "okolice",
-      "dostepnyDomyslnie": false
-    },
-    {
       "id": "brassyl",
       "nazwa": "Brassyl — płyta na orbicie",
       "aliasy": [],
@@ -100,12 +119,75 @@
       "dostepnyDomyslnie": false
     },
     {
-      "id": "zatoka",
-      "nazwa": "Zatoka",
+      "id": "rowniny-alkaliczne",
+      "nazwa": "Martwe równiny alkaliczne",
       "aliasy": [],
       "kategoria": "teren",
-      "opis": "Zatoka w sercu kopca, ok. 20 km długości.",
-      "mapa": "kopiec",
+      "opis": "Biała, spękana skorupa soli bez wody, na północ od kopca.",
+      "mapa": "okolice",
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "ruchome-piaski",
+      "nazwa": "Ruchome radioaktywne piaski",
+      "aliasy": [],
+      "kategoria": "teren",
+      "opis": "Pole ruchomych piasków na południe od kopca.",
+      "mapa": "okolice",
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "upadle-miasto",
+      "nazwa": "Ruiny upadłego miasta",
+      "aliasy": [],
+      "kategoria": "budowla",
+      "opis": "Ruiny na południowy wschód od kopca.",
+      "mapa": "okolice",
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "dzielnica-polnocny-brzeg",
+      "nazwa": "Scoria",
+      "aliasy": [],
+      "kategoria": "dzielnica",
+      "opis": "Slumsy na północnym brzegu Zatoki.",
+      "mapa": "okolice",
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "dzielnica-poludniowy-wschod",
+      "nazwa": "Ogon Smoka",
+      "aliasy": [],
+      "kategoria": "dzielnica",
+      "opis": "Dzielnica w południowo-wschodniej części kopca.",
+      "mapa": "okolice",
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "ruina-stacji-wybrzeze",
+      "nazwa": "Ruina stacji przekaźnikowej",
+      "aliasy": [],
+      "kategoria": "budowla",
+      "opis": "Ruina stacji przy Drodze Wybrzeża, na północ od kopca.",
+      "mapa": "okolice",
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "stacja-przekaznikowa-wschod",
+      "nazwa": "Stara stacja przekaźnikowa",
+      "aliasy": [],
+      "kategoria": "budowla",
+      "opis": "Stacja na wschód od kopca, na północ od Traktu.",
+      "mapa": "okolice",
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "zatoka",
+      "nazwa": "Zatoka Iliac",
+      "aliasy": [],
+      "kategoria": "teren",
+      "opis": "Zatoka w sercu kopca, wzdłuż całego miasta.",
+      "mapa": "miasto",
       "dostepnyDomyslnie": true
     },
     {
@@ -114,7 +196,7 @@
       "aliasy": [],
       "kategoria": "iglica",
       "opis": "Iglica rodu Smoka na północnym brzegu Zatoki.",
-      "mapa": "kopiec",
+      "mapa": "miasto",
       "dostepnyDomyslnie": true
     },
     {
@@ -123,7 +205,7 @@
       "aliasy": [],
       "kategoria": "dzielnica",
       "opis": "Dzielnica u stóp Iglicy Daggerfall.",
-      "mapa": "kopiec",
+      "mapa": "miasto",
       "dostepnyDomyslnie": true
     },
     {
@@ -132,7 +214,7 @@
       "aliasy": [],
       "kategoria": "iglica",
       "opis": "Iglica rodu Księżyca na południowym brzegu Zatoki.",
-      "mapa": "kopiec",
+      "mapa": "miasto",
       "dostepnyDomyslnie": true
     },
     {
@@ -141,7 +223,7 @@
       "aliasy": [],
       "kategoria": "iglica",
       "opis": "Iglica rodu Róży na wschodnim krańcu Zatoki.",
-      "mapa": "kopiec",
+      "mapa": "miasto",
       "dostepnyDomyslnie": true
     },
     {
@@ -150,7 +232,7 @@
       "aliasy": [],
       "kategoria": "dzielnica",
       "opis": "Port przy wejściu do Zatoki od strony oceanu.",
-      "mapa": "kopiec",
+      "mapa": "miasto",
       "dostepnyDomyslnie": true
     },
     {
@@ -158,8 +240,8 @@
       "nazwa": "Iglica Cumownicza",
       "aliasy": [],
       "kategoria": "iglica",
-      "opis": "Iglica na północno-zachodnim brzegu kopca.",
-      "mapa": "kopiec",
+      "opis": "Iglica przy Porcie Świętego Betony, na zachodnim krańcu kopca.",
+      "mapa": "miasto",
       "dostepnyDomyslnie": true
     },
     {
@@ -168,7 +250,7 @@
       "aliasy": [],
       "kategoria": "szlak",
       "opis": "Przewody z pomostami łączące iglice.",
-      "mapa": "kopiec",
+      "mapa": "miasto",
       "dostepnyDomyslnie": true
     },
     {
@@ -176,8 +258,8 @@
       "nazwa": "Wieża Chłodnicy",
       "aliasy": [],
       "kategoria": "budowla",
-      "opis": "Wieża pośrodku Zatoki, w węźle Szprych.",
-      "mapa": "kopiec",
+      "opis": "Wieża w zachodniej części Zatoki, w węźle Szprych.",
+      "mapa": "miasto",
       "dostepnyDomyslnie": true
     },
     {
@@ -186,7 +268,7 @@
       "aliasy": [],
       "kategoria": "iglica",
       "opis": "Martwa iglica w północno-wschodniej części kopca.",
-      "mapa": "kopiec",
+      "mapa": "miasto",
       "dostepnyDomyslnie": false
     },
     {
@@ -195,7 +277,7 @@
       "aliasy": [],
       "kategoria": "budowla",
       "opis": "Filary i wieża Direnni we wschodniej części Zatoki.",
-      "mapa": "kopiec",
+      "mapa": "miasto",
       "dostepnyDomyslnie": false
     },
     {
@@ -204,7 +286,7 @@
       "aliasy": [],
       "kategoria": "budowla",
       "opis": "Budowla nad północnym brzegiem Zatoki.",
-      "mapa": "kopiec",
+      "mapa": "miasto",
       "dostepnyDomyslnie": false
     },
     {
@@ -213,7 +295,7 @@
       "aliasy": [],
       "kategoria": "budowla",
       "opis": "Budowla nad północnym brzegiem Zatoki.",
-      "mapa": "kopiec",
+      "mapa": "miasto",
       "dostepnyDomyslnie": false
     },
     {
@@ -222,7 +304,7 @@
       "aliasy": [],
       "kategoria": "dzielnica",
       "opis": "Cypel z kryptami nad Zatoką.",
-      "mapa": "kopiec",
+      "mapa": "miasto",
       "dostepnyDomyslnie": false
     },
     {
@@ -231,7 +313,7 @@
       "aliasy": [],
       "kategoria": "dzielnica",
       "opis": "Miejsce przy południowym brzegu Zatoki.",
-      "mapa": "kopiec",
+      "mapa": "miasto",
       "dostepnyDomyslnie": false
     },
     {
@@ -240,17 +322,1080 @@
       "aliasy": [],
       "kategoria": "budowla",
       "opis": "Budowla w północno-wschodniej części kopca.",
-      "mapa": "kopiec",
+      "mapa": "miasto",
       "dostepnyDomyslnie": false
     },
     {
       "id": "orsinium",
-      "nazwa": "Orsinium (podkopiec)",
+      "nazwa": "Scoria",
       "aliasy": [],
       "kategoria": "dzielnica",
-      "opis": "Podkopiec w północno-wschodniej części kopca.",
-      "mapa": "kopiec",
+      "opis": "Slumsy na północnym brzegu Zatoki.",
+      "mapa": "miasto",
       "dostepnyDomyslnie": false
+    },
+    {
+      "id": "promy",
+      "nazwa": "Promy i przystanie",
+      "aliasy": [],
+      "kategoria": "szlak",
+      "opis": "Szlaki promowe i przystanie na Zatoce.",
+      "mapa": "miasto",
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "magistrale",
+      "nazwa": "Magistrale",
+      "aliasy": [],
+      "kategoria": "szlak",
+      "opis": "Magistrale biegnące wokół Zatoki.",
+      "mapa": "miasto",
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "smoczy-ogon",
+      "nazwa": "Ogon Smoka",
+      "aliasy": [],
+      "kategoria": "dzielnica",
+      "opis": "Dzielnica w południowo-wschodniej części kopca.",
+      "mapa": "miasto",
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "ujecia-wody",
+      "nazwa": "Ujęcia i oczyszczalnie wody",
+      "aliasy": [],
+      "kategoria": "budowla",
+      "opis": "Ujęcia wody na brzegach Zatoki.",
+      "mapa": "miasto",
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "wieza-wschodnia",
+      "nazwa": "Wieża Wschodnia — chłodnica",
+      "aliasy": [],
+      "kategoria": "budowla",
+      "opis": "Wieża we wschodniej części Zatoki, w węźle Szprych.",
+      "mapa": "miasto",
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "trakt-miasto",
+      "nazwa": "Trakt",
+      "aliasy": [],
+      "kategoria": "szlak",
+      "opis": "Wylot Traktu na wschodnim krańcu kopca.",
+      "mapa": "miasto",
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "droga-wybrzeza-port",
+      "nazwa": "Droga Wybrzeża",
+      "aliasy": [],
+      "kategoria": "szlak",
+      "opis": "Droga Wybrzeża przy Porcie Świętego Betony.",
+      "mapa": "miasto",
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "daggerfall-punkt-01",
+      "nazwa": "Punkt 1",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Daggerfall.",
+      "mapa": "herb-daggerfall",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "daggerfall-punkt-02",
+      "nazwa": "Punkt 2",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Daggerfall.",
+      "mapa": "herb-daggerfall",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "daggerfall-punkt-03",
+      "nazwa": "Punkt 3",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Daggerfall.",
+      "mapa": "herb-daggerfall",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "daggerfall-punkt-04",
+      "nazwa": "Punkt 4",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Daggerfall.",
+      "mapa": "herb-daggerfall",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "daggerfall-punkt-05",
+      "nazwa": "Punkt 5",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Daggerfall.",
+      "mapa": "herb-daggerfall",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "daggerfall-punkt-06",
+      "nazwa": "Punkt 6",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Daggerfall.",
+      "mapa": "herb-daggerfall",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "daggerfall-punkt-07",
+      "nazwa": "Punkt 7",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Daggerfall.",
+      "mapa": "herb-daggerfall",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "daggerfall-punkt-08",
+      "nazwa": "Punkt 8",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Daggerfall.",
+      "mapa": "herb-daggerfall",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "daggerfall-punkt-09",
+      "nazwa": "Punkt 9",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Daggerfall.",
+      "mapa": "herb-daggerfall",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "daggerfall-punkt-10",
+      "nazwa": "Punkt 10",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Daggerfall.",
+      "mapa": "herb-daggerfall",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "daggerfall-punkt-11",
+      "nazwa": "Punkt 11",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Daggerfall.",
+      "mapa": "herb-daggerfall",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "daggerfall-punkt-12",
+      "nazwa": "Punkt 12",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Daggerfall.",
+      "mapa": "herb-daggerfall",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "daggerfall-punkt-13",
+      "nazwa": "Punkt 13",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Daggerfall.",
+      "mapa": "herb-daggerfall",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "daggerfall-punkt-14",
+      "nazwa": "Punkt 14",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Daggerfall.",
+      "mapa": "herb-daggerfall",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "daggerfall-punkt-15",
+      "nazwa": "Punkt 15",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Daggerfall.",
+      "mapa": "herb-daggerfall",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "daggerfall-punkt-16",
+      "nazwa": "Punkt 16",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Daggerfall.",
+      "mapa": "herb-daggerfall",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "daggerfall-punkt-17",
+      "nazwa": "Punkt 17",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Daggerfall.",
+      "mapa": "herb-daggerfall",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "daggerfall-punkt-18",
+      "nazwa": "Punkt 18",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Daggerfall.",
+      "mapa": "herb-daggerfall",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "daggerfall-punkt-19",
+      "nazwa": "Punkt 19",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Daggerfall.",
+      "mapa": "herb-daggerfall",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "daggerfall-punkt-20",
+      "nazwa": "Punkt 20",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Daggerfall.",
+      "mapa": "herb-daggerfall",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "daggerfall-punkt-21",
+      "nazwa": "Punkt 21",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Daggerfall.",
+      "mapa": "herb-daggerfall",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "daggerfall-punkt-22",
+      "nazwa": "Punkt 22",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Daggerfall.",
+      "mapa": "herb-daggerfall",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "daggerfall-punkt-23",
+      "nazwa": "Punkt 23",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Daggerfall.",
+      "mapa": "herb-daggerfall",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "daggerfall-punkt-24",
+      "nazwa": "Punkt 24",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Daggerfall.",
+      "mapa": "herb-daggerfall",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "daggerfall-punkt-25",
+      "nazwa": "Punkt 25",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Daggerfall.",
+      "mapa": "herb-daggerfall",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "sentinel-punkt-01",
+      "nazwa": "Punkt 1",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Sentinel.",
+      "mapa": "herb-sentinel",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "sentinel-punkt-02",
+      "nazwa": "Punkt 2",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Sentinel.",
+      "mapa": "herb-sentinel",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "sentinel-punkt-03",
+      "nazwa": "Punkt 3",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Sentinel.",
+      "mapa": "herb-sentinel",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "sentinel-punkt-04",
+      "nazwa": "Punkt 4",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Sentinel.",
+      "mapa": "herb-sentinel",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "sentinel-punkt-05",
+      "nazwa": "Punkt 5",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Sentinel.",
+      "mapa": "herb-sentinel",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "sentinel-punkt-06",
+      "nazwa": "Punkt 6",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Sentinel.",
+      "mapa": "herb-sentinel",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "sentinel-punkt-07",
+      "nazwa": "Punkt 7",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Sentinel.",
+      "mapa": "herb-sentinel",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "sentinel-punkt-08",
+      "nazwa": "Punkt 8",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Sentinel.",
+      "mapa": "herb-sentinel",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "sentinel-punkt-09",
+      "nazwa": "Punkt 9",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Sentinel.",
+      "mapa": "herb-sentinel",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "sentinel-punkt-10",
+      "nazwa": "Punkt 10",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Sentinel.",
+      "mapa": "herb-sentinel",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "sentinel-punkt-11",
+      "nazwa": "Punkt 11",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Sentinel.",
+      "mapa": "herb-sentinel",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "sentinel-punkt-12",
+      "nazwa": "Punkt 12",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Sentinel.",
+      "mapa": "herb-sentinel",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "sentinel-punkt-13",
+      "nazwa": "Punkt 13",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Sentinel.",
+      "mapa": "herb-sentinel",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "sentinel-punkt-14",
+      "nazwa": "Punkt 14",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Sentinel.",
+      "mapa": "herb-sentinel",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "sentinel-punkt-15",
+      "nazwa": "Punkt 15",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Sentinel.",
+      "mapa": "herb-sentinel",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "sentinel-punkt-16",
+      "nazwa": "Punkt 16",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Sentinel.",
+      "mapa": "herb-sentinel",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "sentinel-punkt-17",
+      "nazwa": "Punkt 17",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Sentinel.",
+      "mapa": "herb-sentinel",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "sentinel-punkt-18",
+      "nazwa": "Punkt 18",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Sentinel.",
+      "mapa": "herb-sentinel",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "sentinel-punkt-19",
+      "nazwa": "Punkt 19",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Sentinel.",
+      "mapa": "herb-sentinel",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "sentinel-punkt-20",
+      "nazwa": "Punkt 20",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Sentinel.",
+      "mapa": "herb-sentinel",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "sentinel-punkt-21",
+      "nazwa": "Punkt 21",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Sentinel.",
+      "mapa": "herb-sentinel",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "sentinel-punkt-22",
+      "nazwa": "Punkt 22",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Sentinel.",
+      "mapa": "herb-sentinel",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "sentinel-punkt-23",
+      "nazwa": "Punkt 23",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Sentinel.",
+      "mapa": "herb-sentinel",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "sentinel-punkt-24",
+      "nazwa": "Punkt 24",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Sentinel.",
+      "mapa": "herb-sentinel",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "sentinel-punkt-25",
+      "nazwa": "Punkt 25",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Sentinel.",
+      "mapa": "herb-sentinel",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "wayrest-punkt-01",
+      "nazwa": "Punkt 1",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Wayrest.",
+      "mapa": "herb-wayrest",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "wayrest-punkt-02",
+      "nazwa": "Punkt 2",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Wayrest.",
+      "mapa": "herb-wayrest",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "wayrest-punkt-03",
+      "nazwa": "Punkt 3",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Wayrest.",
+      "mapa": "herb-wayrest",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "wayrest-punkt-04",
+      "nazwa": "Punkt 4",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Wayrest.",
+      "mapa": "herb-wayrest",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "wayrest-punkt-05",
+      "nazwa": "Punkt 5",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Wayrest.",
+      "mapa": "herb-wayrest",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "wayrest-punkt-06",
+      "nazwa": "Punkt 6",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Wayrest.",
+      "mapa": "herb-wayrest",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "wayrest-punkt-07",
+      "nazwa": "Punkt 7",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Wayrest.",
+      "mapa": "herb-wayrest",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "wayrest-punkt-08",
+      "nazwa": "Punkt 8",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Wayrest.",
+      "mapa": "herb-wayrest",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "wayrest-punkt-09",
+      "nazwa": "Punkt 9",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Wayrest.",
+      "mapa": "herb-wayrest",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "wayrest-punkt-10",
+      "nazwa": "Punkt 10",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Wayrest.",
+      "mapa": "herb-wayrest",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "wayrest-punkt-11",
+      "nazwa": "Punkt 11",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Wayrest.",
+      "mapa": "herb-wayrest",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "wayrest-punkt-12",
+      "nazwa": "Punkt 12",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Wayrest.",
+      "mapa": "herb-wayrest",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "wayrest-punkt-13",
+      "nazwa": "Punkt 13",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Wayrest.",
+      "mapa": "herb-wayrest",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "wayrest-punkt-14",
+      "nazwa": "Punkt 14",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Wayrest.",
+      "mapa": "herb-wayrest",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "wayrest-punkt-15",
+      "nazwa": "Punkt 15",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Wayrest.",
+      "mapa": "herb-wayrest",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "wayrest-punkt-16",
+      "nazwa": "Punkt 16",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Wayrest.",
+      "mapa": "herb-wayrest",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "wayrest-punkt-17",
+      "nazwa": "Punkt 17",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Wayrest.",
+      "mapa": "herb-wayrest",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "wayrest-punkt-18",
+      "nazwa": "Punkt 18",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Wayrest.",
+      "mapa": "herb-wayrest",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "wayrest-punkt-19",
+      "nazwa": "Punkt 19",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Wayrest.",
+      "mapa": "herb-wayrest",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "wayrest-punkt-20",
+      "nazwa": "Punkt 20",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Wayrest.",
+      "mapa": "herb-wayrest",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "wayrest-punkt-21",
+      "nazwa": "Punkt 21",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Wayrest.",
+      "mapa": "herb-wayrest",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "wayrest-punkt-22",
+      "nazwa": "Punkt 22",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Wayrest.",
+      "mapa": "herb-wayrest",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "wayrest-punkt-23",
+      "nazwa": "Punkt 23",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Wayrest.",
+      "mapa": "herb-wayrest",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "wayrest-punkt-24",
+      "nazwa": "Punkt 24",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Wayrest.",
+      "mapa": "herb-wayrest",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "wayrest-punkt-25",
+      "nazwa": "Punkt 25",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie rodu Wayrest.",
+      "mapa": "herb-wayrest",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "scoria-punkt-01",
+      "nazwa": "Punkt 1",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie Scorii.",
+      "mapa": "herb-scorii",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "scoria-punkt-02",
+      "nazwa": "Punkt 2",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie Scorii.",
+      "mapa": "herb-scorii",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "scoria-punkt-03",
+      "nazwa": "Punkt 3",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie Scorii.",
+      "mapa": "herb-scorii",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "scoria-punkt-04",
+      "nazwa": "Punkt 4",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie Scorii.",
+      "mapa": "herb-scorii",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "scoria-punkt-05",
+      "nazwa": "Punkt 5",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie Scorii.",
+      "mapa": "herb-scorii",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "scoria-punkt-06",
+      "nazwa": "Punkt 6",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie Scorii.",
+      "mapa": "herb-scorii",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "scoria-punkt-07",
+      "nazwa": "Punkt 7",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie Scorii.",
+      "mapa": "herb-scorii",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "scoria-punkt-08",
+      "nazwa": "Punkt 8",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie Scorii.",
+      "mapa": "herb-scorii",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "scoria-punkt-09",
+      "nazwa": "Punkt 9",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie Scorii.",
+      "mapa": "herb-scorii",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "scoria-punkt-10",
+      "nazwa": "Punkt 10",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie Scorii.",
+      "mapa": "herb-scorii",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "scoria-punkt-11",
+      "nazwa": "Punkt 11",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie Scorii.",
+      "mapa": "herb-scorii",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "scoria-punkt-12",
+      "nazwa": "Punkt 12",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie Scorii.",
+      "mapa": "herb-scorii",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "scoria-punkt-13",
+      "nazwa": "Punkt 13",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie Scorii.",
+      "mapa": "herb-scorii",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "scoria-punkt-14",
+      "nazwa": "Punkt 14",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie Scorii.",
+      "mapa": "herb-scorii",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "scoria-punkt-15",
+      "nazwa": "Punkt 15",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie Scorii.",
+      "mapa": "herb-scorii",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "scoria-punkt-16",
+      "nazwa": "Punkt 16",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie Scorii.",
+      "mapa": "herb-scorii",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "scoria-punkt-17",
+      "nazwa": "Punkt 17",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie Scorii.",
+      "mapa": "herb-scorii",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "scoria-punkt-18",
+      "nazwa": "Punkt 18",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie Scorii.",
+      "mapa": "herb-scorii",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "scoria-punkt-19",
+      "nazwa": "Punkt 19",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie Scorii.",
+      "mapa": "herb-scorii",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "scoria-punkt-20",
+      "nazwa": "Punkt 20",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie Scorii.",
+      "mapa": "herb-scorii",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "scoria-punkt-21",
+      "nazwa": "Punkt 21",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie Scorii.",
+      "mapa": "herb-scorii",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "scoria-punkt-22",
+      "nazwa": "Punkt 22",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie Scorii.",
+      "mapa": "herb-scorii",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "scoria-punkt-23",
+      "nazwa": "Punkt 23",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie Scorii.",
+      "mapa": "herb-scorii",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "scoria-punkt-24",
+      "nazwa": "Punkt 24",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie Scorii.",
+      "mapa": "herb-scorii",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "scoria-punkt-25",
+      "nazwa": "Punkt 25",
+      "aliasy": [],
+      "kategoria": "punkt",
+      "opis": "Punkt na herbie Scorii.",
+      "mapa": "herb-scorii",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
     }
   ]
 }

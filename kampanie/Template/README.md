@@ -22,7 +22,7 @@ mapy (generatory zapisują oba miejsca naraz; test pilnuje, żeby kopie były id
 | Plik | Co to jest |
 |---|---|
 | `kampania.json` | manifest: 3 mapy, 45 miejsc (w tym 8 do odkrycia), opisy, ustawienia domyślne |
-| `Rysunek_kraina.svg`, `Rysunek_palac.svg`, `Rysunek_pole_bitwy.svg` | rysunki od MG ze znacznikami — **osobny plik na każdą mapę** (w kampanii Iliac jest odwrotnie: jeden rysunek z panelami); aplikacja ich nie wczytuje |
+| `Rysunek_kraina.svg`, `Rysunek_palac.svg`, `Rysunek_pole_bitwy.svg` | rysunki od MG ze znacznikami — **osobny plik na każdą mapę** (tak samo w kampanii Iliac); aplikacja ich nie wczytuje |
 | `mapa_kraina.svg`, `mapa_palac.svg`, `mapa_pole-bitwy.svg` | mapy dla graczy — **robi je skrypt**, nie edytuj ręcznie |
 | `generator/` | skrypty Pythona, którymi narysowano trzy rysunki (las z setek drzew, góry, okopy, linie „odręczne”) — pomoc i przykład dla kolejnych map, nieobowiązkowe |
 

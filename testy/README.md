@@ -21,6 +21,9 @@ Pierwsze dwa uruchamia też GitHub Actions po każdej zmianie na `main` (zakład
 * Rejestr kampanii w teście to prawdziwy `kampanie.json` (Wzór, Kopiec Iliac) i
   dodatkowo „Kampania próbna” (domyślnie ukryta) — do sprawdzenia, że gracze widzą tylko
   kampanie udostępnione przez admina, w kolejności z rejestru.
+* Kampania Iliac: prawdziwy manifest, ale w teście zakładka „Miasto Iliac” jest ukryta na
+  start (w prawdziwym manifeście wszystkie zakładki są widoczne) — na niej test sprawdza
+  ukrywanie i odsłanianie zakładek.
 * Kampania Wzór: trzy mapy w kolorach oryginału, miejsca dostępne i ukryte, przejście do
   mapy szczegółowej, brak materiału MG; na telefonach i tablecie — pole bitwy bez
   przewijania w bok i stuknięcie w czołg.

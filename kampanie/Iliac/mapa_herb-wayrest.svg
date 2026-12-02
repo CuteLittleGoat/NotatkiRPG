@@ -1,0 +1,466 @@
+<!-- Mapa dla graczy w stylu Data-Slate. Plik wygenerowany przez narzedzia/przygotuj_mape.py na podstawie rysunku od MG — nie edytuj go ręcznie, tylko uruchom skrypt ponownie. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" class="mapa-slate" data-mapa="herb-wayrest" data-wersja="2026-12-02" role="img" aria-label="Mapa: Herb Wayrest" preserveAspectRatio="xMidYMid meet">
+ <defs>
+  <style>
+svg.mapa-slate[data-mapa="herb-wayrest"]{font-family:"Ubuntu Mono","DejaVu Sans Mono",Consolas,monospace}
+svg.mapa-slate[data-mapa="herb-wayrest"]:not(.motyw-oryginalny *){background:#020b05}
+svg.mapa-slate[data-mapa="herb-wayrest"]:not(.motyw-oryginalny *) .h{paint-order:stroke;stroke:#020b05;stroke-width:3px;stroke-linejoin:round}
+svg.mapa-slate[data-mapa="herb-wayrest"]:not(.motyw-oryginalny *) .ds-f0{fill:#020b05}
+svg.mapa-slate[data-mapa="herb-wayrest"]:not(.motyw-oryginalny *) .ds-f1{fill:#030d06}
+svg.mapa-slate[data-mapa="herb-wayrest"]:not(.motyw-oryginalny *) .ds-f6{fill:#08190d}
+svg.mapa-slate[data-mapa="herb-wayrest"]:not(.motyw-oryginalny *) .ds-f7{fill:#091b0e}
+svg.mapa-slate[data-mapa="herb-wayrest"]:not(.motyw-oryginalny *) .ds-f8{fill:#0a1e10}
+svg.mapa-slate[data-mapa="herb-wayrest"]:not(.motyw-oryginalny *) .ds-f9{fill:#0c2011}
+svg.mapa-slate[data-mapa="herb-wayrest"]:not(.motyw-oryginalny *) .ds-f10{fill:#0d2212}
+svg.mapa-slate[data-mapa="herb-wayrest"]:not(.motyw-oryginalny *) .ds-f16{fill:#13301b}
+svg.mapa-slate[data-mapa="herb-wayrest"]:not(.motyw-oryginalny *) .ds-f20{fill:#173a20}
+svg.mapa-slate[data-mapa="herb-wayrest"]:not(.motyw-oryginalny *) .ds-f22{fill:#193e23}
+svg.mapa-slate[data-mapa="herb-wayrest"]:not(.motyw-oryginalny *) .ds-f25{fill:#1c4627}
+svg.mapa-slate[data-mapa="herb-wayrest"]:not(.motyw-oryginalny *) .ds-f36{fill:#285f36}
+svg.mapa-slate[data-mapa="herb-wayrest"]:not(.motyw-oryginalny *) .ds-f40{fill:#2c693b}
+svg.mapa-slate[data-mapa="herb-wayrest"]:not(.motyw-oryginalny *) .ds-f93{fill:#65e583}
+svg.mapa-slate[data-mapa="herb-wayrest"]:not(.motyw-oryginalny *) .ds-f100{fill:#6cf58c}
+svg.mapa-slate[data-mapa="herb-wayrest"]:not(.motyw-oryginalny *) .ds-s0{stroke:#020b05}
+svg.mapa-slate[data-mapa="herb-wayrest"]:not(.motyw-oryginalny *) .ds-s13{stroke:#102917}
+svg.mapa-slate[data-mapa="herb-wayrest"]:not(.motyw-oryginalny *) .ds-s27{stroke:#1f4a29}
+svg.mapa-slate[data-mapa="herb-wayrest"]:not(.motyw-oryginalny *) .ds-s32{stroke:#245630}
+svg.mapa-slate[data-mapa="herb-wayrest"]:not(.motyw-oryginalny *) .ds-s93{stroke:#65e583}
+svg.mapa-slate[data-mapa="herb-wayrest"]:not(.motyw-oryginalny *) .ds-s100{stroke:#6cf58c}
+svg.mapa-slate[data-mapa="herb-wayrest"]:not(.motyw-oryginalny *) .ds-c0{stop-color:#020b05}
+svg.mapa-slate[data-mapa="herb-wayrest"]:not(.motyw-oryginalny *) .ds-c2{stop-color:#041008}
+svg.mapa-slate[data-mapa="herb-wayrest"]:not(.motyw-oryginalny *) .ds-c3{stop-color:#051209}
+svg.mapa-slate[data-mapa="herb-wayrest"]:not(.motyw-oryginalny *) .ds-c4{stop-color:#06140a}
+svg.mapa-slate[data-mapa="herb-wayrest"]:not(.motyw-oryginalny *) .ds-c7{stop-color:#091b0e}
+svg.mapa-slate[data-mapa="herb-wayrest"]:not(.motyw-oryginalny *) .ds-c8{stop-color:#0a1e10}
+svg.mapa-slate[data-mapa="herb-wayrest"]:not(.motyw-oryginalny *) .ds-c11{stop-color:#0e2514}
+svg.mapa-slate[data-mapa="herb-wayrest"]:not(.motyw-oryginalny *) .ds-c18{stop-color:#15351d}
+svg.mapa-slate[data-mapa="herb-wayrest"]:not(.motyw-oryginalny *) .ds-c19{stop-color:#16371f}
+svg.mapa-slate[data-mapa="herb-wayrest"]:not(.motyw-oryginalny *) .ds-c20{stop-color:#173a20}
+svg.mapa-slate[data-mapa="herb-wayrest"]:not(.motyw-oryginalny *) .ds-c28{stop-color:#204d2b}
+svg.mapa-slate[data-mapa="herb-wayrest"]:not(.motyw-oryginalny *) .ds-c29{stop-color:#214f2c}
+svg.mapa-slate[data-mapa="herb-wayrest"]:not(.motyw-oryginalny *) .ds-c33{stop-color:#255832}
+svg.mapa-slate[data-mapa="herb-wayrest"]:not(.motyw-oryginalny *) .ds-c37{stop-color:#296237}
+svg.mapa-slate[data-mapa="herb-wayrest"]:not(.motyw-oryginalny *) .ds-c39{stop-color:#2b663a}
+.motyw-bursztynowy svg.mapa-slate[data-mapa="herb-wayrest"]{background:#0d0702}
+.motyw-bursztynowy svg.mapa-slate[data-mapa="herb-wayrest"] .h{paint-order:stroke;stroke:#0d0702;stroke-width:3px;stroke-linejoin:round}
+.motyw-bursztynowy svg.mapa-slate[data-mapa="herb-wayrest"] .ds-f0{fill:#0d0702}
+.motyw-bursztynowy svg.mapa-slate[data-mapa="herb-wayrest"] .ds-f1{fill:#0f0903}
+.motyw-bursztynowy svg.mapa-slate[data-mapa="herb-wayrest"] .ds-f6{fill:#1c1106}
+.motyw-bursztynowy svg.mapa-slate[data-mapa="herb-wayrest"] .ds-f7{fill:#1e1307}
+.motyw-bursztynowy svg.mapa-slate[data-mapa="herb-wayrest"] .ds-f8{fill:#201508}
+.motyw-bursztynowy svg.mapa-slate[data-mapa="herb-wayrest"] .ds-f9{fill:#231608}
+.motyw-bursztynowy svg.mapa-slate[data-mapa="herb-wayrest"] .ds-f10{fill:#251809}
+.motyw-bursztynowy svg.mapa-slate[data-mapa="herb-wayrest"] .ds-f16{fill:#34230d}
+.motyw-bursztynowy svg.mapa-slate[data-mapa="herb-wayrest"] .ds-f20{fill:#3d2910}
+.motyw-bursztynowy svg.mapa-slate[data-mapa="herb-wayrest"] .ds-f22{fill:#422d11}
+.motyw-bursztynowy svg.mapa-slate[data-mapa="herb-wayrest"] .ds-f25{fill:#4a3213}
+.motyw-bursztynowy svg.mapa-slate[data-mapa="herb-wayrest"] .ds-f36{fill:#64451b}
+.motyw-bursztynowy svg.mapa-slate[data-mapa="herb-wayrest"] .ds-f40{fill:#6e4c1e}
+.motyw-bursztynowy svg.mapa-slate[data-mapa="herb-wayrest"] .ds-f93{fill:#eea742}
+.motyw-bursztynowy svg.mapa-slate[data-mapa="herb-wayrest"] .ds-f100{fill:#ffb347}
+.motyw-bursztynowy svg.mapa-slate[data-mapa="herb-wayrest"] .ds-s0{stroke:#0d0702}
+.motyw-bursztynowy svg.mapa-slate[data-mapa="herb-wayrest"] .ds-s13{stroke:#2c1d0b}
+.motyw-bursztynowy svg.mapa-slate[data-mapa="herb-wayrest"] .ds-s27{stroke:#4e3515}
+.motyw-bursztynowy svg.mapa-slate[data-mapa="herb-wayrest"] .ds-s32{stroke:#5a3e18}
+.motyw-bursztynowy svg.mapa-slate[data-mapa="herb-wayrest"] .ds-s93{stroke:#eea742}
+.motyw-bursztynowy svg.mapa-slate[data-mapa="herb-wayrest"] .ds-s100{stroke:#ffb347}
+.motyw-bursztynowy svg.mapa-slate[data-mapa="herb-wayrest"] .ds-c0{stop-color:#0d0702}
+.motyw-bursztynowy svg.mapa-slate[data-mapa="herb-wayrest"] .ds-c2{stop-color:#120a03}
+.motyw-bursztynowy svg.mapa-slate[data-mapa="herb-wayrest"] .ds-c3{stop-color:#140c04}
+.motyw-bursztynowy svg.mapa-slate[data-mapa="herb-wayrest"] .ds-c4{stop-color:#170e05}
+.motyw-bursztynowy svg.mapa-slate[data-mapa="herb-wayrest"] .ds-c7{stop-color:#1e1307}
+.motyw-bursztynowy svg.mapa-slate[data-mapa="herb-wayrest"] .ds-c8{stop-color:#201508}
+.motyw-bursztynowy svg.mapa-slate[data-mapa="herb-wayrest"] .ds-c11{stop-color:#281a0a}
+.motyw-bursztynowy svg.mapa-slate[data-mapa="herb-wayrest"] .ds-c18{stop-color:#39260e}
+.motyw-bursztynowy svg.mapa-slate[data-mapa="herb-wayrest"] .ds-c19{stop-color:#3b280f}
+.motyw-bursztynowy svg.mapa-slate[data-mapa="herb-wayrest"] .ds-c20{stop-color:#3d2910}
+.motyw-bursztynowy svg.mapa-slate[data-mapa="herb-wayrest"] .ds-c28{stop-color:#513715}
+.motyw-bursztynowy svg.mapa-slate[data-mapa="herb-wayrest"] .ds-c29{stop-color:#533916}
+.motyw-bursztynowy svg.mapa-slate[data-mapa="herb-wayrest"] .ds-c33{stop-color:#5d4019}
+.motyw-bursztynowy svg.mapa-slate[data-mapa="herb-wayrest"] .ds-c37{stop-color:#67471c}
+.motyw-bursztynowy svg.mapa-slate[data-mapa="herb-wayrest"] .ds-c39{stop-color:#6b4a1d}
+.motyw-czerwony svg.mapa-slate[data-mapa="herb-wayrest"]{background:#0d0303}
+.motyw-czerwony svg.mapa-slate[data-mapa="herb-wayrest"] .h{paint-order:stroke;stroke:#0d0303;stroke-width:3px;stroke-linejoin:round}
+.motyw-czerwony svg.mapa-slate[data-mapa="herb-wayrest"] .ds-f0{fill:#0d0303}
+.motyw-czerwony svg.mapa-slate[data-mapa="herb-wayrest"] .ds-f1{fill:#0f0404}
+.motyw-czerwony svg.mapa-slate[data-mapa="herb-wayrest"] .ds-f6{fill:#1c0807}
+.motyw-czerwony svg.mapa-slate[data-mapa="herb-wayrest"] .ds-f7{fill:#1e0908}
+.motyw-czerwony svg.mapa-slate[data-mapa="herb-wayrest"] .ds-f8{fill:#200a09}
+.motyw-czerwony svg.mapa-slate[data-mapa="herb-wayrest"] .ds-f9{fill:#230b0a}
+.motyw-czerwony svg.mapa-slate[data-mapa="herb-wayrest"] .ds-f10{fill:#250c0a}
+.motyw-czerwony svg.mapa-slate[data-mapa="herb-wayrest"] .ds-f16{fill:#34110f}
+.motyw-czerwony svg.mapa-slate[data-mapa="herb-wayrest"] .ds-f20{fill:#3d1512}
+.motyw-czerwony svg.mapa-slate[data-mapa="herb-wayrest"] .ds-f22{fill:#421713}
+.motyw-czerwony svg.mapa-slate[data-mapa="herb-wayrest"] .ds-f25{fill:#4a1916}
+.motyw-czerwony svg.mapa-slate[data-mapa="herb-wayrest"] .ds-f36{fill:#64231e}
+.motyw-czerwony svg.mapa-slate[data-mapa="herb-wayrest"] .ds-f40{fill:#6e2721}
+.motyw-czerwony svg.mapa-slate[data-mapa="herb-wayrest"] .ds-f93{fill:#ee5648}
+.motyw-czerwony svg.mapa-slate[data-mapa="herb-wayrest"] .ds-f100{fill:#ff5c4d}
+.motyw-czerwony svg.mapa-slate[data-mapa="herb-wayrest"] .ds-s0{stroke:#0d0303}
+.motyw-czerwony svg.mapa-slate[data-mapa="herb-wayrest"] .ds-s13{stroke:#2c0f0d}
+.motyw-czerwony svg.mapa-slate[data-mapa="herb-wayrest"] .ds-s27{stroke:#4e1b17}
+.motyw-czerwony svg.mapa-slate[data-mapa="herb-wayrest"] .ds-s32{stroke:#5a1f1b}
+.motyw-czerwony svg.mapa-slate[data-mapa="herb-wayrest"] .ds-s93{stroke:#ee5648}
+.motyw-czerwony svg.mapa-slate[data-mapa="herb-wayrest"] .ds-s100{stroke:#ff5c4d}
+.motyw-czerwony svg.mapa-slate[data-mapa="herb-wayrest"] .ds-c0{stop-color:#0d0303}
+.motyw-czerwony svg.mapa-slate[data-mapa="herb-wayrest"] .ds-c2{stop-color:#120504}
+.motyw-czerwony svg.mapa-slate[data-mapa="herb-wayrest"] .ds-c3{stop-color:#140605}
+.motyw-czerwony svg.mapa-slate[data-mapa="herb-wayrest"] .ds-c4{stop-color:#170706}
+.motyw-czerwony svg.mapa-slate[data-mapa="herb-wayrest"] .ds-c7{stop-color:#1e0908}
+.motyw-czerwony svg.mapa-slate[data-mapa="herb-wayrest"] .ds-c8{stop-color:#200a09}
+.motyw-czerwony svg.mapa-slate[data-mapa="herb-wayrest"] .ds-c11{stop-color:#280d0b}
+.motyw-czerwony svg.mapa-slate[data-mapa="herb-wayrest"] .ds-c18{stop-color:#391310}
+.motyw-czerwony svg.mapa-slate[data-mapa="herb-wayrest"] .ds-c19{stop-color:#3b1411}
+.motyw-czerwony svg.mapa-slate[data-mapa="herb-wayrest"] .ds-c20{stop-color:#3d1512}
+.motyw-czerwony svg.mapa-slate[data-mapa="herb-wayrest"] .ds-c28{stop-color:#511c18}
+.motyw-czerwony svg.mapa-slate[data-mapa="herb-wayrest"] .ds-c29{stop-color:#531d18}
+.motyw-czerwony svg.mapa-slate[data-mapa="herb-wayrest"] .ds-c33{stop-color:#5d201b}
+.motyw-czerwony svg.mapa-slate[data-mapa="herb-wayrest"] .ds-c37{stop-color:#67241e}
+.motyw-czerwony svg.mapa-slate[data-mapa="herb-wayrest"] .ds-c39{stop-color:#6b2620}
+.motyw-oryginalny svg.mapa-slate[data-mapa="herb-wayrest"] .h{paint-order:stroke;stroke:#ece3cc;stroke-width:3px;stroke-linejoin:round}
+</style>
+  <linearGradient id="herb-wayrest-bledny-plat" x1="0%" y1="0%" x2="72%" y2="100%">
+   <stop offset="0%" stop-color="#fffef8" class="ds-c0" />
+   <stop offset="48%" stop-color="#fff8e9" class="ds-c0" />
+   <stop offset="100%" stop-color="#eddcbb" class="ds-c4" />
+  </linearGradient>
+  <linearGradient id="herb-wayrest-plat-swiatlo" x1="15%" y1="0%" x2="65%" y2="100%">
+   <stop offset="0%" stop-color="#ffffff" class="ds-c0" />
+   <stop offset="52%" stop-color="#fffdf2" class="ds-c0" />
+   <stop offset="100%" stop-color="#f2e5cb" class="ds-c2" />
+  </linearGradient>
+  <linearGradient id="herb-wayrest-plat-cien" x1="0%" y1="10%" x2="70%" y2="100%">
+   <stop offset="0%" stop-color="#fffcf0" class="ds-c0" />
+   <stop offset="100%" stop-color="#d4b88d" class="ds-c11" />
+  </linearGradient>
+  <linearGradient id="herb-wayrest-zielony-lisc" x1="10%" y1="0%" x2="90%" y2="100%">
+   <stop offset="0%" stop-color="#639e22" class="ds-c20" />
+   <stop offset="42%" stop-color="#397a20" class="ds-c28" />
+   <stop offset="100%" stop-color="#1e4a18" class="ds-c39" />
+  </linearGradient>
+  <linearGradient id="herb-wayrest-niebieski-tarcza" x1="0%" y1="0%" x2="70%" y2="100%">
+   <stop offset="0%" stop-color="#2068b7" class="ds-c29" />
+   <stop offset="54%" stop-color="#14569c" class="ds-c33" />
+   <stop offset="100%" stop-color="#104785" class="ds-c37" />
+  </linearGradient>
+  <linearGradient id="herb-wayrest-zloto-tarcza" x1="0%" y1="0%" x2="100%" y2="100%">
+   <stop offset="0%" stop-color="#ffe05b" class="ds-c3" />
+   <stop offset="30%" stop-color="#f9be23" class="ds-c8" />
+   <stop offset="100%" stop-color="#c88705" class="ds-c19" />
+  </linearGradient>
+  <radialGradient id="herb-wayrest-srodek-rozy" cx="36%" cy="25%" r="85%">
+   <stop offset="0%" stop-color="#ffe979" class="ds-c2" />
+   <stop offset="55%" stop-color="#f9c52c" class="ds-c7" />
+   <stop offset="100%" stop-color="#c98e0b" class="ds-c18" />
+  </radialGradient>
+  <clipPath id="herb-wayrest-kadr">
+   <rect x="0" y="0" width="1000" height="1000" rx="8" />
+  </clipPath>
+ </defs>
+ <g class="ds-rysunek" clip-path="url(#herb-wayrest-kadr)">
+  <rect x="0" y="0" width="1000" height="1000" fill="#bd8509" class="ds-f20" />
+  <rect x="5" y="5" width="990" height="990" fill="#f3d51d" class="ds-f6" />
+  <rect x="19" y="19" width="962" height="962" fill="#b17d06" class="ds-f22" />
+  <rect x="27" y="27" width="946" height="946" fill="#341d30" class="ds-f40" />
+  <rect x="29" y="29" width="942" height="8" fill="#f5ca0b" class="ds-f10" />
+  <rect x="29" y="963" width="942" height="8" fill="#f5ca0b" class="ds-f10" />
+  <rect x="29" y="37" width="8" height="926" fill="#f5ca0b" class="ds-f10" />
+  <rect x="963" y="37" width="8" height="926" fill="#f5ca0b" class="ds-f10" />
+  <rect x="44" y="44" width="912" height="912" fill="#b88c0a" class="ds-f20" />
+  <rect x="49" y="49" width="902" height="902" fill="#341d30" class="ds-f40" />
+  <rect x="0" y="0" width="52" height="52" fill="#bb8c0b" class="ds-f36" />
+  <rect x="4" y="4" width="44" height="44" fill="#ffe337" class="ds-f6" />
+  <path d="M7 7H45L34 18H18V34L7 45Z" fill="#fff28d" class="ds-f0" />
+  <rect x="16" y="16" width="20" height="20" fill="#e8b900" class="ds-f25" />
+  <rect x="0" y="948" width="52" height="52" fill="#bb8c0b" class="ds-f36" />
+  <rect x="4" y="952" width="44" height="44" fill="#ffe337" class="ds-f6" />
+  <path d="M7 955H45L34 966H18V982L7 993Z" fill="#fff28d" class="ds-f0" />
+  <rect x="16" y="964" width="20" height="20" fill="#e8b900" class="ds-f25" />
+  <rect x="948" y="0" width="52" height="52" fill="#bb8c0b" class="ds-f36" />
+  <rect x="952" y="4" width="44" height="44" fill="#ffe337" class="ds-f6" />
+  <path d="M955 7H993L982 18H966V34L955 45Z" fill="#fff28d" class="ds-f0" />
+  <rect x="964" y="16" width="20" height="20" fill="#e8b900" class="ds-f25" />
+  <rect x="948" y="948" width="52" height="52" fill="#bb8c0b" class="ds-f36" />
+  <rect x="952" y="952" width="44" height="44" fill="#ffe337" class="ds-f6" />
+  <path d="M955 955H993L982 966H966V982L955 993Z" fill="#fff28d" class="ds-f0" />
+  <rect x="964" y="964" width="20" height="20" fill="#e8b900" class="ds-f25" />
+  <g transform="translate(58 63) scale(1 1)">
+   <path d="M0,98 C8,24 68,15 104,33 C149,54 148,104 118,116 C89,128 71,102 84,86 C94,74 111,81 109,93 M5,142 C34,168 58,149 53,128 C47,109 19,111 23,126 M38,54 C68,23 108,46 95,64 C78,81 63,58 75,53 M129,75 C153,47 182,57 185,79 C189,99 173,114 160,104" fill="none" stroke="#e4b51c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" class="ds-s27" />
+   <path d="M5 97 C13 46 65 24 99 40" fill="none" stroke="#f5d53c" stroke-width="2.3" stroke-linecap="round" class="ds-s13" />
+  </g>
+  <g transform="translate(942 63) scale(-1 1)">
+   <path d="M0,98 C8,24 68,15 104,33 C149,54 148,104 118,116 C89,128 71,102 84,86 C94,74 111,81 109,93 M5,142 C34,168 58,149 53,128 C47,109 19,111 23,126 M38,54 C68,23 108,46 95,64 C78,81 63,58 75,53 M129,75 C153,47 182,57 185,79 C189,99 173,114 160,104" fill="none" stroke="#e4b51c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" class="ds-s27" />
+   <path d="M5 97 C13 46 65 24 99 40" fill="none" stroke="#f5d53c" stroke-width="2.3" stroke-linecap="round" class="ds-s13" />
+  </g>
+  <g transform="translate(58 937) scale(1 -1)">
+   <path d="M0,98 C8,24 68,15 104,33 C149,54 148,104 118,116 C89,128 71,102 84,86 C94,74 111,81 109,93 M5,142 C34,168 58,149 53,128 C47,109 19,111 23,126 M38,54 C68,23 108,46 95,64 C78,81 63,58 75,53 M129,75 C153,47 182,57 185,79 C189,99 173,114 160,104" fill="none" stroke="#e4b51c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" class="ds-s27" />
+   <path d="M5 97 C13 46 65 24 99 40" fill="none" stroke="#f5d53c" stroke-width="2.3" stroke-linecap="round" class="ds-s13" />
+  </g>
+  <g transform="translate(942 937) scale(-1 -1)">
+   <path d="M0,98 C8,24 68,15 104,33 C149,54 148,104 118,116 C89,128 71,102 84,86 C94,74 111,81 109,93 M5,142 C34,168 58,149 53,128 C47,109 19,111 23,126 M38,54 C68,23 108,46 95,64 C78,81 63,58 75,53 M129,75 C153,47 182,57 185,79 C189,99 173,114 160,104" fill="none" stroke="#e4b51c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" class="ds-s27" />
+   <path d="M5 97 C13 46 65 24 99 40" fill="none" stroke="#f5d53c" stroke-width="2.3" stroke-linecap="round" class="ds-s13" />
+  </g>
+  <path d="M160 135 H840 V585 C840 750 695 847 500 863 C305 847 160 750 160 585 Z" fill="url(#herb-wayrest-zloto-tarcza)" />
+  <path d="M191 165 H809 V578 C809 722 686 811 500 830 C314 811 191 722 191 578 Z" fill="url(#herb-wayrest-niebieski-tarcza)" />
+  <path d="M489 165 H511 V473 H489Z" fill="#dca421" class="ds-f20" />
+  <path d="M191 462 H809 V486 H191Z" fill="#dca421" class="ds-f16" />
+  <g transform="translate(345 319) rotate(-6) scale(0.99 0.92)">
+   <g fill="url(#herb-wayrest-zielony-lisc)">
+    <path d="M-49 -57 C-76 -79 -96 -106 -126 -125 C-119 -86 -98 -58 -67 -37 Z" fill="url(#herb-wayrest-zielony-lisc)" />
+    <path d="M52 -60 C78 -85 97 -114 128 -124 C117 -78 95 -55 67 -35 Z" fill="url(#herb-wayrest-zielony-lisc)" />
+    <path d="M-65 38 C-94 54 -112 86 -126 113 C-90 102 -66 81 -46 59 Z" fill="url(#herb-wayrest-zielony-lisc)" />
+    <path d="M64 41 C94 57 116 82 124 109 C93 105 69 85 46 60 Z" fill="url(#herb-wayrest-zielony-lisc)" />
+   </g>
+   <g fill="none" stroke="#a6bd43" stroke-width="2.8" stroke-linecap="round">
+    <path d="M-118 -117 Q-78 -75 -57 -56 M119 -116 Q83 -74 55 -52 M-117 104 Q-81 78 -54 51 M116 101 Q85 79 53 54" fill="none" class="ds-s32" />
+   </g>
+   <path d="M-99 -43 C-123 -64 -110 -105 -73 -104 C-57 -127 -14 -125 15 -107 C43 -124 75 -114 89 -85 C119 -78 126 -42 107 -19 C133 17 114 53 91 61 C70 101 37 107 11 99 C-24 122 -62 103 -73 82 C-111 75 -121 43 -101 14 C-123 -8 -120 -29 -99 -43 Z" fill="#dfc69e" class="ds-f8" />
+   <path d="M-94 -44 C-110 -75 -100 -99 -70 -96 C-46 -112 -20 -111 -4 -93 C-14 -57 -24 -34 -39 -7 C-69 -11 -91 -22 -94 -44 Z" fill="url(#herb-wayrest-plat-swiatlo)" />
+   <path d="M-70 -93 C-60 -123 -27 -113 -10 -105 C14 -128 53 -109 65 -86 C67 -48 48 -26 24 -21 C-7 -27 -37 -40 -70 -93 Z" fill="url(#herb-wayrest-bledny-plat)" />
+   <path d="M59 -88 C88 -110 107 -76 99 -51 C128 -30 115 -3 92 17 C68 37 42 35 28 7 C40 -23 55 -55 59 -88 Z" fill="url(#herb-wayrest-plat-swiatlo)" />
+   <path d="M94 -9 C129 20 102 56 79 57 C61 91 32 100 6 87 C-16 67 -6 37 22 20 C52 31 76 17 94 -9 Z" fill="url(#herb-wayrest-bledny-plat)" />
+   <path d="M8 85 C-27 115 -56 98 -67 74 C-108 74 -118 36 -94 10 C-75 -4 -51 10 -34 26 C-16 46 -3 63 8 85 Z" fill="url(#herb-wayrest-plat-swiatlo)" />
+   <path d="M-71 11 C-77 -24 -58 -64 -24 -69 C-2 -82 37 -75 53 -52 C73 -28 66 14 40 29 C12 48 -24 47 -49 34 Z" fill="#ddc298" class="ds-f9" />
+   <path d="M-68 -3 C-65 -43 -42 -70 -17 -65 C9 -82 43 -62 46 -39 C33 -22 18 -13 5 -12 C-28 -20 -38 13 -68 -3 Z" fill="url(#herb-wayrest-plat-swiatlo)" />
+   <path d="M44 -54 C66 -38 68 -12 52 5 C44 29 24 38 4 31 C-5 20 8 10 25 -4 C38 -19 40 -40 44 -54 Z" fill="url(#herb-wayrest-bledny-plat)" />
+   <path d="M-55 -18 C-26 -5 -4 7 -13 30 C-32 49 -65 27 -69 4 C-72 -7 -63 -15 -55 -18 Z" fill="url(#herb-wayrest-plat-cien)" />
+   <path d="M-42 -43 C-18 -62 8 -60 25 -44 C38 -28 34 -6 13 2 C-7 9 -29 -5 -37 -21 Z" fill="#ead3aa" class="ds-f8" />
+   <path d="M-30 -44 C-8 -65 24 -52 30 -31 C25 -6 0 -1 -17 -17 C-27 -24 -31 -32 -30 -44 Z" fill="url(#herb-wayrest-plat-swiatlo)" />
+   <path d="M-29 -32 C-4 -51 10 -45 17 -29 C16 -15 -2 -9 -14 -18 C-22 -23 -19 -29 -29 -32 Z" fill="#e3c69a" class="ds-f16" />
+   <path d="M-37 -17 C-36 -43 -17 -62 8 -57 C-17 -52 -13 -37 5 -34 C25 -34 35 -19 28 -3 C20 14 -2 19 -15 4 C1 8 18 0 13 -13 C7 -24 -13 -19 -22 -11 C-31 -6 -31 9 -19 16 C-42 6 -45 -7 -37 -17 Z" fill="url(#herb-wayrest-plat-swiatlo)" />
+   <path d="M-43 9 C-23 23 -2 26 24 11 C40 3 54 0 68 12 C51 33 24 46 -6 39 C-27 36 -41 28 -43 9 Z" fill="url(#herb-wayrest-plat-swiatlo)" />
+   <path d="M-84 11 C-67 34 -39 43 -19 42 C-6 48 11 61 40 57 C23 83 -10 85 -35 68 C-62 60 -78 34 -84 11 Z" fill="url(#herb-wayrest-bledny-plat)" />
+   <path d="M-65 58 C-26 71 3 80 32 64 C48 57 70 51 80 31 C83 66 52 87 20 86 C-17 94 -50 82 -65 58 Z" fill="url(#herb-wayrest-plat-swiatlo)" />
+   <g fill="none" stroke="#fffef5" stroke-width="3" stroke-linecap="round">
+    <path d="M-85 -75 Q-64 -103 -33 -93 M-39 -105 Q-14 -118 7 -101 M64 -86 Q83 -87 94 -63" fill="none" class="ds-s0" />
+    <path d="M-65 -33 Q-43 -65 -14 -62 M-22 -48 Q3 -66 24 -44 M13 -11 Q30 -19 34 -32" fill="none" class="ds-s0" />
+    <path d="M-73 18 Q-60 46 -34 48 M-37 14 Q-9 36 22 25 M3 66 Q34 72 59 53" fill="none" class="ds-s0" />
+   </g>
+   <ellipse cx="4" cy="-27" rx="10" ry="7" fill="url(#herb-wayrest-srodek-rozy)" />
+   <circle cx="0" cy="-30" r="2.8" fill="#fff1aa" class="ds-f0" />
+   <circle cx="10" cy="-28" r="2.5" fill="#ffe079" class="ds-f7" />
+  </g>
+  <g transform="translate(655 319) rotate(7) scale(0.99 0.92)">
+   <g fill="url(#herb-wayrest-zielony-lisc)">
+    <path d="M-49 -57 C-76 -79 -96 -106 -126 -125 C-119 -86 -98 -58 -67 -37 Z" fill="url(#herb-wayrest-zielony-lisc)" />
+    <path d="M52 -60 C78 -85 97 -114 128 -124 C117 -78 95 -55 67 -35 Z" fill="url(#herb-wayrest-zielony-lisc)" />
+    <path d="M-65 38 C-94 54 -112 86 -126 113 C-90 102 -66 81 -46 59 Z" fill="url(#herb-wayrest-zielony-lisc)" />
+    <path d="M64 41 C94 57 116 82 124 109 C93 105 69 85 46 60 Z" fill="url(#herb-wayrest-zielony-lisc)" />
+   </g>
+   <g fill="none" stroke="#a6bd43" stroke-width="2.8" stroke-linecap="round">
+    <path d="M-118 -117 Q-78 -75 -57 -56 M119 -116 Q83 -74 55 -52 M-117 104 Q-81 78 -54 51 M116 101 Q85 79 53 54" fill="none" class="ds-s32" />
+   </g>
+   <path d="M-99 -43 C-123 -64 -110 -105 -73 -104 C-57 -127 -14 -125 15 -107 C43 -124 75 -114 89 -85 C119 -78 126 -42 107 -19 C133 17 114 53 91 61 C70 101 37 107 11 99 C-24 122 -62 103 -73 82 C-111 75 -121 43 -101 14 C-123 -8 -120 -29 -99 -43 Z" fill="#dfc69e" class="ds-f8" />
+   <path d="M-94 -44 C-110 -75 -100 -99 -70 -96 C-46 -112 -20 -111 -4 -93 C-14 -57 -24 -34 -39 -7 C-69 -11 -91 -22 -94 -44 Z" fill="url(#herb-wayrest-plat-swiatlo)" />
+   <path d="M-70 -93 C-60 -123 -27 -113 -10 -105 C14 -128 53 -109 65 -86 C67 -48 48 -26 24 -21 C-7 -27 -37 -40 -70 -93 Z" fill="url(#herb-wayrest-bledny-plat)" />
+   <path d="M59 -88 C88 -110 107 -76 99 -51 C128 -30 115 -3 92 17 C68 37 42 35 28 7 C40 -23 55 -55 59 -88 Z" fill="url(#herb-wayrest-plat-swiatlo)" />
+   <path d="M94 -9 C129 20 102 56 79 57 C61 91 32 100 6 87 C-16 67 -6 37 22 20 C52 31 76 17 94 -9 Z" fill="url(#herb-wayrest-bledny-plat)" />
+   <path d="M8 85 C-27 115 -56 98 -67 74 C-108 74 -118 36 -94 10 C-75 -4 -51 10 -34 26 C-16 46 -3 63 8 85 Z" fill="url(#herb-wayrest-plat-swiatlo)" />
+   <path d="M-71 11 C-77 -24 -58 -64 -24 -69 C-2 -82 37 -75 53 -52 C73 -28 66 14 40 29 C12 48 -24 47 -49 34 Z" fill="#ddc298" class="ds-f9" />
+   <path d="M-68 -3 C-65 -43 -42 -70 -17 -65 C9 -82 43 -62 46 -39 C33 -22 18 -13 5 -12 C-28 -20 -38 13 -68 -3 Z" fill="url(#herb-wayrest-plat-swiatlo)" />
+   <path d="M44 -54 C66 -38 68 -12 52 5 C44 29 24 38 4 31 C-5 20 8 10 25 -4 C38 -19 40 -40 44 -54 Z" fill="url(#herb-wayrest-bledny-plat)" />
+   <path d="M-55 -18 C-26 -5 -4 7 -13 30 C-32 49 -65 27 -69 4 C-72 -7 -63 -15 -55 -18 Z" fill="url(#herb-wayrest-plat-cien)" />
+   <path d="M-42 -43 C-18 -62 8 -60 25 -44 C38 -28 34 -6 13 2 C-7 9 -29 -5 -37 -21 Z" fill="#ead3aa" class="ds-f8" />
+   <path d="M-30 -44 C-8 -65 24 -52 30 -31 C25 -6 0 -1 -17 -17 C-27 -24 -31 -32 -30 -44 Z" fill="url(#herb-wayrest-plat-swiatlo)" />
+   <path d="M-29 -32 C-4 -51 10 -45 17 -29 C16 -15 -2 -9 -14 -18 C-22 -23 -19 -29 -29 -32 Z" fill="#e3c69a" class="ds-f16" />
+   <path d="M-37 -17 C-36 -43 -17 -62 8 -57 C-17 -52 -13 -37 5 -34 C25 -34 35 -19 28 -3 C20 14 -2 19 -15 4 C1 8 18 0 13 -13 C7 -24 -13 -19 -22 -11 C-31 -6 -31 9 -19 16 C-42 6 -45 -7 -37 -17 Z" fill="url(#herb-wayrest-plat-swiatlo)" />
+   <path d="M-43 9 C-23 23 -2 26 24 11 C40 3 54 0 68 12 C51 33 24 46 -6 39 C-27 36 -41 28 -43 9 Z" fill="url(#herb-wayrest-plat-swiatlo)" />
+   <path d="M-84 11 C-67 34 -39 43 -19 42 C-6 48 11 61 40 57 C23 83 -10 85 -35 68 C-62 60 -78 34 -84 11 Z" fill="url(#herb-wayrest-bledny-plat)" />
+   <path d="M-65 58 C-26 71 3 80 32 64 C48 57 70 51 80 31 C83 66 52 87 20 86 C-17 94 -50 82 -65 58 Z" fill="url(#herb-wayrest-plat-swiatlo)" />
+   <g fill="none" stroke="#fffef5" stroke-width="3" stroke-linecap="round">
+    <path d="M-85 -75 Q-64 -103 -33 -93 M-39 -105 Q-14 -118 7 -101 M64 -86 Q83 -87 94 -63" fill="none" class="ds-s0" />
+    <path d="M-65 -33 Q-43 -65 -14 -62 M-22 -48 Q3 -66 24 -44 M13 -11 Q30 -19 34 -32" fill="none" class="ds-s0" />
+    <path d="M-73 18 Q-60 46 -34 48 M-37 14 Q-9 36 22 25 M3 66 Q34 72 59 53" fill="none" class="ds-s0" />
+   </g>
+   <ellipse cx="4" cy="-27" rx="10" ry="7" fill="url(#herb-wayrest-srodek-rozy)" />
+   <circle cx="0" cy="-30" r="2.8" fill="#fff1aa" class="ds-f0" />
+   <circle cx="10" cy="-28" r="2.5" fill="#ffe079" class="ds-f7" />
+  </g>
+  <g transform="translate(500 637) rotate(-3) scale(1.07 1.00)">
+   <g fill="url(#herb-wayrest-zielony-lisc)">
+    <path d="M-49 -57 C-76 -79 -96 -106 -126 -125 C-119 -86 -98 -58 -67 -37 Z" fill="url(#herb-wayrest-zielony-lisc)" />
+    <path d="M52 -60 C78 -85 97 -114 128 -124 C117 -78 95 -55 67 -35 Z" fill="url(#herb-wayrest-zielony-lisc)" />
+    <path d="M-65 38 C-94 54 -112 86 -126 113 C-90 102 -66 81 -46 59 Z" fill="url(#herb-wayrest-zielony-lisc)" />
+    <path d="M64 41 C94 57 116 82 124 109 C93 105 69 85 46 60 Z" fill="url(#herb-wayrest-zielony-lisc)" />
+   </g>
+   <g fill="none" stroke="#a6bd43" stroke-width="2.8" stroke-linecap="round">
+    <path d="M-118 -117 Q-78 -75 -57 -56 M119 -116 Q83 -74 55 -52 M-117 104 Q-81 78 -54 51 M116 101 Q85 79 53 54" fill="none" class="ds-s32" />
+   </g>
+   <path d="M-99 -43 C-123 -64 -110 -105 -73 -104 C-57 -127 -14 -125 15 -107 C43 -124 75 -114 89 -85 C119 -78 126 -42 107 -19 C133 17 114 53 91 61 C70 101 37 107 11 99 C-24 122 -62 103 -73 82 C-111 75 -121 43 -101 14 C-123 -8 -120 -29 -99 -43 Z" fill="#dfc69e" class="ds-f8" />
+   <path d="M-94 -44 C-110 -75 -100 -99 -70 -96 C-46 -112 -20 -111 -4 -93 C-14 -57 -24 -34 -39 -7 C-69 -11 -91 -22 -94 -44 Z" fill="url(#herb-wayrest-plat-swiatlo)" />
+   <path d="M-70 -93 C-60 -123 -27 -113 -10 -105 C14 -128 53 -109 65 -86 C67 -48 48 -26 24 -21 C-7 -27 -37 -40 -70 -93 Z" fill="url(#herb-wayrest-bledny-plat)" />
+   <path d="M59 -88 C88 -110 107 -76 99 -51 C128 -30 115 -3 92 17 C68 37 42 35 28 7 C40 -23 55 -55 59 -88 Z" fill="url(#herb-wayrest-plat-swiatlo)" />
+   <path d="M94 -9 C129 20 102 56 79 57 C61 91 32 100 6 87 C-16 67 -6 37 22 20 C52 31 76 17 94 -9 Z" fill="url(#herb-wayrest-bledny-plat)" />
+   <path d="M8 85 C-27 115 -56 98 -67 74 C-108 74 -118 36 -94 10 C-75 -4 -51 10 -34 26 C-16 46 -3 63 8 85 Z" fill="url(#herb-wayrest-plat-swiatlo)" />
+   <path d="M-71 11 C-77 -24 -58 -64 -24 -69 C-2 -82 37 -75 53 -52 C73 -28 66 14 40 29 C12 48 -24 47 -49 34 Z" fill="#ddc298" class="ds-f9" />
+   <path d="M-68 -3 C-65 -43 -42 -70 -17 -65 C9 -82 43 -62 46 -39 C33 -22 18 -13 5 -12 C-28 -20 -38 13 -68 -3 Z" fill="url(#herb-wayrest-plat-swiatlo)" />
+   <path d="M44 -54 C66 -38 68 -12 52 5 C44 29 24 38 4 31 C-5 20 8 10 25 -4 C38 -19 40 -40 44 -54 Z" fill="url(#herb-wayrest-bledny-plat)" />
+   <path d="M-55 -18 C-26 -5 -4 7 -13 30 C-32 49 -65 27 -69 4 C-72 -7 -63 -15 -55 -18 Z" fill="url(#herb-wayrest-plat-cien)" />
+   <path d="M-42 -43 C-18 -62 8 -60 25 -44 C38 -28 34 -6 13 2 C-7 9 -29 -5 -37 -21 Z" fill="#ead3aa" class="ds-f8" />
+   <path d="M-30 -44 C-8 -65 24 -52 30 -31 C25 -6 0 -1 -17 -17 C-27 -24 -31 -32 -30 -44 Z" fill="url(#herb-wayrest-plat-swiatlo)" />
+   <path d="M-29 -32 C-4 -51 10 -45 17 -29 C16 -15 -2 -9 -14 -18 C-22 -23 -19 -29 -29 -32 Z" fill="#e3c69a" class="ds-f16" />
+   <path d="M-37 -17 C-36 -43 -17 -62 8 -57 C-17 -52 -13 -37 5 -34 C25 -34 35 -19 28 -3 C20 14 -2 19 -15 4 C1 8 18 0 13 -13 C7 -24 -13 -19 -22 -11 C-31 -6 -31 9 -19 16 C-42 6 -45 -7 -37 -17 Z" fill="url(#herb-wayrest-plat-swiatlo)" />
+   <path d="M-43 9 C-23 23 -2 26 24 11 C40 3 54 0 68 12 C51 33 24 46 -6 39 C-27 36 -41 28 -43 9 Z" fill="url(#herb-wayrest-plat-swiatlo)" />
+   <path d="M-84 11 C-67 34 -39 43 -19 42 C-6 48 11 61 40 57 C23 83 -10 85 -35 68 C-62 60 -78 34 -84 11 Z" fill="url(#herb-wayrest-bledny-plat)" />
+   <path d="M-65 58 C-26 71 3 80 32 64 C48 57 70 51 80 31 C83 66 52 87 20 86 C-17 94 -50 82 -65 58 Z" fill="url(#herb-wayrest-plat-swiatlo)" />
+   <g fill="none" stroke="#fffef5" stroke-width="3" stroke-linecap="round">
+    <path d="M-85 -75 Q-64 -103 -33 -93 M-39 -105 Q-14 -118 7 -101 M64 -86 Q83 -87 94 -63" fill="none" class="ds-s0" />
+    <path d="M-65 -33 Q-43 -65 -14 -62 M-22 -48 Q3 -66 24 -44 M13 -11 Q30 -19 34 -32" fill="none" class="ds-s0" />
+    <path d="M-73 18 Q-60 46 -34 48 M-37 14 Q-9 36 22 25 M3 66 Q34 72 59 53" fill="none" class="ds-s0" />
+   </g>
+   <ellipse cx="4" cy="-27" rx="10" ry="7" fill="url(#herb-wayrest-srodek-rozy)" />
+   <circle cx="0" cy="-30" r="2.8" fill="#fff1aa" class="ds-f0" />
+   <circle cx="10" cy="-28" r="2.5" fill="#ffe079" class="ds-f7" />
+  </g>
+  <g data-element="wayrest-punkt-01">
+   <circle cx="140" cy="140" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25" class="ds-f1 ds-s100" />
+   <circle cx="140" cy="140" r="4.4" fill="none" stroke="#104785" stroke-width="1.4" opacity="0.25" class="ds-s93" />
+   <circle cx="140" cy="140" r="1.8" fill="#104785" opacity="0.25" class="ds-f93" />
+   <text opacity="0.25" x="140" y="154" font-size="7" fill="#2b2116" text-anchor="middle" class="ds-f100">Punkt 1</text>
+  </g>
+  <g data-element="wayrest-punkt-02">
+   <circle cx="320" cy="140" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25" class="ds-f1 ds-s100" />
+   <circle cx="320" cy="140" r="4.4" fill="none" stroke="#104785" stroke-width="1.4" opacity="0.25" class="ds-s93" />
+   <circle cx="320" cy="140" r="1.8" fill="#104785" opacity="0.25" class="ds-f93" />
+   <text opacity="0.25" x="320" y="154" font-size="7" fill="#2b2116" text-anchor="middle" class="ds-f100">Punkt 2</text>
+  </g>
+  <g data-element="wayrest-punkt-03">
+   <circle cx="500" cy="140" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25" class="ds-f1 ds-s100" />
+   <circle cx="500" cy="140" r="4.4" fill="none" stroke="#104785" stroke-width="1.4" opacity="0.25" class="ds-s93" />
+   <circle cx="500" cy="140" r="1.8" fill="#104785" opacity="0.25" class="ds-f93" />
+   <text opacity="0.25" x="500" y="154" font-size="7" fill="#2b2116" text-anchor="middle" class="ds-f100">Punkt 3</text>
+  </g>
+  <g data-element="wayrest-punkt-04">
+   <circle cx="680" cy="140" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25" class="ds-f1 ds-s100" />
+   <circle cx="680" cy="140" r="4.4" fill="none" stroke="#104785" stroke-width="1.4" opacity="0.25" class="ds-s93" />
+   <circle cx="680" cy="140" r="1.8" fill="#104785" opacity="0.25" class="ds-f93" />
+   <text opacity="0.25" x="680" y="154" font-size="7" fill="#2b2116" text-anchor="middle" class="ds-f100">Punkt 4</text>
+  </g>
+  <g data-element="wayrest-punkt-05">
+   <circle cx="860" cy="140" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25" class="ds-f1 ds-s100" />
+   <circle cx="860" cy="140" r="4.4" fill="none" stroke="#104785" stroke-width="1.4" opacity="0.25" class="ds-s93" />
+   <circle cx="860" cy="140" r="1.8" fill="#104785" opacity="0.25" class="ds-f93" />
+   <text opacity="0.25" x="860" y="154" font-size="7" fill="#2b2116" text-anchor="middle" class="ds-f100">Punkt 5</text>
+  </g>
+  <g data-element="wayrest-punkt-06">
+   <circle cx="140" cy="320" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25" class="ds-f1 ds-s100" />
+   <circle cx="140" cy="320" r="4.4" fill="none" stroke="#104785" stroke-width="1.4" opacity="0.25" class="ds-s93" />
+   <circle cx="140" cy="320" r="1.8" fill="#104785" opacity="0.25" class="ds-f93" />
+   <text opacity="0.25" x="140" y="334" font-size="7" fill="#2b2116" text-anchor="middle" class="ds-f100">Punkt 6</text>
+  </g>
+  <g data-element="wayrest-punkt-07">
+   <circle cx="320" cy="320" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25" class="ds-f1 ds-s100" />
+   <circle cx="320" cy="320" r="4.4" fill="none" stroke="#104785" stroke-width="1.4" opacity="0.25" class="ds-s93" />
+   <circle cx="320" cy="320" r="1.8" fill="#104785" opacity="0.25" class="ds-f93" />
+   <text opacity="0.25" x="320" y="334" font-size="7" fill="#2b2116" text-anchor="middle" class="ds-f100">Punkt 7</text>
+  </g>
+  <g data-element="wayrest-punkt-08">
+   <circle cx="500" cy="320" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25" class="ds-f1 ds-s100" />
+   <circle cx="500" cy="320" r="4.4" fill="none" stroke="#104785" stroke-width="1.4" opacity="0.25" class="ds-s93" />
+   <circle cx="500" cy="320" r="1.8" fill="#104785" opacity="0.25" class="ds-f93" />
+   <text opacity="0.25" x="500" y="334" font-size="7" fill="#2b2116" text-anchor="middle" class="ds-f100">Punkt 8</text>
+  </g>
+  <g data-element="wayrest-punkt-09">
+   <circle cx="680" cy="320" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25" class="ds-f1 ds-s100" />
+   <circle cx="680" cy="320" r="4.4" fill="none" stroke="#104785" stroke-width="1.4" opacity="0.25" class="ds-s93" />
+   <circle cx="680" cy="320" r="1.8" fill="#104785" opacity="0.25" class="ds-f93" />
+   <text opacity="0.25" x="680" y="334" font-size="7" fill="#2b2116" text-anchor="middle" class="ds-f100">Punkt 9</text>
+  </g>
+  <g data-element="wayrest-punkt-10">
+   <circle cx="860" cy="320" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25" class="ds-f1 ds-s100" />
+   <circle cx="860" cy="320" r="4.4" fill="none" stroke="#104785" stroke-width="1.4" opacity="0.25" class="ds-s93" />
+   <circle cx="860" cy="320" r="1.8" fill="#104785" opacity="0.25" class="ds-f93" />
+   <text opacity="0.25" x="860" y="334" font-size="7" fill="#2b2116" text-anchor="middle" class="ds-f100">Punkt 10</text>
+  </g>
+  <g data-element="wayrest-punkt-11">
+   <circle cx="140" cy="500" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25" class="ds-f1 ds-s100" />
+   <circle cx="140" cy="500" r="4.4" fill="none" stroke="#104785" stroke-width="1.4" opacity="0.25" class="ds-s93" />
+   <circle cx="140" cy="500" r="1.8" fill="#104785" opacity="0.25" class="ds-f93" />
+   <text opacity="0.25" x="140" y="514" font-size="7" fill="#2b2116" text-anchor="middle" class="ds-f100">Punkt 11</text>
+  </g>
+  <g data-element="wayrest-punkt-12">
+   <circle cx="320" cy="500" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25" class="ds-f1 ds-s100" />
+   <circle cx="320" cy="500" r="4.4" fill="none" stroke="#104785" stroke-width="1.4" opacity="0.25" class="ds-s93" />
+   <circle cx="320" cy="500" r="1.8" fill="#104785" opacity="0.25" class="ds-f93" />
+   <text opacity="0.25" x="320" y="514" font-size="7" fill="#2b2116" text-anchor="middle" class="ds-f100">Punkt 12</text>
+  </g>
+  <g data-element="wayrest-punkt-13">
+   <circle cx="500" cy="500" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25" class="ds-f1 ds-s100" />
+   <circle cx="500" cy="500" r="4.4" fill="none" stroke="#104785" stroke-width="1.4" opacity="0.25" class="ds-s93" />
+   <circle cx="500" cy="500" r="1.8" fill="#104785" opacity="0.25" class="ds-f93" />
+   <text opacity="0.25" x="500" y="514" font-size="7" fill="#2b2116" text-anchor="middle" class="ds-f100">Punkt 13</text>
+  </g>
+  <g data-element="wayrest-punkt-14">
+   <circle cx="680" cy="500" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25" class="ds-f1 ds-s100" />
+   <circle cx="680" cy="500" r="4.4" fill="none" stroke="#104785" stroke-width="1.4" opacity="0.25" class="ds-s93" />
+   <circle cx="680" cy="500" r="1.8" fill="#104785" opacity="0.25" class="ds-f93" />
+   <text opacity="0.25" x="680" y="514" font-size="7" fill="#2b2116" text-anchor="middle" class="ds-f100">Punkt 14</text>
+  </g>
+  <g data-element="wayrest-punkt-15">
+   <circle cx="860" cy="500" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25" class="ds-f1 ds-s100" />
+   <circle cx="860" cy="500" r="4.4" fill="none" stroke="#104785" stroke-width="1.4" opacity="0.25" class="ds-s93" />
+   <circle cx="860" cy="500" r="1.8" fill="#104785" opacity="0.25" class="ds-f93" />
+   <text opacity="0.25" x="860" y="514" font-size="7" fill="#2b2116" text-anchor="middle" class="ds-f100">Punkt 15</text>
+  </g>
+  <g data-element="wayrest-punkt-16">
+   <circle cx="140" cy="680" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25" class="ds-f1 ds-s100" />
+   <circle cx="140" cy="680" r="4.4" fill="none" stroke="#104785" stroke-width="1.4" opacity="0.25" class="ds-s93" />
+   <circle cx="140" cy="680" r="1.8" fill="#104785" opacity="0.25" class="ds-f93" />
+   <text opacity="0.25" x="140" y="694" font-size="7" fill="#2b2116" text-anchor="middle" class="ds-f100">Punkt 16</text>
+  </g>
+  <g data-element="wayrest-punkt-17">
+   <circle cx="320" cy="680" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25" class="ds-f1 ds-s100" />
+   <circle cx="320" cy="680" r="4.4" fill="none" stroke="#104785" stroke-width="1.4" opacity="0.25" class="ds-s93" />
+   <circle cx="320" cy="680" r="1.8" fill="#104785" opacity="0.25" class="ds-f93" />
+   <text opacity="0.25" x="320" y="694" font-size="7" fill="#2b2116" text-anchor="middle" class="ds-f100">Punkt 17</text>
+  </g>
+  <g data-element="wayrest-punkt-18">
+   <circle cx="500" cy="680" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25" class="ds-f1 ds-s100" />
+   <circle cx="500" cy="680" r="4.4" fill="none" stroke="#104785" stroke-width="1.4" opacity="0.25" class="ds-s93" />
+   <circle cx="500" cy="680" r="1.8" fill="#104785" opacity="0.25" class="ds-f93" />
+   <text opacity="0.25" x="500" y="694" font-size="7" fill="#2b2116" text-anchor="middle" class="ds-f100">Punkt 18</text>
+  </g>
+  <g data-element="wayrest-punkt-19">
+   <circle cx="680" cy="680" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25" class="ds-f1 ds-s100" />
+   <circle cx="680" cy="680" r="4.4" fill="none" stroke="#104785" stroke-width="1.4" opacity="0.25" class="ds-s93" />
+   <circle cx="680" cy="680" r="1.8" fill="#104785" opacity="0.25" class="ds-f93" />
+   <text opacity="0.25" x="680" y="694" font-size="7" fill="#2b2116" text-anchor="middle" class="ds-f100">Punkt 19</text>
+  </g>
+  <g data-element="wayrest-punkt-20">
+   <circle cx="860" cy="680" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25" class="ds-f1 ds-s100" />
+   <circle cx="860" cy="680" r="4.4" fill="none" stroke="#104785" stroke-width="1.4" opacity="0.25" class="ds-s93" />
+   <circle cx="860" cy="680" r="1.8" fill="#104785" opacity="0.25" class="ds-f93" />
+   <text opacity="0.25" x="860" y="694" font-size="7" fill="#2b2116" text-anchor="middle" class="ds-f100">Punkt 20</text>
+  </g>
+  <g data-element="wayrest-punkt-21">
+   <circle cx="140" cy="860" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25" class="ds-f1 ds-s100" />
+   <circle cx="140" cy="860" r="4.4" fill="none" stroke="#104785" stroke-width="1.4" opacity="0.25" class="ds-s93" />
+   <circle cx="140" cy="860" r="1.8" fill="#104785" opacity="0.25" class="ds-f93" />
+   <text opacity="0.25" x="140" y="874" font-size="7" fill="#2b2116" text-anchor="middle" class="ds-f100">Punkt 21</text>
+  </g>
+  <g data-element="wayrest-punkt-22">
+   <circle cx="320" cy="860" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25" class="ds-f1 ds-s100" />
+   <circle cx="320" cy="860" r="4.4" fill="none" stroke="#104785" stroke-width="1.4" opacity="0.25" class="ds-s93" />
+   <circle cx="320" cy="860" r="1.8" fill="#104785" opacity="0.25" class="ds-f93" />
+   <text opacity="0.25" x="320" y="874" font-size="7" fill="#2b2116" text-anchor="middle" class="ds-f100">Punkt 22</text>
+  </g>
+  <g data-element="wayrest-punkt-23">
+   <circle cx="500" cy="860" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25" class="ds-f1 ds-s100" />
+   <circle cx="500" cy="860" r="4.4" fill="none" stroke="#104785" stroke-width="1.4" opacity="0.25" class="ds-s93" />
+   <circle cx="500" cy="860" r="1.8" fill="#104785" opacity="0.25" class="ds-f93" />
+   <text opacity="0.25" x="500" y="874" font-size="7" fill="#2b2116" text-anchor="middle" class="ds-f100">Punkt 23</text>
+  </g>
+  <g data-element="wayrest-punkt-24">
+   <circle cx="680" cy="860" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25" class="ds-f1 ds-s100" />
+   <circle cx="680" cy="860" r="4.4" fill="none" stroke="#104785" stroke-width="1.4" opacity="0.25" class="ds-s93" />
+   <circle cx="680" cy="860" r="1.8" fill="#104785" opacity="0.25" class="ds-f93" />
+   <text opacity="0.25" x="680" y="874" font-size="7" fill="#2b2116" text-anchor="middle" class="ds-f100">Punkt 24</text>
+  </g>
+  <g data-element="wayrest-punkt-25">
+   <circle cx="860" cy="860" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25" class="ds-f1 ds-s100" />
+   <circle cx="860" cy="860" r="4.4" fill="none" stroke="#104785" stroke-width="1.4" opacity="0.25" class="ds-s93" />
+   <circle cx="860" cy="860" r="1.8" fill="#104785" opacity="0.25" class="ds-f93" />
+   <text opacity="0.25" x="860" y="874" font-size="7" fill="#2b2116" text-anchor="middle" class="ds-f100">Punkt 25</text>
+  </g>
+ </g>
+</svg>
