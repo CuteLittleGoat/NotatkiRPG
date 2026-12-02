@@ -1,0 +1,337 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+<!-- Podstawa: Materialy_gpt/Herb_rodu_Wayrest.svg (grafika użytkownika, 2026-11-19). Dodano tylko regułę .h i 25 punktów do odkrycia (5 × 5) — Narzedzia_kampanii/herby_rodow.py. -->
+<defs><style>.h { stroke: #ece3cc; stroke-width: 3px; paint-order: stroke; stroke-linejoin: round; }</style><linearGradient id="bledny-plat" x1="0%" y1="0%" x2="72%" y2="100%"><stop offset="0%" stop-color="#fffef8"/><stop offset="48%" stop-color="#fff8e9"/><stop offset="100%" stop-color="#eddcbb"/></linearGradient><linearGradient id="plat-swiatlo" x1="15%" y1="0%" x2="65%" y2="100%"><stop offset="0%" stop-color="#ffffff"/><stop offset="52%" stop-color="#fffdf2"/><stop offset="100%" stop-color="#f2e5cb"/></linearGradient><linearGradient id="plat-cien" x1="0%" y1="10%" x2="70%" y2="100%"><stop offset="0%" stop-color="#fffcf0"/><stop offset="100%" stop-color="#d4b88d"/></linearGradient><linearGradient id="zielony-lisc" x1="10%" y1="0%" x2="90%" y2="100%"><stop offset="0%" stop-color="#639e22"/><stop offset="42%" stop-color="#397a20"/><stop offset="100%" stop-color="#1e4a18"/></linearGradient><linearGradient id="niebieski-tarcza" x1="0%" y1="0%" x2="70%" y2="100%"><stop offset="0%" stop-color="#2068b7"/><stop offset="54%" stop-color="#14569c"/><stop offset="100%" stop-color="#104785"/></linearGradient><linearGradient id="zloto-tarcza" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ffe05b"/><stop offset="30%" stop-color="#f9be23"/><stop offset="100%" stop-color="#c88705"/></linearGradient><radialGradient id="srodek-rozy" cx="36%" cy="25%" r="85%"><stop offset="0%" stop-color="#ffe979"/><stop offset="55%" stop-color="#f9c52c"/><stop offset="100%" stop-color="#c98e0b"/></radialGradient></defs><rect x="0" y="0" width="1000" height="1000" fill="#bd8509"/>
+<rect x="5" y="5" width="990" height="990" fill="#f3d51d"/>
+<rect x="19" y="19" width="962" height="962" fill="#b17d06"/>
+<rect x="27" y="27" width="946" height="946" fill="#341d30"/>
+<rect x="29" y="29" width="942" height="8" fill="#f5ca0b"/>
+<rect x="29" y="963" width="942" height="8" fill="#f5ca0b"/>
+<rect x="29" y="37" width="8" height="926" fill="#f5ca0b"/>
+<rect x="963" y="37" width="8" height="926" fill="#f5ca0b"/>
+<rect x="44" y="44" width="912" height="912" fill="#b88c0a"/>
+<rect x="49" y="49" width="902" height="902" fill="#341d30"/>
+<rect x="0" y="0" width="52" height="52" fill="#bb8c0b"/>
+<rect x="4" y="4" width="44" height="44" fill="#ffe337"/>
+<path d="M7 7H45L34 18H18V34L7 45Z" fill="#fff28d"/>
+<rect x="16" y="16" width="20" height="20" fill="#e8b900"/>
+<rect x="0" y="948" width="52" height="52" fill="#bb8c0b"/>
+<rect x="4" y="952" width="44" height="44" fill="#ffe337"/>
+<path d="M7 955H45L34 966H18V982L7 993Z" fill="#fff28d"/>
+<rect x="16" y="964" width="20" height="20" fill="#e8b900"/>
+<rect x="948" y="0" width="52" height="52" fill="#bb8c0b"/>
+<rect x="952" y="4" width="44" height="44" fill="#ffe337"/>
+<path d="M955 7H993L982 18H966V34L955 45Z" fill="#fff28d"/>
+<rect x="964" y="16" width="20" height="20" fill="#e8b900"/>
+<rect x="948" y="948" width="52" height="52" fill="#bb8c0b"/>
+<rect x="952" y="952" width="44" height="44" fill="#ffe337"/>
+<path d="M955 955H993L982 966H966V982L955 993Z" fill="#fff28d"/>
+<rect x="964" y="964" width="20" height="20" fill="#e8b900"/>
+<g transform="translate(58 63) scale(1 1)"><path d="M0,98 C8,24 68,15 104,33 C149,54 148,104 118,116 C89,128 71,102 84,86 C94,74 111,81 109,93 M5,142 C34,168 58,149 53,128 C47,109 19,111 23,126 M38,54 C68,23 108,46 95,64 C78,81 63,58 75,53 M129,75 C153,47 182,57 185,79 C189,99 173,114 160,104" fill="none" stroke="#e4b51c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M5 97 C13 46 65 24 99 40" fill="none" stroke="#f5d53c" stroke-width="2.3" stroke-linecap="round"/></g>
+<g transform="translate(942 63) scale(-1 1)"><path d="M0,98 C8,24 68,15 104,33 C149,54 148,104 118,116 C89,128 71,102 84,86 C94,74 111,81 109,93 M5,142 C34,168 58,149 53,128 C47,109 19,111 23,126 M38,54 C68,23 108,46 95,64 C78,81 63,58 75,53 M129,75 C153,47 182,57 185,79 C189,99 173,114 160,104" fill="none" stroke="#e4b51c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M5 97 C13 46 65 24 99 40" fill="none" stroke="#f5d53c" stroke-width="2.3" stroke-linecap="round"/></g>
+<g transform="translate(58 937) scale(1 -1)"><path d="M0,98 C8,24 68,15 104,33 C149,54 148,104 118,116 C89,128 71,102 84,86 C94,74 111,81 109,93 M5,142 C34,168 58,149 53,128 C47,109 19,111 23,126 M38,54 C68,23 108,46 95,64 C78,81 63,58 75,53 M129,75 C153,47 182,57 185,79 C189,99 173,114 160,104" fill="none" stroke="#e4b51c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M5 97 C13 46 65 24 99 40" fill="none" stroke="#f5d53c" stroke-width="2.3" stroke-linecap="round"/></g>
+<g transform="translate(942 937) scale(-1 -1)"><path d="M0,98 C8,24 68,15 104,33 C149,54 148,104 118,116 C89,128 71,102 84,86 C94,74 111,81 109,93 M5,142 C34,168 58,149 53,128 C47,109 19,111 23,126 M38,54 C68,23 108,46 95,64 C78,81 63,58 75,53 M129,75 C153,47 182,57 185,79 C189,99 173,114 160,104" fill="none" stroke="#e4b51c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M5 97 C13 46 65 24 99 40" fill="none" stroke="#f5d53c" stroke-width="2.3" stroke-linecap="round"/></g>
+<path d="M160 135 H840 V585 C840 750 695 847 500 863 C305 847 160 750 160 585 Z" fill="url(#zloto-tarcza)"/>
+<path d="M191 165 H809 V578 C809 722 686 811 500 830 C314 811 191 722 191 578 Z" fill="url(#niebieski-tarcza)"/>
+<path d="M489 165 H511 V473 H489Z" fill="#dca421"/>
+<path d="M191 462 H809 V486 H191Z" fill="#dca421"/>
+<g transform="translate(345 319) rotate(-6) scale(0.99 0.92)">
+<!-- Foliage, four pointed leaves -->
+<g fill="url(#zielony-lisc)">
+  <path d="M-49 -57 C-76 -79 -96 -106 -126 -125 C-119 -86 -98 -58 -67 -37 Z"/>
+  <path d="M52 -60 C78 -85 97 -114 128 -124 C117 -78 95 -55 67 -35 Z"/>
+  <path d="M-65 38 C-94 54 -112 86 -126 113 C-90 102 -66 81 -46 59 Z"/>
+  <path d="M64 41 C94 57 116 82 124 109 C93 105 69 85 46 60 Z"/>
+</g>
+<g fill="none" stroke="#a6bd43" stroke-width="2.8" stroke-linecap="round">
+  <path d="M-118 -117 Q-78 -75 -57 -56 M119 -116 Q83 -74 55 -52 M-117 104 Q-81 78 -54 51 M116 101 Q85 79 53 54"/>
+</g>
+<!-- outer petal rosette with a soft ivory outline instead of black -->
+<path d="M-99 -43 C-123 -64 -110 -105 -73 -104 C-57 -127 -14 -125 15 -107 C43 -124 75 -114 89 -85 C119 -78 126 -42 107 -19 C133 17 114 53 91 61 C70 101 37 107 11 99 C-24 122 -62 103 -73 82 C-111 75 -121 43 -101 14 C-123 -8 -120 -29 -99 -43 Z" fill="#dfc69e"/>
+<path d="M-94 -44 C-110 -75 -100 -99 -70 -96 C-46 -112 -20 -111 -4 -93 C-14 -57 -24 -34 -39 -7 C-69 -11 -91 -22 -94 -44 Z" fill="url(#plat-swiatlo)"/>
+<path d="M-70 -93 C-60 -123 -27 -113 -10 -105 C14 -128 53 -109 65 -86 C67 -48 48 -26 24 -21 C-7 -27 -37 -40 -70 -93 Z" fill="url(#bledny-plat)"/>
+<path d="M59 -88 C88 -110 107 -76 99 -51 C128 -30 115 -3 92 17 C68 37 42 35 28 7 C40 -23 55 -55 59 -88 Z" fill="url(#plat-swiatlo)"/>
+<path d="M94 -9 C129 20 102 56 79 57 C61 91 32 100 6 87 C-16 67 -6 37 22 20 C52 31 76 17 94 -9 Z" fill="url(#bledny-plat)"/>
+<path d="M8 85 C-27 115 -56 98 -67 74 C-108 74 -118 36 -94 10 C-75 -4 -51 10 -34 26 C-16 46 -3 63 8 85 Z" fill="url(#plat-swiatlo)"/>
+<!-- curled inner cup: offset upward to give the bloom a slight side view -->
+<path d="M-71 11 C-77 -24 -58 -64 -24 -69 C-2 -82 37 -75 53 -52 C73 -28 66 14 40 29 C12 48 -24 47 -49 34 Z" fill="#ddc298"/>
+<path d="M-68 -3 C-65 -43 -42 -70 -17 -65 C9 -82 43 -62 46 -39 C33 -22 18 -13 5 -12 C-28 -20 -38 13 -68 -3 Z" fill="url(#plat-swiatlo)"/>
+<path d="M44 -54 C66 -38 68 -12 52 5 C44 29 24 38 4 31 C-5 20 8 10 25 -4 C38 -19 40 -40 44 -54 Z" fill="url(#bledny-plat)"/>
+<path d="M-55 -18 C-26 -5 -4 7 -13 30 C-32 49 -65 27 -69 4 C-72 -7 -63 -15 -55 -18 Z" fill="url(#plat-cien)"/>
+<path d="M-42 -43 C-18 -62 8 -60 25 -44 C38 -28 34 -6 13 2 C-7 9 -29 -5 -37 -21 Z" fill="#ead3aa"/>
+<path d="M-30 -44 C-8 -65 24 -52 30 -31 C25 -6 0 -1 -17 -17 C-27 -24 -31 -32 -30 -44 Z" fill="url(#plat-swiatlo)"/>
+<path d="M-29 -32 C-4 -51 10 -45 17 -29 C16 -15 -2 -9 -14 -18 C-22 -23 -19 -29 -29 -32 Z" fill="#e3c69a"/>
+<!-- creamy spiral of folding petals -->
+<path d="M-37 -17 C-36 -43 -17 -62 8 -57 C-17 -52 -13 -37 5 -34 C25 -34 35 -19 28 -3 C20 14 -2 19 -15 4 C1 8 18 0 13 -13 C7 -24 -13 -19 -22 -11 C-31 -6 -31 9 -19 16 C-42 6 -45 -7 -37 -17 Z" fill="url(#plat-swiatlo)"/>
+<path d="M-43 9 C-23 23 -2 26 24 11 C40 3 54 0 68 12 C51 33 24 46 -6 39 C-27 36 -41 28 -43 9 Z" fill="url(#plat-swiatlo)"/>
+<path d="M-84 11 C-67 34 -39 43 -19 42 C-6 48 11 61 40 57 C23 83 -10 85 -35 68 C-62 60 -78 34 -84 11 Z" fill="url(#bledny-plat)"/>
+<path d="M-65 58 C-26 71 3 80 32 64 C48 57 70 51 80 31 C83 66 52 87 20 86 C-17 94 -50 82 -65 58 Z" fill="url(#plat-swiatlo)"/>
+<!-- natural rolled edges of white petals -->
+<g fill="none" stroke="#fffef5" stroke-width="3" stroke-linecap="round">
+  <path d="M-85 -75 Q-64 -103 -33 -93 M-39 -105 Q-14 -118 7 -101 M64 -86 Q83 -87 94 -63"/>
+  <path d="M-65 -33 Q-43 -65 -14 -62 M-22 -48 Q3 -66 24 -44 M13 -11 Q30 -19 34 -32"/>
+  <path d="M-73 18 Q-60 46 -34 48 M-37 14 Q-9 36 22 25 M3 66 Q34 72 59 53"/>
+</g>
+<!-- a discreet warm-yellow core glimpsed within the folded cup -->
+<ellipse cx="4" cy="-27" rx="10" ry="7" fill="url(#srodek-rozy)"/>
+<circle cx="0" cy="-30" r="2.8" fill="#fff1aa"/>
+<circle cx="10" cy="-28" r="2.5" fill="#ffe079"/>
+</g><g transform="translate(655 319) rotate(7) scale(0.99 0.92)">
+<!-- Foliage, four pointed leaves -->
+<g fill="url(#zielony-lisc)">
+  <path d="M-49 -57 C-76 -79 -96 -106 -126 -125 C-119 -86 -98 -58 -67 -37 Z"/>
+  <path d="M52 -60 C78 -85 97 -114 128 -124 C117 -78 95 -55 67 -35 Z"/>
+  <path d="M-65 38 C-94 54 -112 86 -126 113 C-90 102 -66 81 -46 59 Z"/>
+  <path d="M64 41 C94 57 116 82 124 109 C93 105 69 85 46 60 Z"/>
+</g>
+<g fill="none" stroke="#a6bd43" stroke-width="2.8" stroke-linecap="round">
+  <path d="M-118 -117 Q-78 -75 -57 -56 M119 -116 Q83 -74 55 -52 M-117 104 Q-81 78 -54 51 M116 101 Q85 79 53 54"/>
+</g>
+<!-- outer petal rosette with a soft ivory outline instead of black -->
+<path d="M-99 -43 C-123 -64 -110 -105 -73 -104 C-57 -127 -14 -125 15 -107 C43 -124 75 -114 89 -85 C119 -78 126 -42 107 -19 C133 17 114 53 91 61 C70 101 37 107 11 99 C-24 122 -62 103 -73 82 C-111 75 -121 43 -101 14 C-123 -8 -120 -29 -99 -43 Z" fill="#dfc69e"/>
+<path d="M-94 -44 C-110 -75 -100 -99 -70 -96 C-46 -112 -20 -111 -4 -93 C-14 -57 -24 -34 -39 -7 C-69 -11 -91 -22 -94 -44 Z" fill="url(#plat-swiatlo)"/>
+<path d="M-70 -93 C-60 -123 -27 -113 -10 -105 C14 -128 53 -109 65 -86 C67 -48 48 -26 24 -21 C-7 -27 -37 -40 -70 -93 Z" fill="url(#bledny-plat)"/>
+<path d="M59 -88 C88 -110 107 -76 99 -51 C128 -30 115 -3 92 17 C68 37 42 35 28 7 C40 -23 55 -55 59 -88 Z" fill="url(#plat-swiatlo)"/>
+<path d="M94 -9 C129 20 102 56 79 57 C61 91 32 100 6 87 C-16 67 -6 37 22 20 C52 31 76 17 94 -9 Z" fill="url(#bledny-plat)"/>
+<path d="M8 85 C-27 115 -56 98 -67 74 C-108 74 -118 36 -94 10 C-75 -4 -51 10 -34 26 C-16 46 -3 63 8 85 Z" fill="url(#plat-swiatlo)"/>
+<!-- curled inner cup: offset upward to give the bloom a slight side view -->
+<path d="M-71 11 C-77 -24 -58 -64 -24 -69 C-2 -82 37 -75 53 -52 C73 -28 66 14 40 29 C12 48 -24 47 -49 34 Z" fill="#ddc298"/>
+<path d="M-68 -3 C-65 -43 -42 -70 -17 -65 C9 -82 43 -62 46 -39 C33 -22 18 -13 5 -12 C-28 -20 -38 13 -68 -3 Z" fill="url(#plat-swiatlo)"/>
+<path d="M44 -54 C66 -38 68 -12 52 5 C44 29 24 38 4 31 C-5 20 8 10 25 -4 C38 -19 40 -40 44 -54 Z" fill="url(#bledny-plat)"/>
+<path d="M-55 -18 C-26 -5 -4 7 -13 30 C-32 49 -65 27 -69 4 C-72 -7 -63 -15 -55 -18 Z" fill="url(#plat-cien)"/>
+<path d="M-42 -43 C-18 -62 8 -60 25 -44 C38 -28 34 -6 13 2 C-7 9 -29 -5 -37 -21 Z" fill="#ead3aa"/>
+<path d="M-30 -44 C-8 -65 24 -52 30 -31 C25 -6 0 -1 -17 -17 C-27 -24 -31 -32 -30 -44 Z" fill="url(#plat-swiatlo)"/>
+<path d="M-29 -32 C-4 -51 10 -45 17 -29 C16 -15 -2 -9 -14 -18 C-22 -23 -19 -29 -29 -32 Z" fill="#e3c69a"/>
+<!-- creamy spiral of folding petals -->
+<path d="M-37 -17 C-36 -43 -17 -62 8 -57 C-17 -52 -13 -37 5 -34 C25 -34 35 -19 28 -3 C20 14 -2 19 -15 4 C1 8 18 0 13 -13 C7 -24 -13 -19 -22 -11 C-31 -6 -31 9 -19 16 C-42 6 -45 -7 -37 -17 Z" fill="url(#plat-swiatlo)"/>
+<path d="M-43 9 C-23 23 -2 26 24 11 C40 3 54 0 68 12 C51 33 24 46 -6 39 C-27 36 -41 28 -43 9 Z" fill="url(#plat-swiatlo)"/>
+<path d="M-84 11 C-67 34 -39 43 -19 42 C-6 48 11 61 40 57 C23 83 -10 85 -35 68 C-62 60 -78 34 -84 11 Z" fill="url(#bledny-plat)"/>
+<path d="M-65 58 C-26 71 3 80 32 64 C48 57 70 51 80 31 C83 66 52 87 20 86 C-17 94 -50 82 -65 58 Z" fill="url(#plat-swiatlo)"/>
+<!-- natural rolled edges of white petals -->
+<g fill="none" stroke="#fffef5" stroke-width="3" stroke-linecap="round">
+  <path d="M-85 -75 Q-64 -103 -33 -93 M-39 -105 Q-14 -118 7 -101 M64 -86 Q83 -87 94 -63"/>
+  <path d="M-65 -33 Q-43 -65 -14 -62 M-22 -48 Q3 -66 24 -44 M13 -11 Q30 -19 34 -32"/>
+  <path d="M-73 18 Q-60 46 -34 48 M-37 14 Q-9 36 22 25 M3 66 Q34 72 59 53"/>
+</g>
+<!-- a discreet warm-yellow core glimpsed within the folded cup -->
+<ellipse cx="4" cy="-27" rx="10" ry="7" fill="url(#srodek-rozy)"/>
+<circle cx="0" cy="-30" r="2.8" fill="#fff1aa"/>
+<circle cx="10" cy="-28" r="2.5" fill="#ffe079"/>
+</g><g transform="translate(500 637) rotate(-3) scale(1.07 1.00)">
+<!-- Foliage, four pointed leaves -->
+<g fill="url(#zielony-lisc)">
+  <path d="M-49 -57 C-76 -79 -96 -106 -126 -125 C-119 -86 -98 -58 -67 -37 Z"/>
+  <path d="M52 -60 C78 -85 97 -114 128 -124 C117 -78 95 -55 67 -35 Z"/>
+  <path d="M-65 38 C-94 54 -112 86 -126 113 C-90 102 -66 81 -46 59 Z"/>
+  <path d="M64 41 C94 57 116 82 124 109 C93 105 69 85 46 60 Z"/>
+</g>
+<g fill="none" stroke="#a6bd43" stroke-width="2.8" stroke-linecap="round">
+  <path d="M-118 -117 Q-78 -75 -57 -56 M119 -116 Q83 -74 55 -52 M-117 104 Q-81 78 -54 51 M116 101 Q85 79 53 54"/>
+</g>
+<!-- outer petal rosette with a soft ivory outline instead of black -->
+<path d="M-99 -43 C-123 -64 -110 -105 -73 -104 C-57 -127 -14 -125 15 -107 C43 -124 75 -114 89 -85 C119 -78 126 -42 107 -19 C133 17 114 53 91 61 C70 101 37 107 11 99 C-24 122 -62 103 -73 82 C-111 75 -121 43 -101 14 C-123 -8 -120 -29 -99 -43 Z" fill="#dfc69e"/>
+<path d="M-94 -44 C-110 -75 -100 -99 -70 -96 C-46 -112 -20 -111 -4 -93 C-14 -57 -24 -34 -39 -7 C-69 -11 -91 -22 -94 -44 Z" fill="url(#plat-swiatlo)"/>
+<path d="M-70 -93 C-60 -123 -27 -113 -10 -105 C14 -128 53 -109 65 -86 C67 -48 48 -26 24 -21 C-7 -27 -37 -40 -70 -93 Z" fill="url(#bledny-plat)"/>
+<path d="M59 -88 C88 -110 107 -76 99 -51 C128 -30 115 -3 92 17 C68 37 42 35 28 7 C40 -23 55 -55 59 -88 Z" fill="url(#plat-swiatlo)"/>
+<path d="M94 -9 C129 20 102 56 79 57 C61 91 32 100 6 87 C-16 67 -6 37 22 20 C52 31 76 17 94 -9 Z" fill="url(#bledny-plat)"/>
+<path d="M8 85 C-27 115 -56 98 -67 74 C-108 74 -118 36 -94 10 C-75 -4 -51 10 -34 26 C-16 46 -3 63 8 85 Z" fill="url(#plat-swiatlo)"/>
+<!-- curled inner cup: offset upward to give the bloom a slight side view -->
+<path d="M-71 11 C-77 -24 -58 -64 -24 -69 C-2 -82 37 -75 53 -52 C73 -28 66 14 40 29 C12 48 -24 47 -49 34 Z" fill="#ddc298"/>
+<path d="M-68 -3 C-65 -43 -42 -70 -17 -65 C9 -82 43 -62 46 -39 C33 -22 18 -13 5 -12 C-28 -20 -38 13 -68 -3 Z" fill="url(#plat-swiatlo)"/>
+<path d="M44 -54 C66 -38 68 -12 52 5 C44 29 24 38 4 31 C-5 20 8 10 25 -4 C38 -19 40 -40 44 -54 Z" fill="url(#bledny-plat)"/>
+<path d="M-55 -18 C-26 -5 -4 7 -13 30 C-32 49 -65 27 -69 4 C-72 -7 -63 -15 -55 -18 Z" fill="url(#plat-cien)"/>
+<path d="M-42 -43 C-18 -62 8 -60 25 -44 C38 -28 34 -6 13 2 C-7 9 -29 -5 -37 -21 Z" fill="#ead3aa"/>
+<path d="M-30 -44 C-8 -65 24 -52 30 -31 C25 -6 0 -1 -17 -17 C-27 -24 -31 -32 -30 -44 Z" fill="url(#plat-swiatlo)"/>
+<path d="M-29 -32 C-4 -51 10 -45 17 -29 C16 -15 -2 -9 -14 -18 C-22 -23 -19 -29 -29 -32 Z" fill="#e3c69a"/>
+<!-- creamy spiral of folding petals -->
+<path d="M-37 -17 C-36 -43 -17 -62 8 -57 C-17 -52 -13 -37 5 -34 C25 -34 35 -19 28 -3 C20 14 -2 19 -15 4 C1 8 18 0 13 -13 C7 -24 -13 -19 -22 -11 C-31 -6 -31 9 -19 16 C-42 6 -45 -7 -37 -17 Z" fill="url(#plat-swiatlo)"/>
+<path d="M-43 9 C-23 23 -2 26 24 11 C40 3 54 0 68 12 C51 33 24 46 -6 39 C-27 36 -41 28 -43 9 Z" fill="url(#plat-swiatlo)"/>
+<path d="M-84 11 C-67 34 -39 43 -19 42 C-6 48 11 61 40 57 C23 83 -10 85 -35 68 C-62 60 -78 34 -84 11 Z" fill="url(#bledny-plat)"/>
+<path d="M-65 58 C-26 71 3 80 32 64 C48 57 70 51 80 31 C83 66 52 87 20 86 C-17 94 -50 82 -65 58 Z" fill="url(#plat-swiatlo)"/>
+<!-- natural rolled edges of white petals -->
+<g fill="none" stroke="#fffef5" stroke-width="3" stroke-linecap="round">
+  <path d="M-85 -75 Q-64 -103 -33 -93 M-39 -105 Q-14 -118 7 -101 M64 -86 Q83 -87 94 -63"/>
+  <path d="M-65 -33 Q-43 -65 -14 -62 M-22 -48 Q3 -66 24 -44 M13 -11 Q30 -19 34 -32"/>
+  <path d="M-73 18 Q-60 46 -34 48 M-37 14 Q-9 36 22 25 M3 66 Q34 72 59 53"/>
+</g>
+<!-- a discreet warm-yellow core glimpsed within the folded cup -->
+<ellipse cx="4" cy="-27" rx="10" ry="7" fill="url(#srodek-rozy)"/>
+<circle cx="0" cy="-30" r="2.8" fill="#fff1aa"/>
+<circle cx="10" cy="-28" r="2.5" fill="#ffe079"/>
+</g>
+<g data-element="wayrest-punkt-01" font-family="Georgia, 'Times New Roman', serif">
+<title>Punkt 1</title>
+<circle cx="140" cy="140" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25"/>
+<circle cx="140" cy="140" r="4.4" fill="none" stroke="#104785" stroke-width="1.4" opacity="0.25"/>
+<circle cx="140" cy="140" r="1.8" fill="#104785" opacity="0.25"/>
+<text opacity="0.25" x="140" y="154" font-size="7" fill="#2b2116" text-anchor="middle">Punkt 1</text>
+</g>
+<g data-element="wayrest-punkt-02" font-family="Georgia, 'Times New Roman', serif">
+<title>Punkt 2</title>
+<circle cx="320" cy="140" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25"/>
+<circle cx="320" cy="140" r="4.4" fill="none" stroke="#104785" stroke-width="1.4" opacity="0.25"/>
+<circle cx="320" cy="140" r="1.8" fill="#104785" opacity="0.25"/>
+<text opacity="0.25" x="320" y="154" font-size="7" fill="#2b2116" text-anchor="middle">Punkt 2</text>
+</g>
+<g data-element="wayrest-punkt-03" font-family="Georgia, 'Times New Roman', serif">
+<title>Punkt 3</title>
+<circle cx="500" cy="140" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25"/>
+<circle cx="500" cy="140" r="4.4" fill="none" stroke="#104785" stroke-width="1.4" opacity="0.25"/>
+<circle cx="500" cy="140" r="1.8" fill="#104785" opacity="0.25"/>
+<text opacity="0.25" x="500" y="154" font-size="7" fill="#2b2116" text-anchor="middle">Punkt 3</text>
+</g>
+<g data-element="wayrest-punkt-04" font-family="Georgia, 'Times New Roman', serif">
+<title>Punkt 4</title>
+<circle cx="680" cy="140" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25"/>
+<circle cx="680" cy="140" r="4.4" fill="none" stroke="#104785" stroke-width="1.4" opacity="0.25"/>
+<circle cx="680" cy="140" r="1.8" fill="#104785" opacity="0.25"/>
+<text opacity="0.25" x="680" y="154" font-size="7" fill="#2b2116" text-anchor="middle">Punkt 4</text>
+</g>
+<g data-element="wayrest-punkt-05" font-family="Georgia, 'Times New Roman', serif">
+<title>Punkt 5</title>
+<circle cx="860" cy="140" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25"/>
+<circle cx="860" cy="140" r="4.4" fill="none" stroke="#104785" stroke-width="1.4" opacity="0.25"/>
+<circle cx="860" cy="140" r="1.8" fill="#104785" opacity="0.25"/>
+<text opacity="0.25" x="860" y="154" font-size="7" fill="#2b2116" text-anchor="middle">Punkt 5</text>
+</g>
+<g data-element="wayrest-punkt-06" font-family="Georgia, 'Times New Roman', serif">
+<title>Punkt 6</title>
+<circle cx="140" cy="320" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25"/>
+<circle cx="140" cy="320" r="4.4" fill="none" stroke="#104785" stroke-width="1.4" opacity="0.25"/>
+<circle cx="140" cy="320" r="1.8" fill="#104785" opacity="0.25"/>
+<text opacity="0.25" x="140" y="334" font-size="7" fill="#2b2116" text-anchor="middle">Punkt 6</text>
+</g>
+<g data-element="wayrest-punkt-07" font-family="Georgia, 'Times New Roman', serif">
+<title>Punkt 7</title>
+<circle cx="320" cy="320" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25"/>
+<circle cx="320" cy="320" r="4.4" fill="none" stroke="#104785" stroke-width="1.4" opacity="0.25"/>
+<circle cx="320" cy="320" r="1.8" fill="#104785" opacity="0.25"/>
+<text opacity="0.25" x="320" y="334" font-size="7" fill="#2b2116" text-anchor="middle">Punkt 7</text>
+</g>
+<g data-element="wayrest-punkt-08" font-family="Georgia, 'Times New Roman', serif">
+<title>Punkt 8</title>
+<circle cx="500" cy="320" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25"/>
+<circle cx="500" cy="320" r="4.4" fill="none" stroke="#104785" stroke-width="1.4" opacity="0.25"/>
+<circle cx="500" cy="320" r="1.8" fill="#104785" opacity="0.25"/>
+<text opacity="0.25" x="500" y="334" font-size="7" fill="#2b2116" text-anchor="middle">Punkt 8</text>
+</g>
+<g data-element="wayrest-punkt-09" font-family="Georgia, 'Times New Roman', serif">
+<title>Punkt 9</title>
+<circle cx="680" cy="320" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25"/>
+<circle cx="680" cy="320" r="4.4" fill="none" stroke="#104785" stroke-width="1.4" opacity="0.25"/>
+<circle cx="680" cy="320" r="1.8" fill="#104785" opacity="0.25"/>
+<text opacity="0.25" x="680" y="334" font-size="7" fill="#2b2116" text-anchor="middle">Punkt 9</text>
+</g>
+<g data-element="wayrest-punkt-10" font-family="Georgia, 'Times New Roman', serif">
+<title>Punkt 10</title>
+<circle cx="860" cy="320" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25"/>
+<circle cx="860" cy="320" r="4.4" fill="none" stroke="#104785" stroke-width="1.4" opacity="0.25"/>
+<circle cx="860" cy="320" r="1.8" fill="#104785" opacity="0.25"/>
+<text opacity="0.25" x="860" y="334" font-size="7" fill="#2b2116" text-anchor="middle">Punkt 10</text>
+</g>
+<g data-element="wayrest-punkt-11" font-family="Georgia, 'Times New Roman', serif">
+<title>Punkt 11</title>
+<circle cx="140" cy="500" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25"/>
+<circle cx="140" cy="500" r="4.4" fill="none" stroke="#104785" stroke-width="1.4" opacity="0.25"/>
+<circle cx="140" cy="500" r="1.8" fill="#104785" opacity="0.25"/>
+<text opacity="0.25" x="140" y="514" font-size="7" fill="#2b2116" text-anchor="middle">Punkt 11</text>
+</g>
+<g data-element="wayrest-punkt-12" font-family="Georgia, 'Times New Roman', serif">
+<title>Punkt 12</title>
+<circle cx="320" cy="500" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25"/>
+<circle cx="320" cy="500" r="4.4" fill="none" stroke="#104785" stroke-width="1.4" opacity="0.25"/>
+<circle cx="320" cy="500" r="1.8" fill="#104785" opacity="0.25"/>
+<text opacity="0.25" x="320" y="514" font-size="7" fill="#2b2116" text-anchor="middle">Punkt 12</text>
+</g>
+<g data-element="wayrest-punkt-13" font-family="Georgia, 'Times New Roman', serif">
+<title>Punkt 13</title>
+<circle cx="500" cy="500" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25"/>
+<circle cx="500" cy="500" r="4.4" fill="none" stroke="#104785" stroke-width="1.4" opacity="0.25"/>
+<circle cx="500" cy="500" r="1.8" fill="#104785" opacity="0.25"/>
+<text opacity="0.25" x="500" y="514" font-size="7" fill="#2b2116" text-anchor="middle">Punkt 13</text>
+</g>
+<g data-element="wayrest-punkt-14" font-family="Georgia, 'Times New Roman', serif">
+<title>Punkt 14</title>
+<circle cx="680" cy="500" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25"/>
+<circle cx="680" cy="500" r="4.4" fill="none" stroke="#104785" stroke-width="1.4" opacity="0.25"/>
+<circle cx="680" cy="500" r="1.8" fill="#104785" opacity="0.25"/>
+<text opacity="0.25" x="680" y="514" font-size="7" fill="#2b2116" text-anchor="middle">Punkt 14</text>
+</g>
+<g data-element="wayrest-punkt-15" font-family="Georgia, 'Times New Roman', serif">
+<title>Punkt 15</title>
+<circle cx="860" cy="500" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25"/>
+<circle cx="860" cy="500" r="4.4" fill="none" stroke="#104785" stroke-width="1.4" opacity="0.25"/>
+<circle cx="860" cy="500" r="1.8" fill="#104785" opacity="0.25"/>
+<text opacity="0.25" x="860" y="514" font-size="7" fill="#2b2116" text-anchor="middle">Punkt 15</text>
+</g>
+<g data-element="wayrest-punkt-16" font-family="Georgia, 'Times New Roman', serif">
+<title>Punkt 16</title>
+<circle cx="140" cy="680" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25"/>
+<circle cx="140" cy="680" r="4.4" fill="none" stroke="#104785" stroke-width="1.4" opacity="0.25"/>
+<circle cx="140" cy="680" r="1.8" fill="#104785" opacity="0.25"/>
+<text opacity="0.25" x="140" y="694" font-size="7" fill="#2b2116" text-anchor="middle">Punkt 16</text>
+</g>
+<g data-element="wayrest-punkt-17" font-family="Georgia, 'Times New Roman', serif">
+<title>Punkt 17</title>
+<circle cx="320" cy="680" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25"/>
+<circle cx="320" cy="680" r="4.4" fill="none" stroke="#104785" stroke-width="1.4" opacity="0.25"/>
+<circle cx="320" cy="680" r="1.8" fill="#104785" opacity="0.25"/>
+<text opacity="0.25" x="320" y="694" font-size="7" fill="#2b2116" text-anchor="middle">Punkt 17</text>
+</g>
+<g data-element="wayrest-punkt-18" font-family="Georgia, 'Times New Roman', serif">
+<title>Punkt 18</title>
+<circle cx="500" cy="680" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25"/>
+<circle cx="500" cy="680" r="4.4" fill="none" stroke="#104785" stroke-width="1.4" opacity="0.25"/>
+<circle cx="500" cy="680" r="1.8" fill="#104785" opacity="0.25"/>
+<text opacity="0.25" x="500" y="694" font-size="7" fill="#2b2116" text-anchor="middle">Punkt 18</text>
+</g>
+<g data-element="wayrest-punkt-19" font-family="Georgia, 'Times New Roman', serif">
+<title>Punkt 19</title>
+<circle cx="680" cy="680" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25"/>
+<circle cx="680" cy="680" r="4.4" fill="none" stroke="#104785" stroke-width="1.4" opacity="0.25"/>
+<circle cx="680" cy="680" r="1.8" fill="#104785" opacity="0.25"/>
+<text opacity="0.25" x="680" y="694" font-size="7" fill="#2b2116" text-anchor="middle">Punkt 19</text>
+</g>
+<g data-element="wayrest-punkt-20" font-family="Georgia, 'Times New Roman', serif">
+<title>Punkt 20</title>
+<circle cx="860" cy="680" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25"/>
+<circle cx="860" cy="680" r="4.4" fill="none" stroke="#104785" stroke-width="1.4" opacity="0.25"/>
+<circle cx="860" cy="680" r="1.8" fill="#104785" opacity="0.25"/>
+<text opacity="0.25" x="860" y="694" font-size="7" fill="#2b2116" text-anchor="middle">Punkt 20</text>
+</g>
+<g data-element="wayrest-punkt-21" font-family="Georgia, 'Times New Roman', serif">
+<title>Punkt 21</title>
+<circle cx="140" cy="860" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25"/>
+<circle cx="140" cy="860" r="4.4" fill="none" stroke="#104785" stroke-width="1.4" opacity="0.25"/>
+<circle cx="140" cy="860" r="1.8" fill="#104785" opacity="0.25"/>
+<text opacity="0.25" x="140" y="874" font-size="7" fill="#2b2116" text-anchor="middle">Punkt 21</text>
+</g>
+<g data-element="wayrest-punkt-22" font-family="Georgia, 'Times New Roman', serif">
+<title>Punkt 22</title>
+<circle cx="320" cy="860" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25"/>
+<circle cx="320" cy="860" r="4.4" fill="none" stroke="#104785" stroke-width="1.4" opacity="0.25"/>
+<circle cx="320" cy="860" r="1.8" fill="#104785" opacity="0.25"/>
+<text opacity="0.25" x="320" y="874" font-size="7" fill="#2b2116" text-anchor="middle">Punkt 22</text>
+</g>
+<g data-element="wayrest-punkt-23" font-family="Georgia, 'Times New Roman', serif">
+<title>Punkt 23</title>
+<circle cx="500" cy="860" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25"/>
+<circle cx="500" cy="860" r="4.4" fill="none" stroke="#104785" stroke-width="1.4" opacity="0.25"/>
+<circle cx="500" cy="860" r="1.8" fill="#104785" opacity="0.25"/>
+<text opacity="0.25" x="500" y="874" font-size="7" fill="#2b2116" text-anchor="middle">Punkt 23</text>
+</g>
+<g data-element="wayrest-punkt-24" font-family="Georgia, 'Times New Roman', serif">
+<title>Punkt 24</title>
+<circle cx="680" cy="860" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25"/>
+<circle cx="680" cy="860" r="4.4" fill="none" stroke="#104785" stroke-width="1.4" opacity="0.25"/>
+<circle cx="680" cy="860" r="1.8" fill="#104785" opacity="0.25"/>
+<text opacity="0.25" x="680" y="874" font-size="7" fill="#2b2116" text-anchor="middle">Punkt 24</text>
+</g>
+<g data-element="wayrest-punkt-25" font-family="Georgia, 'Times New Roman', serif">
+<title>Punkt 25</title>
+<circle cx="860" cy="860" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25"/>
+<circle cx="860" cy="860" r="4.4" fill="none" stroke="#104785" stroke-width="1.4" opacity="0.25"/>
+<circle cx="860" cy="860" r="1.8" fill="#104785" opacity="0.25"/>
+<text opacity="0.25" x="860" y="874" font-size="7" fill="#2b2116" text-anchor="middle">Punkt 25</text>
+</g>
+</svg>

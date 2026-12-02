@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+<!-- Podstawa: Materialy_gpt/Herb_rodu_Sentinel.svg (grafika użytkownika, 2026-11-19). Dodano tylko regułę .h i 25 punktów do odkrycia (5 × 5) — Narzedzia_kampanii/herby_rodow.py. -->
+ <defs><style>.h { stroke: #ece3cc; stroke-width: 3px; paint-order: stroke; stroke-linejoin: round; }</style>
+  <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+   <stop offset="0" stop-color="#fafafd"/><stop offset="0.22" stop-color="#e5e6ea"/>
+   <stop offset="0.60" stop-color="#9ca0a9"/><stop offset="1" stop-color="#eceef1"/>
+  </linearGradient>
+  <linearGradient id="silver" x1="0.12" y1="0.07" x2="0.88" y2="1">
+   <stop offset="0" stop-color="#ffffff"/><stop offset="0.24" stop-color="#f2f2f4"/>
+   <stop offset="0.54" stop-color="#ccd0d8"/><stop offset="0.80" stop-color="#a8aeb9"/>
+   <stop offset="1" stop-color="#777e8b"/>
+  </linearGradient>
+  <radialGradient id="gold" cx="35%" cy="26%" r="85%">
+   <stop offset="0" stop-color="#fff08c"/><stop offset="0.38" stop-color="#ffe052"/>
+   <stop offset="0.72" stop-color="#edbd13"/><stop offset="1" stop-color="#c18d07"/>
+  </radialGradient>
+  <linearGradient id="olivine" x1="0" y1="0" x2="1" y2="1">
+   <stop offset="0" stop-color="#5c4a17"/><stop offset="1" stop-color="#735b13"/>
+  </linearGradient>
+ </defs>
+ <!-- All layers are opaque; a continuous background covers the entire canvas. -->
+ <rect width="1000" height="1000" fill="#888b91"/>
+ <rect x="5" y="5" width="990" height="990" fill="url(#metal)"/>
+ <rect x="17" y="17" width="966" height="966" fill="#9296a0"/>
+ <rect x="26" y="26" width="948" height="948" fill="url(#olivine)"/>
+ <rect x="36" y="36" width="928" height="928" fill="#655117"/>
+ <!-- Frame edging -->
+ <path d="M 75 20 H 925 M 75 980 H 925 M 20 75 V 925 M 980 75 V 925" fill="none" stroke="#d6d8de" stroke-width="5"/>
+ <path d="M 75 35 H 925 M 75 965 H 925 M 35 75 V 925 M 965 75 V 925" fill="none" stroke="#8b8b90" stroke-width="4"/>
+ <!-- Four square fittings -->
+ <g>
+  <rect width="75" height="75" fill="#999ca4"/>
+  <rect x="5" y="5" width="65" height="65" fill="url(#metal)"/>
+  <path d="M 11 11 H 64 L 54 22 H 22 V 54 L 11 64 Z" fill="#fcfcfd"/>
+  <rect x="22" y="22" width="32" height="32" fill="#70632f"/>
+ </g>
+ <g transform="translate(1000 0) scale(-1 1)">
+  <rect width="75" height="75" fill="#999ca4"/><rect x="5" y="5" width="65" height="65" fill="url(#metal)"/>
+  <path d="M 11 11 H 64 L 54 22 H 22 V 54 L 11 64 Z" fill="#fcfcfd"/><rect x="22" y="22" width="32" height="32" fill="#70632f"/>
+ </g>
+ <g transform="translate(0 1000) scale(1 -1)">
+  <rect width="75" height="75" fill="#999ca4"/><rect x="5" y="5" width="65" height="65" fill="url(#metal)"/>
+  <path d="M 11 11 H 64 L 54 22 H 22 V 54 L 11 64 Z" fill="#fcfcfd"/><rect x="22" y="22" width="32" height="32" fill="#70632f"/>
+ </g>
+ <g transform="translate(1000 1000) scale(-1 -1)">
+  <rect width="75" height="75" fill="#999ca4"/><rect x="5" y="5" width="65" height="65" fill="url(#metal)"/>
+  <path d="M 11 11 H 64 L 54 22 H 22 V 54 L 11 64 Z" fill="#fcfcfd"/><rect x="22" y="22" width="32" height="32" fill="#70632f"/>
+ </g>
+ <!-- One shared circular outer silhouette for the emblem. -->
+ <circle cx="500" cy="505" r="350" fill="url(#gold)"/>
+ <!-- The left-hand silver crescent sits INSIDE that very same circular silhouette. -->
+ <path d="M 641.069 184.688 A 322 322 0 0 0 641.069 825.312 A 350 350 0 1 1 641.069 184.688 Z" fill="url(#silver)"/>
+ <!-- Delicate engraving within the crescent only; no dark dividing strokes. -->
+ <path d="M 178 454 C 191 334 285 230 409 202 C 475 184 529 186 576 197"
+       fill="none" stroke="#fafbfc" stroke-width="6" stroke-linecap="round"/>
+ <path d="M 200 610 C 264 748 412 816 547 805"
+       fill="none" stroke="#a8aeb9" stroke-width="5" stroke-linecap="round"/>
+<g data-element="sentinel-punkt-01" font-family="Georgia, 'Times New Roman', serif">
+<title>Punkt 1</title>
+<circle cx="140" cy="140" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25"/>
+<circle cx="140" cy="140" r="4.4" fill="none" stroke="#2f3338" stroke-width="1.4" opacity="0.25"/>
+<circle cx="140" cy="140" r="1.8" fill="#2f3338" opacity="0.25"/>
+<text opacity="0.25" x="140" y="154" font-size="7" fill="#2b2116" text-anchor="middle">Punkt 1</text>
+</g>
+<g data-element="sentinel-punkt-02" font-family="Georgia, 'Times New Roman', serif">
+<title>Punkt 2</title>
+<circle cx="320" cy="140" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25"/>
+<circle cx="320" cy="140" r="4.4" fill="none" stroke="#2f3338" stroke-width="1.4" opacity="0.25"/>
+<circle cx="320" cy="140" r="1.8" fill="#2f3338" opacity="0.25"/>
+<text opacity="0.25" x="320" y="154" font-size="7" fill="#2b2116" text-anchor="middle">Punkt 2</text>
+</g>
+<g data-element="sentinel-punkt-03" font-family="Georgia, 'Times New Roman', serif">
+<title>Punkt 3</title>
+<circle cx="500" cy="140" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25"/>
+<circle cx="500" cy="140" r="4.4" fill="none" stroke="#2f3338" stroke-width="1.4" opacity="0.25"/>
+<circle cx="500" cy="140" r="1.8" fill="#2f3338" opacity="0.25"/>
+<text opacity="0.25" x="500" y="154" font-size="7" fill="#2b2116" text-anchor="middle">Punkt 3</text>
+</g>
+<g data-element="sentinel-punkt-04" font-family="Georgia, 'Times New Roman', serif">
+<title>Punkt 4</title>
+<circle cx="680" cy="140" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25"/>
+<circle cx="680" cy="140" r="4.4" fill="none" stroke="#2f3338" stroke-width="1.4" opacity="0.25"/>
+<circle cx="680" cy="140" r="1.8" fill="#2f3338" opacity="0.25"/>
+<text opacity="0.25" x="680" y="154" font-size="7" fill="#2b2116" text-anchor="middle">Punkt 4</text>
+</g>
+<g data-element="sentinel-punkt-05" font-family="Georgia, 'Times New Roman', serif">
+<title>Punkt 5</title>
+<circle cx="860" cy="140" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25"/>
+<circle cx="860" cy="140" r="4.4" fill="none" stroke="#2f3338" stroke-width="1.4" opacity="0.25"/>
+<circle cx="860" cy="140" r="1.8" fill="#2f3338" opacity="0.25"/>
+<text opacity="0.25" x="860" y="154" font-size="7" fill="#2b2116" text-anchor="middle">Punkt 5</text>
+</g>
+<g data-element="sentinel-punkt-06" font-family="Georgia, 'Times New Roman', serif">
+<title>Punkt 6</title>
+<circle cx="140" cy="320" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25"/>
+<circle cx="140" cy="320" r="4.4" fill="none" stroke="#2f3338" stroke-width="1.4" opacity="0.25"/>
+<circle cx="140" cy="320" r="1.8" fill="#2f3338" opacity="0.25"/>
+<text opacity="0.25" x="140" y="334" font-size="7" fill="#2b2116" text-anchor="middle">Punkt 6</text>
+</g>
+<g data-element="sentinel-punkt-07" font-family="Georgia, 'Times New Roman', serif">
+<title>Punkt 7</title>
+<circle cx="320" cy="320" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25"/>
+<circle cx="320" cy="320" r="4.4" fill="none" stroke="#2f3338" stroke-width="1.4" opacity="0.25"/>
+<circle cx="320" cy="320" r="1.8" fill="#2f3338" opacity="0.25"/>
+<text opacity="0.25" x="320" y="334" font-size="7" fill="#2b2116" text-anchor="middle">Punkt 7</text>
+</g>
+<g data-element="sentinel-punkt-08" font-family="Georgia, 'Times New Roman', serif">
+<title>Punkt 8</title>
+<circle cx="500" cy="320" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25"/>
+<circle cx="500" cy="320" r="4.4" fill="none" stroke="#2f3338" stroke-width="1.4" opacity="0.25"/>
+<circle cx="500" cy="320" r="1.8" fill="#2f3338" opacity="0.25"/>
+<text opacity="0.25" x="500" y="334" font-size="7" fill="#2b2116" text-anchor="middle">Punkt 8</text>
+</g>
+<g data-element="sentinel-punkt-09" font-family="Georgia, 'Times New Roman', serif">
+<title>Punkt 9</title>
+<circle cx="680" cy="320" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25"/>
+<circle cx="680" cy="320" r="4.4" fill="none" stroke="#2f3338" stroke-width="1.4" opacity="0.25"/>
+<circle cx="680" cy="320" r="1.8" fill="#2f3338" opacity="0.25"/>
+<text opacity="0.25" x="680" y="334" font-size="7" fill="#2b2116" text-anchor="middle">Punkt 9</text>
+</g>
+<g data-element="sentinel-punkt-10" font-family="Georgia, 'Times New Roman', serif">
+<title>Punkt 10</title>
+<circle cx="860" cy="320" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25"/>
+<circle cx="860" cy="320" r="4.4" fill="none" stroke="#2f3338" stroke-width="1.4" opacity="0.25"/>
+<circle cx="860" cy="320" r="1.8" fill="#2f3338" opacity="0.25"/>
+<text opacity="0.25" x="860" y="334" font-size="7" fill="#2b2116" text-anchor="middle">Punkt 10</text>
+</g>
+<g data-element="sentinel-punkt-11" font-family="Georgia, 'Times New Roman', serif">
+<title>Punkt 11</title>
+<circle cx="140" cy="500" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25"/>
+<circle cx="140" cy="500" r="4.4" fill="none" stroke="#2f3338" stroke-width="1.4" opacity="0.25"/>
+<circle cx="140" cy="500" r="1.8" fill="#2f3338" opacity="0.25"/>
+<text opacity="0.25" x="140" y="514" font-size="7" fill="#2b2116" text-anchor="middle">Punkt 11</text>
+</g>
+<g data-element="sentinel-punkt-12" font-family="Georgia, 'Times New Roman', serif">
+<title>Punkt 12</title>
+<circle cx="320" cy="500" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25"/>
+<circle cx="320" cy="500" r="4.4" fill="none" stroke="#2f3338" stroke-width="1.4" opacity="0.25"/>
+<circle cx="320" cy="500" r="1.8" fill="#2f3338" opacity="0.25"/>
+<text opacity="0.25" x="320" y="514" font-size="7" fill="#2b2116" text-anchor="middle">Punkt 12</text>
+</g>
+<g data-element="sentinel-punkt-13" font-family="Georgia, 'Times New Roman', serif">
+<title>Punkt 13</title>
+<circle cx="500" cy="500" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25"/>
+<circle cx="500" cy="500" r="4.4" fill="none" stroke="#2f3338" stroke-width="1.4" opacity="0.25"/>
+<circle cx="500" cy="500" r="1.8" fill="#2f3338" opacity="0.25"/>
+<text opacity="0.25" x="500" y="514" font-size="7" fill="#2b2116" text-anchor="middle">Punkt 13</text>
+</g>
+<g data-element="sentinel-punkt-14" font-family="Georgia, 'Times New Roman', serif">
+<title>Punkt 14</title>
+<circle cx="680" cy="500" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25"/>
+<circle cx="680" cy="500" r="4.4" fill="none" stroke="#2f3338" stroke-width="1.4" opacity="0.25"/>
+<circle cx="680" cy="500" r="1.8" fill="#2f3338" opacity="0.25"/>
+<text opacity="0.25" x="680" y="514" font-size="7" fill="#2b2116" text-anchor="middle">Punkt 14</text>
+</g>
+<g data-element="sentinel-punkt-15" font-family="Georgia, 'Times New Roman', serif">
+<title>Punkt 15</title>
+<circle cx="860" cy="500" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25"/>
+<circle cx="860" cy="500" r="4.4" fill="none" stroke="#2f3338" stroke-width="1.4" opacity="0.25"/>
+<circle cx="860" cy="500" r="1.8" fill="#2f3338" opacity="0.25"/>
+<text opacity="0.25" x="860" y="514" font-size="7" fill="#2b2116" text-anchor="middle">Punkt 15</text>
+</g>
+<g data-element="sentinel-punkt-16" font-family="Georgia, 'Times New Roman', serif">
+<title>Punkt 16</title>
+<circle cx="140" cy="680" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25"/>
+<circle cx="140" cy="680" r="4.4" fill="none" stroke="#2f3338" stroke-width="1.4" opacity="0.25"/>
+<circle cx="140" cy="680" r="1.8" fill="#2f3338" opacity="0.25"/>
+<text opacity="0.25" x="140" y="694" font-size="7" fill="#2b2116" text-anchor="middle">Punkt 16</text>
+</g>
+<g data-element="sentinel-punkt-17" font-family="Georgia, 'Times New Roman', serif">
+<title>Punkt 17</title>
+<circle cx="320" cy="680" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25"/>
+<circle cx="320" cy="680" r="4.4" fill="none" stroke="#2f3338" stroke-width="1.4" opacity="0.25"/>
+<circle cx="320" cy="680" r="1.8" fill="#2f3338" opacity="0.25"/>
+<text opacity="0.25" x="320" y="694" font-size="7" fill="#2b2116" text-anchor="middle">Punkt 17</text>
+</g>
+<g data-element="sentinel-punkt-18" font-family="Georgia, 'Times New Roman', serif">
+<title>Punkt 18</title>
+<circle cx="500" cy="680" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25"/>
+<circle cx="500" cy="680" r="4.4" fill="none" stroke="#2f3338" stroke-width="1.4" opacity="0.25"/>
+<circle cx="500" cy="680" r="1.8" fill="#2f3338" opacity="0.25"/>
+<text opacity="0.25" x="500" y="694" font-size="7" fill="#2b2116" text-anchor="middle">Punkt 18</text>
+</g>
+<g data-element="sentinel-punkt-19" font-family="Georgia, 'Times New Roman', serif">
+<title>Punkt 19</title>
+<circle cx="680" cy="680" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25"/>
+<circle cx="680" cy="680" r="4.4" fill="none" stroke="#2f3338" stroke-width="1.4" opacity="0.25"/>
+<circle cx="680" cy="680" r="1.8" fill="#2f3338" opacity="0.25"/>
+<text opacity="0.25" x="680" y="694" font-size="7" fill="#2b2116" text-anchor="middle">Punkt 19</text>
+</g>
+<g data-element="sentinel-punkt-20" font-family="Georgia, 'Times New Roman', serif">
+<title>Punkt 20</title>
+<circle cx="860" cy="680" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25"/>
+<circle cx="860" cy="680" r="4.4" fill="none" stroke="#2f3338" stroke-width="1.4" opacity="0.25"/>
+<circle cx="860" cy="680" r="1.8" fill="#2f3338" opacity="0.25"/>
+<text opacity="0.25" x="860" y="694" font-size="7" fill="#2b2116" text-anchor="middle">Punkt 20</text>
+</g>
+<g data-element="sentinel-punkt-21" font-family="Georgia, 'Times New Roman', serif">
+<title>Punkt 21</title>
+<circle cx="140" cy="860" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25"/>
+<circle cx="140" cy="860" r="4.4" fill="none" stroke="#2f3338" stroke-width="1.4" opacity="0.25"/>
+<circle cx="140" cy="860" r="1.8" fill="#2f3338" opacity="0.25"/>
+<text opacity="0.25" x="140" y="874" font-size="7" fill="#2b2116" text-anchor="middle">Punkt 21</text>
+</g>
+<g data-element="sentinel-punkt-22" font-family="Georgia, 'Times New Roman', serif">
+<title>Punkt 22</title>
+<circle cx="320" cy="860" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25"/>
+<circle cx="320" cy="860" r="4.4" fill="none" stroke="#2f3338" stroke-width="1.4" opacity="0.25"/>
+<circle cx="320" cy="860" r="1.8" fill="#2f3338" opacity="0.25"/>
+<text opacity="0.25" x="320" y="874" font-size="7" fill="#2b2116" text-anchor="middle">Punkt 22</text>
+</g>
+<g data-element="sentinel-punkt-23" font-family="Georgia, 'Times New Roman', serif">
+<title>Punkt 23</title>
+<circle cx="500" cy="860" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25"/>
+<circle cx="500" cy="860" r="4.4" fill="none" stroke="#2f3338" stroke-width="1.4" opacity="0.25"/>
+<circle cx="500" cy="860" r="1.8" fill="#2f3338" opacity="0.25"/>
+<text opacity="0.25" x="500" y="874" font-size="7" fill="#2b2116" text-anchor="middle">Punkt 23</text>
+</g>
+<g data-element="sentinel-punkt-24" font-family="Georgia, 'Times New Roman', serif">
+<title>Punkt 24</title>
+<circle cx="680" cy="860" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25"/>
+<circle cx="680" cy="860" r="4.4" fill="none" stroke="#2f3338" stroke-width="1.4" opacity="0.25"/>
+<circle cx="680" cy="860" r="1.8" fill="#2f3338" opacity="0.25"/>
+<text opacity="0.25" x="680" y="874" font-size="7" fill="#2b2116" text-anchor="middle">Punkt 24</text>
+</g>
+<g data-element="sentinel-punkt-25" font-family="Georgia, 'Times New Roman', serif">
+<title>Punkt 25</title>
+<circle cx="860" cy="860" r="6" fill="#f6efdc" stroke="#2b2116" stroke-width="0.6" opacity="0.25"/>
+<circle cx="860" cy="860" r="4.4" fill="none" stroke="#2f3338" stroke-width="1.4" opacity="0.25"/>
+<circle cx="860" cy="860" r="1.8" fill="#2f3338" opacity="0.25"/>
+<text opacity="0.25" x="860" y="874" font-size="7" fill="#2b2116" text-anchor="middle">Punkt 25</text>
+</g>
+</svg>
