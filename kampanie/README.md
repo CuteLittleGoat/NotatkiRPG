@@ -61,6 +61,10 @@ uruchamiająca skrypt nie zobaczyła spoilera).
 
 ## Nowa wersja rysunku — krok po kroku
 
+Dokładna instrukcja dla osoby bez wiedzy technicznej (wgranie rysunku przez GitHub,
+polecenie dla agenta AI, typowe sytuacje, widoczność nowych miejsc, lista kontrolna):
+[`README_Aktualizacja_map.md`](README_Aktualizacja_map.md).
+
 1. Wgraj nowy rysunek do folderu kampanii (pod tą samą nazwą co poprzedni albo
    pod nową — wtedy popraw `zrodlo.plik` w manifeście).
 2. Uruchom skrypt (z katalogu głównego repozytorium; wystarczy Python 3.9+):
@@ -82,7 +86,8 @@ uruchamiająca skrypt nie zobaczyła spoilera).
      notatki nie giną: trafią do listy „Notatki bez miejsca na mapie”.
    * **UWAGA** — np. miejsce trafiło na inną mapę niż w manifeście (sprawdź `obszar`).
    * **BŁĄD** — znalezione ślady materiału MG poza grupami `tylko-mg` → popraw rysunek.
-4. Gdy raport jest w porządku, wygeneruj mapy:
+4. Zmień `wersjaMapy` w manifeście (data) — **przed** zapisem map, bo skrypt wpisuje tę
+   datę do każdej mapy. Gdy raport jest w porządku, wygeneruj mapy:
 
    ```bash
    python3 narzedzia/przygotuj_mape.py kampanie/Iliac
@@ -103,8 +108,7 @@ uruchamiająca skrypt nie zobaczyła spoilera).
    node narzedzia/podglad_mapy.cjs kampanie/Iliac/mapa_okolice.svg --na-start
    ```
 
-6. Zmień `wersjaMapy` w manifeście (data), zapisz zmiany i wypchnij je na `main` —
-   strona opublikuje się sama.
+6. Zapisz zmiany i wypchnij je na `main` — strona opublikuje się sama.
 
 **Zmiana nazwy miejsca:** zmień `nazwa` w manifeście, a starą nazwę dopisz do
 `aliasy` (wyszukiwarka nadal ją znajdzie). Identyfikatora nie zmieniaj.

@@ -582,12 +582,12 @@ async function bezPrzewijaniaWBok(strona) {
     await sa.fill("#indeks .indeks-szukaj", "");
     await sa.waitForFunction(() => document.querySelectorAll("#indeks .indeks-admin").length === 12);
     await sa.screenshot({ path: path.join(WYNIKI, "05_admin_okolice.png") });
-    // Zakładka Notatki: przycisk INDEKS w nagłówku — miejsca wszystkich map (Okolice 12 + Miasto 24 + herby 4 × 25).
+    // Zakładka Notatki: przycisk INDEKS w nagłówku — miejsca wszystkich map (Okolice 12 + Miasto 25 + herby 4 × 25).
     await sa.click("#zakladki .zakladka:has-text('NOTATKI')");
     await sa.waitForSelector("#widok-notatki:not([hidden])");
     if (await sa.$eval("#indeks", (x) => x.hidden)) await sa.click("#widok-notatki button:has-text('INDEKS')");
     await sa.waitForSelector("#indeks:not([hidden]) .indeks-admin");
-    zalozenie((await sa.$$eval("#indeks .indeks-admin", (n) => n.length)) === 136, "na zakładce Notatki indeks nie ma miejsc wszystkich map");
+    zalozenie((await sa.$$eval("#indeks .indeks-admin", (n) => n.length)) === 137, "na zakładce Notatki indeks nie ma miejsc wszystkich map");
     await sa.screenshot({ path: path.join(WYNIKI, "05b_admin_notatki_indeks.png") });
     await sa.click("#zakladki .zakladka:has-text('OKOLICE')");
     await sa.waitForSelector('.plansza:not([hidden]) svg[data-mapa="okolice"]');
@@ -732,7 +732,7 @@ async function bezPrzewijaniaWBok(strona) {
     await sa.check("#podglad-gracza");
     await sa.waitForTimeout(200);
     const po = await sa.$$eval('.plansza:not([hidden]) svg .el-dostepny', (g) => g.length);
-    zalozenie(przed === 24 && po < przed, `przed: ${przed}, po: ${po}`);
+    zalozenie(przed === 25 && po < przed, `przed: ${przed}, po: ${po}`);
     await sa.uncheck("#podglad-gracza");
     await sa.screenshot({ path: path.join(WYNIKI, "08_admin_miasto.png") });
   });

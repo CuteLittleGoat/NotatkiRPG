@@ -47,7 +47,7 @@ nic nie zmieniono (`widocznyDomyslnie`, `dostepnyDomyslnie` w manifeście).
 | Mapa | Klikalne od początku | Widoczne, czekają na zaznaczenie ◈ przez admina | Do odkrycia (zasłonięte, admin odkrywa 👁) |
 |---|---|---|---|
 | Okolice Iliac | `kopiec-iliac`, `ocean-sciekow`, `droga-wybrzeza`, `trakt`, `rowniny-alkaliczne`, `ruchome-piaski`, `upadle-miasto`, `dzielnica-polnocny-brzeg`, `dzielnica-poludniowy-wschod`, `ruina-stacji-wybrzeze`, `stacja-przekaznikowa-wschod` | `brassyl` | — |
-| Miasto Iliac | `zatoka`, `iglica-daggerfall`, `dzielnica-smoka`, `iglica-sentinel`, `iglica-wayrest`, `port-sw-betony`, `iglica-cumownicza`, `szprychy`, `wieza-chlodnicy`, `promy`, `magistrale`, `smoczy-ogon`, `ujecia-wody`, `wieza-wschodnia`, `trakt-miasto`, `droga-wybrzeza-port` | `wrothgar`, `balfiera`, `hala-cryngaine`, `reich-gradkeep`, `menevia`, `cybiades`, `woodborne-hall`, `orsinium` | — |
+| Miasto Iliac | `zatoka`, `iglica-daggerfall`, `dzielnica-smoka`, `iglica-sentinel`, `iglica-wayrest`, `port-sw-betony`, `iglica-cumownicza`, `szprychy`, `wieza-chlodnicy`, `promy`, `magistrale`, `smoczy-ogon`, `ujecia-wody`, `wieza-wschodnia`, `trakt-miasto`, `droga-wybrzeza-port`, `szwy` | `wrothgar`, `balfiera`, `hala-cryngaine`, `reich-gradkeep`, `menevia`, `cybiades`, `woodborne-hall`, `orsinium` | — |
 | Herby (każdy z czterech) | — | — | 25 punktów: `daggerfall-punkt-01` … `-25`, `sentinel-punkt-…`, `wayrest-punkt-…`, `scoria-punkt-…` — po odkryciu od razu klikalne |
 
 W karcie miejsca `kopiec-iliac` jest przycisk „Otwórz mapę: Miasto Iliac”.
@@ -55,5 +55,9 @@ W karcie miejsca `kopiec-iliac` jest przycisk „Otwórz mapę: Miasto Iliac”.
 Wersja map z 2026-12-02 zastąpiła wcześniejszy rysunek z panelami
 (`Rysunki_kopca_Iliac.svg`) i mapy „Okolice” i „Kopiec”. Miejsca, których nie ma na
 nowych rysunkach, usunięto z manifestu; notatki zapisane wcześniej były testowe.
+
+Wersja map z 2026-12-03: poprawione oba rysunki (Okolice — zmiana tylko w części dla MG,
+mapa graczy bez zmian; Miasto — nowe miejsce `szwy`, klikalne od początku).
+Jak aktualizować mapy: [`README_Aktualizacja_map.md`](../README_Aktualizacja_map.md).
 
 Opisy miejsc w manifeście są robocze i minimalne — do uzupełnienia.

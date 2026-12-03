@@ -197,6 +197,7 @@ NotatkiRPG/
 ├── firebase/                  firebase-config.js, firestore.rules, README.md (reguły, App Check)
 ├── kampanie/                  kampanie — każda w osobnym folderze
 │   ├── README.md              konwencja rysunków MG, nowa wersja mapy, nowa kampania
+│   ├── README_Aktualizacja_map.md  aktualizacja map krok po kroku (dla osoby bez wiedzy technicznej)
 │   ├── Template/              kampania przykładowa „Wzór” (3 mapy: fantasy, plan pałacu, pole bitwy; generatory rysunków)
 │   └── Iliac/                 kampania „Kopiec Iliac” (manifest, mapy, rysunki MG)
 ├── Template/                  wzór do pracy nad mapami (dla agentów AI i ludzi):
@@ -238,7 +239,7 @@ ją dezaktualizuje (nowy plik, przeniesiona funkcja, nowa ścieżka).
 
 | Zadanie | Miejsce |
 |---|---|
-| nowa wersja rysunku MG, nowe miejsca, zmiana nazw, miejsce do odkrycia (krok po kroku) | `kampanie/README.md` |
+| nowa wersja rysunku MG, nowe miejsca, zmiana nazw, miejsce do odkrycia (krok po kroku) | `kampanie/README.md`; dokładna instrukcja aktualizacji map (prostym językiem, z poleceniem dla agenta AI): `kampanie/README_Aktualizacja_map.md` |
 | przygotowanie rysunku mapy (format SVG, znaczniki, kolory, zakazy, miejsca do odkrycia) | `Template/Specyfikacja_rysunku_mapy.md` (rozdział 17 — praktyczne wskazówki); przykłady: `Template/Przyklady/`; podgląd: `node narzedzia/podglad_mapy.cjs … [--na-start]` |
 | przekazanie rysowania mapy innemu agentowi (pliki i polecenie do wklejenia); sprawdzanie rysunku skryptem map i podglądem | `Template/README.md` (specyfikacja jest samodzielna — bez poleceń tego repozytorium; ścieżki do plików w tabeli „Pliki” na jej początku) |
 | problemy i zmiany mechanizmu map | zgłoszenia: `Template/Problemy/`; dziennik: `Template/Changelog.md` |

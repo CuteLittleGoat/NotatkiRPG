@@ -3,7 +3,7 @@
   "nazwa": "Kopiec Iliac",
   "naglowek": "KOPIEC ILIAC",
   "system": "Warhammer 40,000 / Wrath & Glory",
-  "wersjaMapy": "2026-12-02",
+  "wersjaMapy": "2026-12-03",
   "kolor": "zielony",
   "mapy": [
     {
@@ -394,6 +394,15 @@
       "aliasy": [],
       "kategoria": "szlak",
       "opis": "Droga Wybrzeża przy Porcie Świętego Betony.",
+      "mapa": "miasto",
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "szwy",
+      "nazwa": "Szwy",
+      "aliasy": [],
+      "kategoria": "teren",
+      "opis": "Dwa pasy przecinające miasto w poprzek: na północ i na południe od Zatoki.",
       "mapa": "miasto",
       "dostepnyDomyslnie": true
     },
