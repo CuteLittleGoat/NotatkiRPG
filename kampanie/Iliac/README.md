@@ -58,6 +58,8 @@ nowych rysunkach, usunięto z manifestu; notatki zapisane wcześniej były testo
 
 Wersja map z 2026-12-03: poprawione oba rysunki (Okolice — zmiana tylko w części dla MG,
 mapa graczy bez zmian; Miasto — nowe miejsce `szwy`, klikalne od początku).
+Druga poprawka rysunku Miasta tego samego dnia: szerszy pas miejsca `szwy` (bez zmian
+w miejscach i ich ustawieniach; data wersji map ta sama).
 Jak aktualizować mapy: [`README_Aktualizacja_map.md`](../README_Aktualizacja_map.md).
 
 Opisy miejsc w manifeście są robocze i minimalne — do uzupełnienia.
