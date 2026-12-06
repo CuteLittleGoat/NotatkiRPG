@@ -1,5 +1,5 @@
 <!-- Mapa dla graczy w stylu Data-Slate. Plik wygenerowany przez narzedzia/przygotuj_mape.py na podstawie rysunku od MG — nie edytuj go ręcznie, tylko uruchom skrypt ponownie. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 20 1600 889" class="mapa-slate" data-mapa="miasto" data-wersja="2026-12-03" role="img" aria-label="Mapa: Miasto Iliac" preserveAspectRatio="xMidYMid meet">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 20 1600 889" class="mapa-slate" data-mapa="miasto" data-wersja="2026-12-06" role="img" aria-label="Mapa: Miasto Iliac" preserveAspectRatio="xMidYMid meet">
  <defs>
   <style>
 svg.mapa-slate[data-mapa="miasto"]{font-family:"Ubuntu Mono","DejaVu Sans Mono",Consolas,monospace}

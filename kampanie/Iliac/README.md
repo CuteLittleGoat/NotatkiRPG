@@ -60,6 +60,11 @@ Wersja map z 2026-12-03: poprawione oba rysunki (Okolice — zmiana tylko w czę
 mapa graczy bez zmian; Miasto — nowe miejsce `szwy`, klikalne od początku).
 Druga poprawka rysunku Miasta tego samego dnia: szerszy pas miejsca `szwy` (bez zmian
 w miejscach i ich ustawieniach; data wersji map ta sama).
+
+Wersja map z 2026-12-06: nowy rysunek herbu Daggerfall (`Herb_rodu_Daggerfall.svg` —
+nowy smok; rama i 25 punktów bez zmian, te same identyfikatory). Pozostałe mapy bez
+zmian (tylko data wersji). Notatki i ustawienia widoczności zapisane dotąd w aplikacji
+są testowe (decyzja użytkownika).
 Jak aktualizować mapy: [`README_Aktualizacja_map.md`](../README_Aktualizacja_map.md).
 
 Opisy miejsc w manifeście są robocze i minimalne — do uzupełnienia.
