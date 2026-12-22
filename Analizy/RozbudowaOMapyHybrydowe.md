@@ -1,9 +1,14 @@
 # Rozbudowa NotatkiRPG o mapy hybrydowe (rastrowo-wektorowe)
 
-**Data analizy:** 2026-12-16  
-**Status:** propozycja — niewdrożone. Dokument nie stanowi polecenia automatycznego wdrożenia.  
-**Stan odniesienia:** main, commit [0ad19ae](https://github.com/CuteLittleGoat/NotatkiRPG/commit/0ad19ae7cda9bcfbdf3ff345d283f538271ee972).  
-**Zakres bieżącej zgody:** utworzenie wyłącznie niniejszego pliku na main. Zmiany kodu, map, manifestów, testów, reguł bazy i innych dokumentów wymagają odrębnego polecenia.
+**Data analizy:** 2026-12-16; sprawdzenie i uzupełnienie: 2026-12-22  
+**Status:** projekt gotowy do decyzji — **niewdrożone**. Dokument nie stanowi polecenia automatycznego wdrożenia.  
+**Stan odniesienia:** commit [d7105d2](https://github.com/CuteLittleGoat/NotatkiRPG/commit/d7105d2) (kod aplikacji i skryptów bez zmian od [0ad19ae](https://github.com/CuteLittleGoat/NotatkiRPG/commit/0ad19ae7cda9bcfbdf3ff345d283f538271ee972)).  
+**Zakres bieżącej zgody:** zmiana wyłącznie niniejszego pliku. Zmiany kodu, map, manifestów, testów, reguł bazy i innych dokumentów wymagają odrębnego polecenia.
+
+**Jak czytać:**
+
+* **użytkownik** — wystarczą rozdziały [2 (W skrócie)](#2-w-skrócie), [12 (Jak przygotować mapę)](#12-instrukcja-dla-mg--tworzenie-i-aktualizacja-mapy) i [18 (Pytania przed wdrożeniem)](#18-decyzje-do-podjęcia-z-proponowaną-odpowiedzią);
+* **osoba lub agent AI, który będzie wdrażać** — całość; plan zmian w kodzie jest w rozdziale 10, kolejność prac w 16, a wyniki prób i sprawdzone fragmenty kodu w dodatkach A i B.
 
 ## 1. Polecenie użytkownika
 
@@ -20,22 +25,47 @@ Polecenie utworzenia analizy:
 
 Dodatkowe polecenie: „Plik wrzuć na Main”.
 
+Polecenie sprawdzenia i uzupełnienia (2026-12-22):
+
+> Będziesz pracować tylko w repo "NotatkiRPG". Całe repo masz do odczytu. Edytować możesz tylko plik Analizy/RozbudowaOMapyHybrydowe.md
+>
+> Sprawdź analizę Analizy/RozbudowaOMapyHybrydowe.md - w razie potrzeby dopisz do pliku możliwe rozwiązania i ewentualne problemy oraz pytania jakie masz przed wdrożeniem. W tej rozmowie przygotuj tylko plik Analizy/RozbudowaOMapyHybrydowe.md tak, żeby był gotowym plikiem projektowym do rozbudowy aplikacji.
+
 ## 2. W skrócie
 
-**Rekomendacja: rozszerzyć istniejący format SVG o bezpiecznie osadzone obrazy rastrowe i jawnie oznaczone przezroczyste strefy interaktywne.** Nie tworzyć drugiej przeglądarki map, osobnego systemu notatek ani nowej bazy.
+**Tak, da się to zrobić.** Mapą może być zwykły obrazek (zdjęcie, skan, rysunek), a wybrane miejsca będą na nim klikalne. Zostało to sprawdzone na działającej próbnej wersji, zrobionej na kopii aplikacji poza repozytorium. W samej aplikacji nic jeszcze nie zmieniono.
 
-MG skanuje mapę wioski, importuje ją do Inkscape, nakłada na karczmę, kuźnię, studnię i inne wybrane obiekty przezroczyste prostokąty, okręgi lub wielokąty i zapisuje SVG. Skrypt tworzy z niego mapę dla graczy. Gracz widzi oryginalną ilustrację, ale wybrane przez MG miejsca otwierają zwykłe karty miejsc w NotatkiRPG. Obsługują istniejące notatki, indeks, wyszukiwanie i ustawienia admina.
+Jak to będzie wyglądać:
 
-Nie trzeba przerysowywać budynków, dróg, napisów ani innych części mapy na wektory. Współrzędne obrazu i stref będą współdzielone, więc strefy nie przesuną się względem mapy podczas przybliżania i przesuwania.
+1. Robisz zdjęcie albo skan mapy wioski i na kopii obrysowujesz miejsca, które mają być klikalne (karczma, kuźnia, studnia…).
+2. Agent AI nakłada na obrazek przezroczyste **strefy** w tych miejscach. Skrypt robi z tego mapę dla graczy, tak jak dla obecnych map.
+3. Gracz widzi Twój oryginalny obrazek z dyskretnymi narożnikami przy klikalnych miejscach. Kliknięcie otwiera zwykłą kartę miejsca z notatkami.
 
-Najważniejsze ograniczenia:
+Notatki, indeks, wyszukiwarka, odkrywanie miejsc i pola 👁 / ◈ działają tak samo jak na obecnych mapach. Niczego nie trzeba przerysowywać, a baza danych, logowanie i istniejące mapy się nie zmieniają.
 
-* Ukrycie strefy nie usuwa budynku narysowanego na wspólnym obrazie. Trzeba odróżnić odkrycie interakcji od ujawnienia grafiki. Aby ujawnić grafikę, należy przygotować jawne tło i osobną warstwę ujawnianą razem z miejscem.
-* Repozytorium i pliki GitHub Pages są publiczne. Elementy ukryte tylko przez aplikację nie są prawdziwymi sekretami. Tak jak dotychczas, do mapy graczy nie wolno przenosić materiału wyłącznie dla MG.
-* Obecna kontrola bezpieczeństwa potrafi analizować tekst i cechy elementów SVG, ale nie rozumie treści pikseli obrazu. MG musi ręcznie zatwierdzić obraz przeznaczony dla graczy.
-* Obrazy nie powinny być automatycznie przemalowywane na zielono, czerwono ani bursztynowo. Motywy mogą zmieniać wektory i interfejs, a ilustracja pozostaje w oryginalnych kolorach.
-* Rozszerzenie dopuszczające obrazy musi być wąskie i kontrolowane; nie należy odblokowywać wszystkich odnośników w SVG.
-* Nie są potrzebne nowe dokumenty ani pola Firestore w rekomendowanym zakresie. Nie ma migracji notatek ani ustawień kont.
+**Rekomendacja:** rozszerzyć istniejący format map (SVG) o osadzone obrazy i jawnie oznaczone przezroczyste strefy. Nie tworzyć drugiej przeglądarki map, osobnego systemu notatek ani nowej bazy.
+
+### 2.1. O czym trzeba pamiętać
+
+* **Zdjęcie z telefonu zwykle zawiera miejsce jego zrobienia (GPS), np. adres domu.** Repozytorium jest publiczne, a raz wrzucony plik zostaje w historii nawet po usunięciu. Dlatego surowego zdjęcia nie wrzuca się do repozytorium: najpierw trzeba je oczyścić (rozdz. 12.1).
+* **Ukrycie strefy nie usuwa budynku narysowanego na obrazku.** Jeśli budynek ma się pojawić dopiero po odkryciu, potrzebne są dwa obrazki: mapa bez tego budynku i sam budynek (rozdz. 8.2).
+* **Komputer nie rozumie, co jest na obrazku.** Obecna kontrola znajduje dopiski MG w rysunku wektorowym, ale na zdjęciu ich nie zobaczy. Przed publikacją obrazek musi obejrzeć człowiek.
+* **Pliki map są publiczne.** Rzeczy „do odkrycia” aplikacja tylko zasłania. Najważniejszych tajemnic nie umieszcza się na mapie dla graczy w żadnej postaci. Tak jest już dziś.
+
+### 2.2. Co zmieniło sprawdzenie z 2026-12-22
+
+Główny pomysł z pierwszej wersji analizy się potwierdził. Próby wykazały jednak kilka błędów i luk. Zostały poprawione w dalszych rozdziałach.
+
+| Co wykazała próba | Skutek, gdyby tego nie zmienić | Przyjęte rozwiązanie |
+|---|---|---|
+| Zalecany rozmiar mapy „1 jednostka = 1 piksel obrazka” (2400 × 1600) jest zły | mapa otwierałaby się mocno przybliżona: na telefonie widać 20% szerokości zamiast 41%, na komputerze 51% zamiast 100%, a znaczniki byłyby o połowę mniejsze | dłuższy bok mapy **1000–1600 jednostek**, niezależnie od liczby pikseli (rozdz. 7.1) |
+| Dzisiejszy skrypt map przepuszcza obrazek bez słowa ostrzeżenia, a aplikacja go usuwa | puste, ciemne tło i kolorowe plamy zamiast mapy, bez żadnego komunikatu | sprawdzanie obrazów w skrypcie i czytelny błąd w aplikacji (rozdz. 10) |
+| W kolorach zielonym, bursztynowym i czerwonym niezmieniony obrazek wygląda źle | jasny papier pod liniami ekranu, narożniki i napisy prawie niewidoczne | domyślnie kolory oryginału; po wybraniu innego koloru cały obrazek zmienia się w „ekran” tego koloru (rozdz. 9.3, pytanie 2) |
+| Miejsce będące samą strefą, odkryte, ale jeszcze nieklikalne, niczego graczowi nie pokazuje | napis „Nowe odkrycie”, a na mapie nic się nie zmienia | krótki obrys przy odkryciu; takie miejsce od razu klikalne (rozdz. 8.1, pytanie 4) |
+| Inkscape zapisuje strefy inaczej, niż zakładano: gubi oznaczenie przy „Obiekt w ścieżkę”, używa milimetrów i dodaje przesunięcia warstw | poprawnie narysowana mapa byłaby odrzucana albo strefy byłyby przesunięte | ścieżki i przesunięcia obsługiwane od pierwszej wersji (rozdz. 7.3) |
+| Przezroczysty obrazek łapie kliknięcia całym prostokątem | niewidoczny róg jednego budynku zasłania drugi | klikalne są tylko strefy, nigdy obrazek (rozdz. 7.3) |
+| Obawa, że osadzony obrazek zwiększa pobieranie o 1/3, nie potwierdziła się | — | GitHub Pages wysyła mapy skompresowane; narzut praktycznie znika (rozdz. 6) |
+| Przy okazji: **dzisiejsza aplikacja** przy wolnym łączu może przez chwilę pokazać graczowi zasłonięte miejsce | możliwe zdradzenie niespodzianki, niezależnie od nowych map | osobna, mała poprawka przed mapami hybrydowymi (dodatek C, pytanie 7) |
 
 ## 3. Zakres analizy i źródła
 
@@ -55,7 +85,13 @@ Najważniejsze ograniczenia:
 | [narzedzia/podglad_mapy.cjs](../narzedzia/podglad_mapy.cjs) | Generowanie podglądów PNG i widok na start. |
 | [testy/README.md](../testy/README.md), [testy/test_przygotuj_mape.py](../testy/test_przygotuj_mape.py), [testy/e2e/uruchom.cjs](../testy/e2e/uruchom.cjs), [testy/jednostkowe.mjs](../testy/jednostkowe.mjs) | Plan regresji i nowe scenariusze testowe. |
 
-Przed implementacją należy sprawdzić, czy kod nie zmienił się od stanu odniesienia. Analiza statyczna nie zastępuje testu działającej aplikacji. Nie uruchomiono testów, nie połączono się z prawdziwą bazą i nie zweryfikowano działania nowego formatu w rzeczywistych przeglądarkach.
+Pierwsza wersja analizy (2026-12-16) powstała wyłącznie z czytania kodu. Podczas sprawdzenia 2026-12-22:
+
+* uruchomiono wszystkie obecne testy poza testem reguł bazy (projekt nie zmienia reguł) — wszystkie przeszły;
+* zbudowano działającą próbną wersję (skrypt map, `mapa.js`, `kampania.js`, `slate.css`) **na kopii poza repozytorium** i sprawdzono ją na wymyślonej mapie wioski oraz na wszystkich obecnych testach i mapach;
+* sprawdzono zachowanie obrazów w silnikach Chromium, Firefox i WebKit (silnik Safari) oraz pliki zapisywane przez Inkscape 1.2.2.
+
+Wyniki są w [dodatku A](#dodatek-a-wyniki-prób-2026-12-22). Nie łączono się z prawdziwą bazą. Nie użyto prawdziwego telefonu ani tabletu. Przed implementacją trzeba sprawdzić, czy kod nie zmienił się od stanu odniesienia.
 
 ## 4. Definicje i cel końcowy
 
@@ -77,12 +113,12 @@ Gracz nie musi rozumieć formatu SVG ani odróżniać map wektorowych od hybrydo
 
 ### 4.3. Doświadczenie admina i autora mapy
 
-Autor tworzy rysunek poza aplikacją, np. w Inkscape. Admin korzysta ze znanych pól 👁 (widoczność) i ◈ (klikalność), podglądu gracza, wyboru motywu oraz mechanizmu odkrywania. Nie jest potrzebny nowy panel zarządzania współrzędnymi, upload obrazów do Firebase ani edytor map w przeglądarce.
+Mapa powstaje poza aplikacją: autor wskazuje miejsca na obrazku, a strefy nakłada agent AI (albo autor w Inkscape) — rozdz. 12. Admin korzysta ze znanych pól 👁 (widoczność) i ◈ (klikalność), podglądu gracza, wyboru motywu oraz mechanizmu odkrywania. Nie jest potrzebny nowy panel zarządzania współrzędnymi, upload obrazów do Firebase ani edytor map w przeglądarce.
 
 Pierwsza wersja powinna zapewnić:
 
 1. dowolne połączenie jawnego tła i zwykłych kształtów wektorowych;
-2. strefy prostokątne, okrągłe, eliptyczne i wielokątne; opcjonalnie ścieżki o zamkniętym obrysie;
+2. strefy prostokątne, okrągłe, eliptyczne, wielokątne i dowolne ścieżki;
 3. kilka stref przypisanych do jednego miejsca, np. budynek i ręcznie narysowany podpis;
 4. możliwość umieszczenia zwykłego miejsca wektorowego na obrazku;
 5. podświetlenie dostępnej strefy podczas najechania, fokusu klawiaturą i wyboru;
@@ -100,7 +136,7 @@ Nie wdrażać przy okazji edytora map w aplikacji, automatycznego rozpoznawania 
 
 Manifest określa pliki map graczy oraz ich źródło: `mapy[].zrodlo.plik` i `mapy[].zrodlo.obszar`. Skrypt przygotowania odczytuje rysunek SVG, usuwa `tylko-mg`, wycina obszar, sprawdza oznaczenia, usuwa tytuły i style źródłowe, przygotowuje motywy oraz generuje `mapa_*.svg`. Identyfikator `data-element` odpowiada identyfikatorowi z manifestu. `data-nalezy-do` przypisuje grafikę leżącą poza grupą miejsca. Skrypt nie powinien samowolnie dopisywać miejsc do manifestu.
 
-Specyfikacja (tabela elementów SVG, ok. wiersza 595 w analizowanym stanie) wprost zabrania `<image>`. W przeglądarce funkcja `oczysc(korzen)` w `mapa.js` (ok. 658–669) usuwa atrybuty `href`/`xlink:href`, jeżeli nie zaczynają się od `#`. Dotyczy to zarówno URL obrazów zewnętrznych, jak i obrazów w formie data URI. W konsekwencji sam import skanu do SVG i uruchomienie skryptu nie wystarczy: obraz straci odwołanie podczas wczytywania do aplikacji.
+Specyfikacja (tabela elementów SVG, ok. wiersza 595 w analizowanym stanie) wprost zabrania `<image>`. W przeglądarce funkcja `oczysc(korzen)` w `mapa.js` (ok. 658–669) usuwa atrybuty `href`/`xlink:href`, jeżeli nie zaczynają się od `#`. Dotyczy to zarówno URL obrazów zewnętrznych, jak i obrazów w formie data URI. W konsekwencji sam import skanu do SVG i uruchomienie skryptu nie wystarczy: obraz straci odwołanie podczas wczytywania do aplikacji. Próba to potwierdziła i pokazała, że **nikt o tym nie ostrzega**: skrypt kończy się powodzeniem, a gracz widzi puste tło.
 
 Python już zna `image` w `ZNACZNIKI_GRAFIKI` oraz potrafi uwzględnić prostokąt obrazu w obliczeniach geometrii (podobnie jak `rect`). Nie jest to jednak kompletna ani bezpieczna obsługa rastra. Brakuje kontraktu formatu i walidacji zawartości obrazu.
 
@@ -120,96 +156,116 @@ CSS stosuje `pointer-events: none` na warstwie rysunku, a `pointer-events: auto`
 
 ## 6. Warianty techniczne i wybór
 
-| Wariant | Zalety | Wady | Ocena |
-|---|---|---|---|
-| A. SVG z osadzonym obrazem w data URI i strefami SVG | Jeden układ współrzędnych, jeden plik mapy dla graczy, obecny pipeline i podgląd, brak zależności od adresów względnych i dodatkowych zapytań | Base64 zwiększa rozmiar danych o ok. 1/3 przed kompresją; większy XML; obrazy binarne utrudniają przegląd diffów | **Rekomendowany** |
-| B. SVG wskazuje osobny lokalny PNG/JPG | Mniejszy SVG, osobny cache i prostsze podmienianie dużych obrazów | Rozwiązywanie ścieżek względem pliku mapy, GitHub Pages pod ścieżką repozytorium, walidacja URL, serwowanie podglądu, synchronizacja wersji, ryzyko pozostawienia materiału MG w osobnym pliku | Sensowna przyszła optymalizacja |
-| C. HTML img + absolutnie pozycjonowany SVG lub canvas | Prosty obraz jako osobny zasób | Dwie warstwy wymagające synchronizacji zoomu, gestów, przesunięcia, proporcji i przycinania; osobny renderer i więcej regresji | Odradzany |
-| D. Koordynaty w osobnym JSON, generator SVG | Łatwy import prostych punktów i prostokątów | Nowy format do utrzymania, trudniejsze złożone obrysy i edycja w Inkscape; nadal potrzeba renderowania | Opcjonalne przyszłe narzędzie wejściowe |
-| E. Wektoryzacja całego skanu | Może działać w obecnym formacie | Niszczy wygląd odręcznego rysunku, tworzy tysiące ścieżek, niepotrzebna praca i obciążenie | Odradzany |
+| Wariant | Zalety | Wady | Nakład | Ocena |
+|---|---|---|---|---|
+| A. SVG z osadzonym obrazem (data URI) i strefami SVG | Jeden układ współrzędnych, jeden plik mapy dla graczy, obecny skrypt i podgląd, brak dodatkowych zapytań | Plik mapy na dysku większy o ok. 1/3 od obrazu; obrazy utrudniają przegląd zmian w Git | średni | **Wybrany** |
+| B. Mapa dla graczy wskazuje osobny PNG/JPG | Mniejszy SVG, osobna pamięć podręczna obrazu | Rozwiązywanie ścieżek względem pliku mapy, sprawdzanie adresów, wersje dwóch plików, ryzyko pozostawienia materiału MG w osobnym pliku | większy | Przyszła optymalizacja, tylko jeśli będzie potrzebna |
+| C. HTML `img` + nałożony SVG albo canvas | Prosty obraz jako osobny zasób | Dwie warstwy do synchronizowania przy przybliżaniu i gestach; ryzyko zepsucia dotyku na tabletach | duży | Odradzany |
+| D. Współrzędne w osobnym pliku JSON | Łatwy import prostych punktów | Nowy format do utrzymania, trudne złożone obrysy, i tak potrzebne rysowanie | średni | Odradzany |
+| E. Wektoryzacja całego skanu | Działa w obecnym formacie | Niszczy wygląd rysunku, tysiące ścieżek | duży | Odradzany |
 
-Wariant A zachowuje jeden plik SVG jako kontrakt pomiędzy narzędziem i aplikacją. Źródłowy obraz zostaje osadzony w SVG przez autora. Wygenerowany plik zachowuje osadzone, dozwolone obrazy. Dopuszczanie osobnych plików lokalnych lub zdalnych adresów URL należy odłożyć do osobnej decyzji; nie używać równolegle dwóch rozwiązań w pierwszym wdrożeniu.
+**Wariant A, doprecyzowany po próbach: obraz osobno w źródle, osadzony w wyniku.**
 
-Proponowane wdrożenie etapami: (1) jawne obrazy i strefy, (2) osobne warstwy ujawniane z użyciem tego samego mechanizmu, (3) ewentualne narzędzia usprawniające tworzenie rysunku. Etap 2 nie jest dowolnym fog of war. Oba pierwsze etapy można wdrożyć w jednym zadaniu pod warunkiem osobnej weryfikacji.
+* **Źródło** (robi autor lub agent): lekki `Rysunek_wioska.svg` ze strefami, a obok niego plik `Obraz_wioska.jpg`. W rysunku jest tylko nazwa pliku: `href="Obraz_wioska.jpg"`. Dzięki temu rysunek daje się normalnie czytać i poprawiać (agent AI nie musi wczytywać megabajtów zakodowanego obrazu), a obrazek można podmienić bez ruszania stref.
+* **Wynik** (robi skrypt): `mapa_wioska.svg` z obrazem zawsze osadzonym i oczyszczonym. Aplikacja niczego nie dociąga z innych adresów.
+* Obraz już osadzony w rysunku (tak zapisuje go Inkscape z opcją „osadź”) też jest przyjmowany.
 
-## 7. Proponowany kontrakt formatu SVG (do zatwierdzenia)
+Obawa o rozmiar okazała się nieistotna: osadzenie zwiększa plik o 33%, ale po kompresji wynik ma 92–101% wielkości samego obrazu, a GitHub Pages wysyła mapy skompresowane (sprawdzone na działającej stronie). Wariantów A i B nie należy wdrażać równolegle.
+
+Etapy wdrożenia opisuje rozdz. 16. Warstwy odkrywane (osobny obrazek budynku) używają tego samego mechanizmu co tło, więc nie wymagają osobnego etapu, tylko osobnego sprawdzenia.
+
+## 7. Kontrakt formatu SVG
+
+To jest opis formatu do przeniesienia do `Template/Specyfikacja_rysunku_mapy.md` przy wdrożeniu. Wszystko poza punktami oznaczonymi „nie było w próbie” działało w próbnej wersji.
 
 ### 7.1. Współrzędne i wymiary
 
-Przykładowy skan wioski ma 2400 × 1600 px. Ustawienie `viewBox="0 0 2400 1600"` powoduje, że jednostki SVG odpowiadają pikselom obrazu. Obraz zajmuje x=0, y=0, szerokość 2400 i wysokość 1600. Strefa karczmy o położeniu x=420, y=580 i rozmiarze 190 × 120 jest przypisana dokładnie do fragmentu tego obrazu.
+**Dłuższy bok mapy ma 1000–1600 jednostek, niezależnie od liczby pikseli obrazu.** Obraz 2400 × 1600 px wstawia się jako prostokąt 1200 × 800 jednostek; na jednostkę przypadają wtedy 2 piksele i obraz pozostaje ostry po przybliżeniu. Taką skalę mają wszystkie obecne mapy i na nią ustawione są stałe w `mapa.js` (widok startowy 0,8–1 px na jednostkę, najmniejsza strefa 30 jednostek, kropka notatek o promieniu 4,5 jednostki).
 
-Nie obliczać pozycji w pikselach ekranu ani procentach kontenera HTML. Całe przybliżanie i przesuwanie odbywa się w istniejącym `viewBox`.
+Porównanie widoku startowego tej samej ilustracji — jaka część szerokości mapy jest widoczna:
 
-Rekomendacja na pierwszą wersję: jeden samodzielny rysunek hybrydowy na zakładkę; `zrodlo.obszar` odpowiada pełnemu `viewBox` rysunku, a jawne tło pasuje do kadru. Wszystkie wymiary i współrzędne skończone, szerokości/wysokości dodatnie; bez rozbieżności proporcji obrazu i jego prostokąta. Drobne odchylenia wynikające z zaokrąglenia w edytorze należy jasno tolerować (np. 0,1% proporcji, ustalić po testach). Nie wymuszać położenia 0,0 na starych mapach wektorowych.
+| Ekran | viewBox 1200 × 800 (dobrze) | viewBox 2400 × 1600 (źle) |
+|---|---|---|
+| komputer 1280 × 800 | 100% | 51% |
+| komputer 1920 × 1080 | 100% | 84% |
+| iPad Mini | 64% | 40% |
+| iPhone 13 | 41% | 20% |
 
-Nie dopuszczać bez ostrzeżenia do rozciągnięcia obrazu albo nieoczekiwanych marginesów wskutek `preserveAspectRatio`. Dla bazowego obrazu preferować zachowanie proporcji, jednoznaczne położenie i brak obrotu. Dla wersji pierwszej uprościć kontrakt: strefy w układzie głównym SVG, bez zagnieżdżonych transformacji, albo jawnie normalizować transformacje przy eksporcie; nie przyjmować pliku, którego położenia nie potrafimy prawidłowo zachować. Zwykłe wektory nadal obsługują dotychczasowe transformacje.
+Zasady:
+
+* jeden rysunek hybrydowy na zakładkę; `zrodlo.obszar` = cały `viewBox` rysunku, tło wypełnia kadr;
+* skrypt odrzuca mapę z obrazem, której dłuższy bok jest poza 800–2000 jednostek, i mówi, co poprawić. Map czysto wektorowych ta kontrola nie dotyczy;
+* **obraz nie wystaje poza kadr** (tolerancja 1 jednostka): przycięcie mapy nie usuwa pikseli z pliku, więc to, co „poza mapą”, i tak trafiłoby do publicznego pliku. Taką kontrolę trzeba dodać — nie było jej w próbie;
+* proporcje prostokąta i obrazu zgodne z dokładnością do 1%; większe rozciągnięcie to błąd z podaniem obu wymiarów;
+* współrzędne stref podaje się w jednostkach mapy — nigdy w pikselach ekranu ani w pikselach obrazu. Przelicznik: jednostki = piksele obrazu × (szerokość mapy ÷ szerokość obrazu).
 
 ### 7.2. Obraz jako element SVG
 
-Dopuścić element `image` wyłącznie w przestrzeni nazw SVG i wyłącznie z osadzonym, statycznym obrazem jednego z zatwierdzonych formatów. Proponowany zestaw pierwszej wersji: PNG i JPEG. WebP można dołączyć, jeżeli obie warstwy walidacji i testy przeglądarek potwierdzą jego poprawną obsługę i wykluczą animację; w przeciwnym razie komunikat polecający PNG/JPEG. Nie dopuszczać SVG jako obrazu wewnętrznego, HTML, GIF, APNG, animowanego WebP, innych formatów, URL HTTP(S), adresów lokalnych, `file:`, `blob:` ani `javascript:` w pliku źródłowym.
-
-Format znormalizowany:
-
-* `href="data:image/png;base64,..."` albo `href="data:image/jpeg;base64,..."`;
-* przyjmować historyczne `xlink:href` używane przez edytory, normalizować do `href`; w razie dwóch sprzecznych wartości przerywać przygotowanie;
-* nie wstawiać danych w CSS, `pattern`, `use`, `defs`, obce przestrzenie nazw ani inne elementy zamiast `image`;
-* jawne tło ma znajdować się pod grafiką i strefami, nie przejmować kliknięć; opcjonalnie jawnie oznaczone `class="tlo-rastrowe"`;
-* warstwy ujawniane zawierają obrazy w zwykłych grupach miejsca lub `data-nalezy-do`; nie w tle wspólnym;
-* rekomendowane jest źródłowe oznaczenie każdego jawnego obrazu jako przeznaczonego dla graczy przez MG, z procedurą zatwierdzenia opisaną w sekcji 11. Sam atrybut nie stanowi gwarancji braku spoilerów.
+* Element `image` z jednym adresem `href` albo `xlink:href`; dwa różne adresy to błąd.
+* Adres to **nazwa pliku PNG/JPG leżącego obok rysunku** (`Obraz_wioska.jpg`: litery bez polskich znaków, cyfry, `_`, `-`; bez folderów i `../`) albo obraz osadzony `data:image/png|jpeg;base64,…` (zawijanie wierszy z Inkscape dozwolone).
+* Zabronione i odrzucane z komunikatem: adresy internetowe, GIF, SVG jako obraz, WebP, animacje (APNG), JPEG w kolorach do druku (CMYK), pliki uszkodzone lub ucięte, obraz w `defs`, `pattern`, `clipPath`, `mask`, `marker` albo `symbol`.
+* WebP świadomie poza pierwszą wersją: wymagałby osobnego sprawdzania, a JPG i PNG wystarczają.
+* Zdjęcie obrócone tylko znacznikiem aparatu (EXIF) jest odrzucane. Przeglądarka po usunięciu znacznika pokazałaby je bokiem, a strefy rozjechałyby się z rysunkiem. Obrót utrwala narzędzie z rozdz. 10.7.
+* Skrypt zostawia przy obrazie tylko: `x`, `y`, `width`, `height`, `transform`, `opacity`, `class`. Wynik ma zawsze `preserveAspectRatio="none"` i `href="data:image/…"`.
+* Tło leży na samym spodzie, poza grupami miejsc. Obraz do odkrycia leży w grupie swojego miejsca albo w grupie z `data-nalezy-do`.
 
 ### 7.3. Strefy klikalne
 
-Proponowany nowy znacznik `data-strefa="true"` na kształcie należącym do `<g data-element="...">`. Nazwa i wartość do zatwierdzenia jako część specyfikacji, nie istnieją obecnie w kodzie.
+Nowy znacznik `data-strefa="true"` na kształcie leżącym wewnątrz `<g data-element="…">`.
 
-* Jedna lub więcej stref na grupę; wszystkie otwierają to samo miejsce.
-* Dozwolone kształty: rect, circle, ellipse, polygon; zamknięty path tylko jeśli walidacja geometrii i testy to potwierdzą.
-* Geometria nie może być pusta, zerowa, nieskończona ani wykraczać poza kadr w sposób niezamierzony. Dla wielokąta min. trzy różne punkty i niezerowe pole; ostrzegać o samoprzecięciach. Nie dopuszczać otwartych ścieżek jako wypełnionych stref.
-* Strefa ma być przezroczysta również w motywach fosforowych i w samym pliku SVG; autor nie musi polegać na usuniętym arkuszu CSS.
-* Przezroczyste wypełnienie i wyłączony kontur to bezpieczniejsza podstawa niż `fill="none"`, ponieważ SVG domyślnie odróżnia obszar wypełniony od samej linii. Aplikacja jawnie ustawia zasady hit-testu. Nie stosować `visibility:hidden` ani `display:none` dla dostępnej strefy.
-* Strefa nie wymaga widocznego tekstu `<text>`. Nazwa z manifestu pozostaje autorytatywna dla karty, indeksu i dostępności. `<title>` służy wyłącznie raportowi autora i jest usuwany z mapy dla graczy.
-* Jeżeli grupa ma jawne wektorowe elementy graficzne, nie przemalowywać stref, ale zachować normalną mechanikę pozostałej grafiki. Dla grupy z jawnymi strefami rekomendowane jest ograniczenie kliknięć do stref, żeby przypadkowe elementy dekoracyjne nie zwiększały obszaru interakcji. Grupy bez znacznika zachowują dotychczasowy hit-test.
-* Główna strefa: pierwsza oznaczona strefa w kolejności dokumentu; używana do centrowania z indeksu i umiejscowienia jednej kropki notatek. Kolejne strefy nie tworzą kolejnych wpisów w indeksie. Nie centrować pomiędzy oddalonymi strefami.
-* Kolejność SVG pozostaje rozstrzygająca: duże regiony wcześniej, małe obiekty później. Niedostępny górny obszar nie może przechwycić kliknięcia dostępnego miejsca pod nim. Nie rozwiązywać automatycznie złożonych przecięć; autor otrzymuje ostrzeżenie w raporcie i poprawia kolejność.
-* Minimalny cel dotykowy: zachować dotychczasowe rozszerzenie małych miejsc (w aktualnym kodzie MIN_STREFA) dla map wektorowych. Dla jawnych stref proponowane jest zachowanie dokładnej geometrii i ostrożne poszerzanie tylko małych punktów, po testach kolizji. Nie tworzyć jednego wielkiego prostokąta obejmującego rozłączne strefy. Na małym ekranie dostęp alternatywny przez indeks jest obowiązkowy.
+* Dozwolone kształty: `rect`, `circle`, `ellipse`, `polygon` **i `path`**. Ścieżka jest konieczna: polecenie „Obiekt w ścieżkę” w Inkscape zamienia w nią koła i wielokąty. Niedomknięta ścieżka jest dozwolona — przeglądarka domyka jej wnętrze sama.
+* Jedna lub więcej stref na miejsce, np. budynek i podpis. Wszystkie otwierają tę samą kartę.
+* **Gdy miejsce ma strefy, klikalne są tylko one.** Obrazek i ozdoby nie przejmują kliknięć: próba wykazała, że przezroczysty PNG łapie je całym prostokątem. Miejsca bez `data-strefa` działają jak dotychczas.
+* **Pierwsza strefa jest główna**: na niej centruje się widok z indeksu i przy niej stoi jedna kropka notatek.
+* Autor może rysować strefy dowolnym kolorem pomocniczym. Skrypt zostawia sam kształt i ustawia `fill="transparent" stroke="none"`. Wyjątek: czerwona linia przerywana zatrzymuje skrypt, bo oznacza materiał MG.
+* Przekształcenia (`transform`) strefy i warstw są obsługiwane: Inkscape dodaje je stale, a ręczne „prostowanie” byłoby źródłem błędów.
+* Skrypt odrzuca strefę poza grupą miejsca, na niedozwolonym elemencie, mniejszą niż 2 × 2 jednostki, ze środkiem poza mapą albo z błędnymi liczbami. Wielokąt musi mieć co najmniej 3 różne punkty i niezerowe pole. (Dwie ostatnie kontrole trzeba dopisać: próbna wersja przepuściła współrzędną „nan” i wielokąt będący kreską.)
+* Strefy mniejsze niż 30 jednostek aplikacja poszerza do 30 (ok. 24 px na telefonie), jak dziś małe miejsca. Lepiej od razu rysować większe.
+* Kolejność decyduje: duży region wcześniej w pliku, mały budynek później. Miejsce niedostępne dla gracza przepuszcza kliknięcie do tego, co pod nim.
+* `<title>` grupy służy tylko raportowi skryptu. Nazwę w aplikacji podaje manifest.
 
 ### 7.4. Przykład źródłowy (fikcyjna wioska)
 
-Poniższy kod ilustruje przyszły standard, nie jest gotowym plikiem do importu. Wielokropek w data URI musi zostać zastąpiony rzeczywistymi danymi obrazu. Współrzędne dobrano wyłącznie jako przykład.
+Obok rysunku leży `Obraz_wioska.jpg` (2400 × 1600 px) i `Obraz_wieza.png` (240 × 320 px, przezroczyste tło).
 
 ~~~xml
-<svg xmlns="http://www.w3.org/2000/svg"
-     viewBox="0 0 2400 1600" width="2400" height="1600">
-  <image class="tlo-rastrowe" x="0" y="0" width="2400" height="1600"
-         href="data:image/jpeg;base64,..." />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <image x="0" y="0" width="1200" height="800" href="Obraz_wioska.jpg"/>
 
   <g data-element="wioska-karczma">
     <title>Karczma</title>
-    <rect data-strefa="true" x="420" y="580" width="190" height="120"
-          fill="transparent" stroke="none"/>
+    <rect data-strefa="true" x="210" y="290" width="95" height="60" fill="#00c8ff"/>
+    <!-- druga strefa: odręczny podpis pod budynkiem -->
+    <rect data-strefa="true" x="205" y="356" width="105" height="30" fill="#00c8ff"/>
   </g>
 
   <g data-element="wioska-studnia">
     <title>Studnia</title>
-    <circle data-strefa="true" cx="1130" cy="790" r="52"
-            fill="transparent" stroke="none"/>
+    <circle data-strefa="true" cx="565" cy="395" r="26" fill="#00c8ff"/>
   </g>
 
   <g data-element="wioska-kuznia">
     <title>Kuźnia</title>
-    <polygon data-strefa="true" points="1560,640 1730,600 1790,740 1600,780"
-             fill="transparent" stroke="none"/>
+    <polygon data-strefa="true" points="780,320 865,300 895,370 800,390" fill="#00c8ff"/>
   </g>
 
-  <!-- Jawna grafika wektorowa oraz klikalność w zwykłym formacie. -->
+  <!-- Miejsce do odkrycia z własną grafiką: na Obraz_wioska.jpg wieży nie ma. -->
+  <g data-element="wioska-wieza">
+    <title>Wieża</title>
+    <image x="960" y="120" width="120" height="160" href="Obraz_wieza.png"/>
+    <polygon data-strefa="true" points="1020,125 1070,275 970,275" fill="#00c8ff"/>
+  </g>
+
+  <!-- Zwykłe miejsce wektorowe na obrazku — jak na obecnych mapach. -->
   <g data-element="wioska-brama">
     <title>Brama</title>
-    <rect x="200" y="1200" width="70" height="30" fill="#806850"/>
-    <text x="235" y="1250" font-size="26" text-anchor="middle">Brama</text>
+    <rect x="100" y="600" width="40" height="18" fill="#806850"/>
+    <text x="120" y="636" font-size="16" text-anchor="middle">Brama</text>
   </g>
 </svg>
 ~~~
 
-Przykładowy fragment manifestu (bez kompletnej konfiguracji kampanii):
+Fragment manifestu — bez żadnych nowych pól:
 
 ~~~json
 {
@@ -220,13 +276,10 @@ Przykładowy fragment manifestu (bez kompletnej konfiguracji kampanii):
       "plik": "mapa_wioska.svg",
       "kolor": "oryginalny",
       "widocznaDomyslnie": true,
-      "zrodlo": {
-        "plik": "Rysunek_wioska.svg",
-        "obszar": "0 0 2400 1600"
-      }
+      "zrodlo": { "plik": "Rysunek_wioska.svg", "obszar": "0 0 1200 800" }
     }
   ],
-  "kategorie": {"budynki": "Budynki"},
+  "kategorie": { "budynki": "Budynki" },
   "elementy": [
     {
       "id": "wioska-karczma",
@@ -237,24 +290,34 @@ Przykładowy fragment manifestu (bez kompletnej konfiguracji kampanii):
       "mapa": "wioska",
       "widocznyDomyslnie": true,
       "dostepnyDomyslnie": true
+    },
+    {
+      "id": "wioska-wieza",
+      "nazwa": "Wieża",
+      "aliasy": [],
+      "kategoria": "budynki",
+      "opis": "Stara wieża.",
+      "mapa": "wioska",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
     }
   ]
 }
 ~~~
 
-Pozostałe miejsca dopisuje MG analogicznie. Nie tworzyć nowego schematu manifestu, jeśli wystarczą istniejące pola. Można rozważyć opcjonalny znacznik mapy hybrydowej w manifeście jedynie wtedy, gdy jest niezbędny do egzekwowania odrębnych reguł walidacji; nie zapisywać go w Firestore. Preferowany jest automatyczny wybór zachowania na podstawie zwalidowanej zawartości SVG. Brak znacznika stref oznacza dotychczasowe działanie.
+Aplikacja sama rozpoznaje mapę hybrydową po zawartości pliku. Znacznik „to jest mapa hybrydowa” w manifeście nie jest potrzebny (wyjątek: odpowiedź „b” na pytanie 2, rozdz. 9.3).
 
 ### 7.5. Kolejność warstw
 
 Od spodu do góry:
 
-1. jawne tło rastrowe;
-2. jawne wektory dekoracyjne i ewentualne jawne regiony;
-3. warstwy grafiki do odkrycia w odpowiednich miejscach;
-4. interaktywne strefy (duże przed małymi);
-5. automatyczne dekoracje aplikacji (narożniki, kontury, kropki).
+1. jawne tło (obraz);
+2. jawne wektory i duże regiony;
+3. grafika do odkrycia w grupach miejsc;
+4. strefy (duże przed małymi);
+5. oznaczenia dodawane przez aplikację (narożniki, obrysy, kropki).
 
-Jeśli element ma grafikę i strefy w jednej grupie, należy zachować odpowiednią kolejność w grupie. Grafikę wymagającą innej kolejności umieścić w `data-nalezy-do`. Warstwa dekoracji nigdy nie powinna samodzielnie blokować kliknięć. Nie dodawać osobnego HTML overlay ani niezależnego skalowania.
+Grafikę wymagającą innej kolejności umieszcza się w grupie z `data-nalezy-do`. Nie dodawać osobnej warstwy HTML ani niezależnego skalowania.
 
 ## 8. Widoczność, klikalność i odkrywanie
 
@@ -266,6 +329,12 @@ Jeśli element ma grafikę i strefy w jednej grupie, należy zachować odpowiedn
 | Nie | Tak (niespójne dane) | Niewidoczna | Nadal niedostępne — widoczność ma pierwszeństwo |
 | Tak | Nie | Widoczna | Brak wskazówek i kliknięć, karta niedostępna z indeksu |
 | Tak | Tak | Widoczna | Aktywna strefa, oznaczenie i karta |
+
+**Miejsce będące samą strefą** (bez własnej grafiki) w stanie „Tak / Nie” niczym się nie wyróżnia, bo nie ma czego pokazać. Dlatego:
+
+* w manifeście takie miejsce do odkrycia ma zwykle `"widocznyDomyslnie": false` i `"dostepnyDomyslnie": true` — po odkryciu jest od razu klikalne;
+* w chwili odkrycia jego obrys świeci przez kilka sekund, także bez ◈;
+* ponowne zasłonięcie odznacza też ◈ (tak działa to dziś), więc przy kolejnym odkryciu admin zaznacza oba pola.
 
 W każdym z tych stanów wspólne jawne tło pozostaje niezmienione. Admin widzi wszystkie miejsca dostępne do zarządzania (także nieklikalne i zasłonięte), z odróżnialnymi dekoracjami zgodnymi z dotychczasową konwencją. Podgląd gracza ma rzeczywiście odtwarzać stan gracza, nie tylko zmieniać kolory.
 
@@ -283,153 +352,198 @@ Zasłonięcie prostokątem nie usuwa pikseli z pliku i może pozostawić widoczn
 
 ### 8.4. Synchronizacja
 
-Zachować istniejące potwierdzenie odkrycia, anulowanie, pojedynczy zapis przy zasłanianiu, przyciski zbiorcze nieodkrywające nowych miejsc, przywracanie domyślnych i reakcję innych otwartych kart na zmianę. Przy odkryciu powinien migać lub podświetlać się znacznik strefy także wtedy, gdy jej wypełnienie jest całkowicie przezroczyste. Nie migać całym tłem. Jeżeli wybrany element przestanie być dostępny, zamknąć/odświeżyć jego kartę zgodnie z obecnym zachowaniem i wyłączyć fokus. Nie odsłaniać miejsc w oczekiwaniu na ustawienia z Firestore; zweryfikować stan początkowy i ponowne nadanie stanu po asynchronicznym ładowaniu obrazu.
+Zachować istniejące potwierdzenie odkrycia, anulowanie, pojedynczy zapis przy zasłanianiu, przyciski zbiorcze nieodkrywające nowych miejsc, przywracanie domyślnych i reakcję innych otwartych kart na zmianę. Przy odkryciu powinien migać lub podświetlać się znacznik strefy także wtedy, gdy jej wypełnienie jest całkowicie przezroczyste. Nie migać całym tłem. Jeżeli wybrany element przestanie być dostępny, zamknąć/odświeżyć jego kartę zgodnie z obecnym zachowaniem i wyłączyć fokus. Nie odsłaniać miejsc w oczekiwaniu na ustawienia z Firestore; stan miejsc policzyć dopiero po odczytaniu obrazu, tuż przed wstawieniem mapy (rozdz. 10.2). Obecna aplikacja nie czeka na ustawienia z bazy — opis i rozwiązanie w dodatku C.
 
 ## 9. Wygląd i ergonomia
 
-### 9.1. Strefa w normalnym widoku
+### 9.1. Oznaczenia miejsc
 
-Proponowany standard: wypełnienie niewidoczne, dyskretne narożniki wokół obwiedni strefy dostępnej, bez automatycznego dopisywania nazwy do odręcznej mapy. Zaznaczenie: cienki kontrastowy obrys rzeczywistego kształtu albo narożniki z delikatnym podświetleniem wnętrza; nie zasłaniać ilustracji. Przy najechaniu, fokusie i wyborze wzmocnić obrys. Kolor nie powinien być jedyną wskazówką; stan admina odróżnić także przerywaną linią lub innym kształtem. Na urządzeniach dotykowych użytkownik widzi oznaczenie przed dotknięciem, nie musi zgadywać na podstawie hover.
+| Wariant | Co widzi gracz | Zalety | Wady |
+|---|---|---|---|
+| **a. Narożniki stale, pełny obrys przy wskazaniu i wyborze** (zalecany) | dyskretne narożniki przy każdym dostępnym miejscu, obrys kształtu po najechaniu, zaznaczeniu klawiaturą albo wyborze | obrazek prawie nietknięty, na telefonie widać, co da się kliknąć; tak samo wyglądają obecne mapy | przy bardzo gęstych miejscach narożniki się zbliżają |
+| b. Pełny obrys stale | cienka linia wokół każdego dostępnego miejsca | najbardziej czytelne | mocno zmienia wygląd odręcznej mapy |
+| c. Nic, dopóki gracz nie najedzie | sam obrazek | obrazek nietknięty | na telefonie nie ma najeżdżania — gracz musi zgadywać; odradzany |
 
-Alternatywa: całkowicie niewidoczne strefy aż do najechania. Pozostawia obraz idealnie niezmieniony, ale na telefonie utrudnia odkrycie klikalnych obiektów. Odradzana jako jedyne zachowanie. Opcjonalny przełącznik „Pokaż strefy” mógłby później służyć autorowi; w pierwszej wersji wystarczą istniejące wskazówki admina i ewentualnie podgląd diagnostyczny narzędzia.
+Wariant a działał w próbnej wersji. Szczegóły:
+
+* narożniki i obrys dostaje każda strefa, a kropkę notatek tylko pierwsza;
+* obrys powtarza rzeczywisty kształt strefy i ma stałą grubość przy każdym przybliżeniu;
+* aplikacja nie dopisuje nazw na obrazku. Nazwa jest w karcie, indeksie i opisie dla czytników ekranu;
+* oznaczenia admina (miejsca zasłonięte i nieklikalne) wyglądają jak na obecnych mapach. Kolor nie jest jedyną wskazówką.
 
 ### 9.2. Wskaźniki notatek i dostępność
 
-Jedna kropka na miejsce przy głównej strefie, o stałej względnej lokalizacji przy jej obwiedni. Dla małych stref uważać na nakładanie się kropki i obrysu. Kropka nie jest niezależnym celem kliknięcia; kliknięcie prowadzi do tej samej karty lub przepuszcza zdarzenie do strefy. Dla stref bez tekstu generować narożniki z obwiedni, nie z niewidocznego tekstu. Zapewnić `role="button"`, `tabindex="0"`, aria-label z manifestu i aktywację Enter/Spacja zgodnie z istniejącymi zdarzeniami. Element ukryty lub niedostępny nie może znaleźć się w kolejności tabulacji. Fokus musi być czytelny na jasnym i ciemnym obrazie. Indeks jest alternatywą dla osób, które nie mogą korzystać z bezpośredniego wskazywania.
+Jedna kropka na miejsce przy głównej strefie. Kropka nie jest osobnym celem kliknięcia. Zachować `role="button"`, `tabindex="0"`, `aria-label` z manifestu i otwieranie klawiszami Enter i Spacja. Element ukryty lub niedostępny nie może być osiągalny klawiszem Tab. Fokus musi być czytelny na jasnym i ciemnym obrazie. Indeks pozostaje drugą drogą do każdego miejsca, także dla osób, którym trudno trafić w małą strefę.
 
-### 9.3. Motywy
+### 9.3. Kolory (motywy)
 
-Rastry zachowują swoje kolory niezależnie od wybranego motywu. Zmieniają się kolory interfejsu i normalnych wektorów według istniejących reguł. Nie stosować globalnego filtra CSS, inwersji, przeliczenia kolorów pikseli ani przebarwiania transparentnych stref. W motywie oryginalnym grafika wektorowa i obraz wyglądają zgodnie ze źródłem poza dotychczasowymi dekoracjami aplikacji. W pozostałych motywach wektory na obrazie mogą potrzebować kontrastowego obrysu. Udokumentować różnicę w ustawieniach mapy i instrukcji MG.
+W kolorach oryginału obrazek wygląda dokładnie tak, jak go narysowano, i to jest ustawienie domyślne. Admin może jednak wybrać dla mapy kolor zielony, bursztynowy lub czerwony. Pierwsza wersja analizy zakładała, że obrazek zawsze pozostaje w oryginalnych kolorach. Próba pokazała, że daje to zły efekt: jasny papier z ciemnymi liniami ekranu, na którym narożniki i jasne napisy prawie znikają.
+
+| Wariant | Efekt | Zalety | Wady |
+|---|---|---|---|
+| **a. Przemalowanie obrazka przez przeglądarkę** (zalecany) | po wyborze np. zielonego papier staje się ciemny, a kreski świecą na zielono | pasuje do reszty aplikacji, narożniki czytelne, plik mapy ten sam, bez zmian w ustawieniach admina | filtr może spowolnić słabszy tablet (rozdz. 15) |
+| b. Mapa ze skanem zawsze w kolorach oryginału | wybór koloru dla takiej mapy znika z ekranu admina | zero ryzyka spowolnienia | nowe pole w manifeście, zmiany w `stan.js` i `admin.js`; mapa nie pasuje do „ekranu” |
+| c. Obrazek w oryginale pod kolorowym interfejsem | jak w pierwszej wersji analizy | najmniej pracy | nieczytelne — odradzany |
+
+Wariant a sprawdzono w Chromium, Firefoksie i WebKit. W pomiarze na spowolnionym komputerze nie pogorszył płynności, ale specyfikacja map ostrzega, że filtry spowalniały tablety. Dlatego o pozostawieniu wariantu a decyduje test na prawdziwym urządzeniu. Jeśli wypadnie źle, przechodzi się na wariant b. Kolory oryginału filtra nie używają, więc ustawienie domyślne nie ryzykuje niczym.
+
+Stref nie przemalowuje się w żadnym motywie. Zwykłe wektory na obrazku zachowują dotychczasowe reguły.
 
 ## 10. Szczegółowy plan zmian w kodzie
 
-Nazwy nowych funkcji i klas w tej sekcji są propozycją, nie istniejącymi API. Wdrożenie powinno utrzymać polskie nazwy identyfikatorów bez znaków diakrytycznych, czysty JS i standardową bibliotekę Pythona, bez kroku budowania i bez nowych bibliotek runtime.
+Nazwy nowych funkcji i klas pochodzą z próbnej wersji i można je przyjąć bez zmian. Zasady: polskie identyfikatory bez znaków diakrytycznych, czysty JS, biblioteka standardowa Pythona, bez kroku budowania i bez nowych bibliotek. Sprawdzone fragmenty kodu są w [dodatku B](#dodatek-b-sprawdzone-fragmenty-kodu).
+
+Zmieniane pliki aplikacji i narzędzi:
+
+| Plik | Zmiana | Rozmiar w próbie |
+|---|---|---|
+| `narzedzia/przygotuj_mape.py` | sprawdzanie, czyszczenie i osadzanie obrazów; strefy | ok. 210 wierszy |
+| `aplikacja/js/mapa.js` | wyjątek dla osadzonych obrazów, odczyt przed pokazaniem, oznaczenia stref | ok. 90 wierszy |
+| `aplikacja/js/kampania.js` | świeży stan miejsc, ponowienie po błędzie | ok. 5 wierszy |
+| `aplikacja/css/slate.css` | kliknięcia w strefy, obrys, filtr | ok. 35 wierszy |
+| `kampania.html` | definicje trzech filtrów kolorów | ok. 10 wierszy (w próbie wstawiane testem) |
+| `narzedzia/podglad_mapy.cjs` | błąd przy uszkodzonym obrazie, `--strefy` | do napisania |
+| `narzedzia/przygotuj_obraz.cjs` (nowy) | oczyszczanie zdjęć | ok. 20 wierszy |
 
 ### 10.1. narzedzia/przygotuj_mape.py
 
-Najważniejsze prace:
+W `przygotuj_mape()` po `wytnij_obszar()` zachować **dokładnie tę kolejność**:
 
-1. Uzupełnić docstring i specyfikację wejścia. Rozpoznać `image` i `data-strefa`, zachować dotychczasowe zachowanie plików bez tych elementów.
-2. Po odczycie źródła usunąć `tylko-mg` jak dotychczas. Wykonać walidację pozostałych obrazów przed kopiowaniem i publikowaniem; w razie błędu zatrzymać całe generowanie przed zapisem któregokolwiek pliku. Złośliwy/nieprawidłowy materiał usuwany z grup MG nie powinien być dekodowany ani raportowany treściowo. Kontrola całkowitego rozmiaru wejścia musi jednak działać jeszcze przed parsowaniem.
-3. Dodać funkcję walidacji osadzonego obrazu (np. `sprawdz_obraz_rastrowy`) z zamkniętą listą MIME, ścisłym dekodowaniem Base64, limitami, sprawdzeniem sygnatury i nagłówka wymiarów, wykrywaniem animacji oraz niedozwolonych odnośników. Normalizować href. Zabezpieczyć się przed zbyt dużymi deklarowanymi wymiarami, a także rozmiarem całego pliku. Patrz sekcja 11.
-4. Nie traktować kontroli nagłówka jako pełnego dekodera obrazu. PNG: odczytać sygnaturę, IHDR, kontrolować granice chunków i obecność IEND, odrzucić acTL (animacja); ograniczyć metadane; zweryfikować kompletność i integralność w zakresie możliwym bez zewnętrznego dekodera. JPEG: odczytać znaczniki SOF i wymiary, sprawdzić granice segmentów, odrzucać nieobsługiwane warianty i nieprawidłowe struktury. Nie dekompresować nieograniczenie danych pikseli w Pythonie. Pełny test wyświetlenia pozostaje konieczny w przeglądarce/podglądzie. Jeśli walidacja statycznych JPEG jest niewystarczająca w założonej technologii, ograniczyć pierwszy etap do PNG i bezpiecznego eksportu JPEG do PNG.
-5. Uzupełnić kontrolę geometrii `prostokat_otaczajacy` i `wytnij_obszar` o testy obrazów oraz stref. Obraz już jest traktowany podobnie do prostokąta; trzeba sprawdzić transformacje, przycięcie i poprawność proporcji. Nie zakładać, że przycięcie SVG usuwa piksele poza kadrem. Dla hybrydy preferować pełny kadr; nie publikować obrazów z tajnymi fragmentami ukrytymi poza kadrem.
-6. Rozszerzyć `odczytaj_elementy` i/lub osobną funkcję walidacji stref. Sprawdzić typ kształtu, poprawną grupę nadrzędną, atrybuty, geometrię, kolejność i spójność z manifestem. Grupy z `data-strefa` poza `data-element` odrzucać. Nie dopisywać nowych miejsc automatycznie. Raportować liczbę obrazów, sumaryczny rozmiar, wymiary i liczbę stref (bez danych obrazów i bez tekstów MG).
-7. W `Przemalowanie.przemaluj` wprowadzić jawne wyłączenie obrazów i stref z klas ds-f*, ds-s* itd. Przezroczystość stref powinna być znormalizowana w zwykłych atrybutach. Nie polegać na style usuwanym przez generator; nie przepisywać niebezpiecznego CSS z rysunku. Zachować przemalowanie pozostałych wektorów i wszystkie dotychczasowe motywy.
-8. W `przygotuj_mape` zachować usuwanie tytułów, metadanych SVG, stylów źródłowych i nieużywanych definicji, prefiksowanie id i zakres motywów. Zweryfikować, że dane Base64 nie są analizowane przez wyrażenia dotyczące tekstu MG, kolorów lub odwołań url(#...). Przeszukiwać właściwe atrybuty, a nie payload; w żadnym komunikacie nie wypisywać payloadu.
-9. `sprawdz_czesci` i `data-nalezy-do`: potwierdzić poprawną obsługę grup zawierających obraz. Nie dopuścić do pozostawienia w wyjściu danych obrazu MG przez zduplikowane definicje, odwołania lub metadane. W pierwszej wersji nie dopuszczać obrazów wewnątrz defs/use/pattern, co upraszcza kontrolę.
-10. `main`: zachować tryb `--sprawdz` i przygotowywanie wszystkich map przed zapisem. Rozważyć zapis plików tymczasowych i atomową podmianę, jeśli objętość zwiększa ryzyko częściowego zapisu przy awarii dysku; nie obiecywać pełnej transakcyjności wielu plików. Testy mają wykazać, że błąd walidacji nie zmienia żadnego istniejącego pliku. Utrzymać deterministyczne wyniki generowania i kontrolę aktualności.
+1. `kontrola_bezpieczenstwa(svg)` — na oryginalnych kolorach. Musi być **przed** czyszczeniem stref: w pierwszej próbie była po nim i czerwona linia przerywana oznaczona jako strefa przechodziła bez błędu. Kontrola pomija treść `data:image/…` w adresie obrazu, żeby nie szukać słów w zakodowanych danych.
+2. `przygotuj_strefy(svg, obszar, id)` — zasady z rozdz. 7.3. Liczby odczytywać ściśle: obecna funkcja `liczba()` zamienia tekst „nan” na 0 i błąd przechodzi po cichu.
+3. `przygotuj_obrazy(svg, folder, id)` — adres, odczyt pliku, `czysc_png()` / `czysc_jpeg()`, limity, proporcje, położenie w kadrze, osadzenie. Nowy argument `folder` to `plik_zrodla.parent`.
+4. Kontrola skali mapy z obrazem (800–2000 jednostek).
+5. Dalej bez zmian: `odczytaj_elementy`, `sprawdz_czesci`, usuwanie tytułów i stylów, przemalowanie, przycięcie.
 
-### 10.2. aplikacja/js/mapa.js — wczytanie i oczyszczanie
+Ponadto:
 
-Zmienić funkcję `oczysc(korzen)` w sposób zawężony. Obecne odrzucanie skryptów, foreignObject, iframe, object, embed i zdarzeń on* zachować. Ograniczony wyjątek dla href/xlink:href może dotyczyć wyłącznie zwalidowanego SVG image z dozwolonym data URI. Żaden inny element nie uzyskuje prawa do adresów zewnętrznych lub data URI. Dla obrazów brak prawidłowego adresu, obcy typ, konflikt dwóch href lub przekroczony limit powinien spowodować kontrolowany błąd ładowania, a nie ciche pozostawienie pustej mapy.
+* `Przemalowanie.przemaluj()` pomija `image` i elementy z `data-strefa`;
+* obrazy w `tylko-mg` znikają przed sprawdzaniem (jak dotychczas), więc nie są ani odczytywane, ani wymieniane w raporcie;
+* `czysc_png()` sprawdza sygnaturę i sumę kontrolną każdego fragmentu, odrzuca animacje, zostawia tylko dane obrazu i profil kolorów, ucina wszystko po końcu obrazu;
+* `czysc_jpeg()` przechodzi segmenty pliku, odrzuca CMYK, nietypowe odmiany i obrót EXIF, usuwa EXIF (z GPS), XMP, IPTC i komentarze, ucina dane po końcu obrazu. Pikseli nie dekompresuje;
+* raport podaje dla każdego obrazu: rodzaj, wymiary, wielkość, ile bajtów metadanych usunięto, liczbę pikseli na jednostkę; dla mapy: liczbę stref na miejsce. Nigdy nie wypisuje danych obrazu;
+* raport przypomina: „Skrypt nie widzi, co jest na obrazku — obejrzyj go przed publikacją”;
+* każdy błąd zatrzymuje całość **przed** zapisem któregokolwiek pliku (tak działa już dziś). `--sprawdz` wykonuje te same kontrole.
 
-Walidacja przeglądarkowa jest drugą linią kontroli, niezależną od generatora. Nie ufać deklarowanemu MIME bez sprawdzenia danych; sprawdzić limity przed dekodowaniem. Uwzględnić różne przestrzenie nazw i zakodowane/obfuskowane atrybuty. W szczególności nie używać ogólnego warunku startsWith("data:image/"). Kontrola istniejących innych wektorowych elementów i źródłowego CSS nie jest pełnym sanitizatorem dowolnego SVG. Nie deklarować, że dowolny plik z Internetu stał się bezpieczny. Przeanalizować potrzebę odrzucania aktywnych elementów, obcych namespace, xml:base, zewnętrznych url(...) w atrybutach/stylach i reguł CSS powodujących pobrania. Jeśli wykryto lukę niezwiązaną z rozszerzeniem, opisać ją osobno; blokada nowych wektorów ataku jest częścią tego zadania, szeroka przebudowa zabezpieczeń nie.
+Warunek odbioru: po zmianie skryptu ponownie wygenerowane mapy kampanii Wzór i Iliac nie różnią się ani jednym znakiem. W próbie tak było.
 
-W `wczytaj`: zwalidować XML i obrazy przed dołączeniem do DOM; stosować ograniczenie rozmiaru odpowiedzi (Content-Length jedynie jako wstępna wskazówka; rzeczywisty limit bajtów przy pobieraniu), sprawdzić poprawność kadru i ustawić stan widoczności. Ustalić niezawodny sposób wykrywania błędów dekodowania obrazu, np. wcześniejsze kontrolowane dekodowanie przy pomocy Image/decode i obsługi odrzuconych obietnic lub zdarzeń load/error, z limitem czasu. Nie rozpakowywać obrazów wielokrotnie. Zweryfikować kolejność w Chromium, Firefox i WebKit — SVG image może zachowywać się inaczej niż HTML img. Nie wyświetlać niekompletnej mapy z aktywnymi strefami nad pustym tłem; pozostawić czytelny komunikat i możliwość ponownego wczytania/zmiany zakładki.
+### 10.2. aplikacja/js/mapa.js — wczytanie
 
-Przy zmianie zakładki w trakcie ładowania, wylogowaniu lub zmianie widoczności anulować lub ignorować spóźnione zakończenia ładowania. Nie przywracać starego stanu widoczności. W `kampania.js` przejrzeć obecne ponowne wywołanie `ustawStany(stanyElementow(mapa))` po wczytaniu; zachować jego funkcję i testować wyścig zdarzeń przy wolnym dekodowaniu rastra. Nie modyfikować procesu logowania.
+`oczysc()` zachowuje wszystkie obecne zakazy. Jedyny nowy wyjątek: atrybut `href` elementu `image` w przestrzeni nazw SVG, pasujący do `^data:image/(png|jpeg);base64,`. Nie używać ogólnego warunku `startsWith("data:image/")`, bo przepuściłby SVG jako obraz.
 
-### 10.3. aplikacja/js/mapa.js — strefy i dekoracje
+Kolejność w `wczytaj()`:
 
-W `przygotujDekoracje()` rozpoznać strefy po znaczniku. Dla takich grup:
+1. pobranie i `oczysc()` jak dotychczas;
+2. `await sprawdzObrazy(korzen)` — każdy obraz musi mieć dozwolony adres, mieścić się w limicie i dać się odczytać (`Image.decode()`, limit czasu 20 s). W przeciwnym razie wyjątek: **mapa się nie otwiera**, więc nie ma stref nad pustym tłem;
+3. dopiero teraz policzenie stanu miejsc — parametr `stany` może być funkcją. Odczyt obrazu trwa, a w tym czasie admin mógł coś zasłonić;
+4. `ustawStany()`, a potem wstawienie na stronę.
 
-* nie traktować całej ilustracji/warstwy graficznej jako strefy;
-* uzyskać obwiednię każdej strefy i przeliczyć ją na właściwy układ współrzędnych, jeśli dopuszczono transformacje; uwzględnić transformację samego kształtu i przodków; nie mylić `getBBox()` z pikselowym `getBoundingClientRect()`;
-* wygenerować dekorację w obrębie grupy, bez aktywnego pointer-events na dekoracji; dla obrysu używać kopii tylko bezpiecznych atrybutów geometrii, bez kopiowania dowolnego style, href, id, on* itd.;
-* zachować jeden środek i jedną kropkę dla pierwszej strefy; pozostałe strefy mogą mieć własne oznaczenie, ale nie osobne kropki;
-* przy braku możliwości zmierzenia elementu zaczekać na pokazanie mapy, jak obecnie, i nie generować NaN ani zerowej obwiedni; błędna geometria powinna zostać wykryta także wcześniej;
-* zachować idempotencję ponownej dekoracji: usuwać poprzednie `el-dekor`, czyścić nieaktualne środki, nie duplikować eventów ani znaczników;
-* pozostawić dotychczasową ścieżkę dla grup bez `data-strefa`, łącznie z narożnikami wokół tekstu i poszerzeniem linii.
+Między policzeniem stanu a wstawieniem na stronę nie może być żadnego `await`. Inaczej zasłonięte miejsce mogłoby mignąć.
 
-W `ustawStany` zachować wszystkie dotychczasowe klasy, dostępność z manifestu, aria-label, tabindex i wyłączanie wybranych miejsc. Odkrywanie i ukrywanie obrazów należących do miejsca ma korzystać z tych samych stanów, bez osobnego rejestru odsłoniętych pikseli.
+Kontrola w aplikacji ma być **prosta**: lista dozwolonych adresów, limit i udane odczytanie. Pierwsza wersja analizy proponowała pełne, zdublowane sprawdzanie PNG i JPEG w JavaScripcie. To dużo kodu bez korzyści: kto może podmienić plik mapy w repozytorium, może podmienić także kod aplikacji. Uwaga: ucięty PNG przeglądarki pokazują bez zgłoszenia błędu, więc wykrywa go tylko skrypt.
 
-W zdarzeniach wyboru sprawdzić, czy target jest właściwą strefą i czy grupa nadal jest dostępna; nie ufać tylko temu, że zdarzenie pochodzi z SVG. Dla zwykłych map nie zmieniać dotychczasowej obsługi. Zachować przeciąganie od początku ruchu na obrazie lub strefie, próg ruchu przed pointer capture, klawiaturę, pinch i zachowanie przy puszczeniu drugiego palca. Nie wprowadzać niezależnych event listenerów do każdego obrazu.
+### 10.3. aplikacja/js/mapa.js — strefy i oznaczenia
 
-### 10.4. aplikacja/css/slate.css
+W `przygotujDekoracje()` grupa z co najmniej jedną `[data-strefa]` idzie do nowej metody `dekorujStrefy()`. Pozostałe grupy — obecną ścieżką bez zmian. Metoda:
 
-Dodać reguły o wąskim zakresie dla obrazu i jawnych stref, np. `.plansza svg [data-strefa]` i klasy generowanych dekoracji. Zapewnić:
+* dodaje grupie klasę `el-ze-strefa`;
+* dla każdej strefy liczy obwiednię w układzie grupy, z uwzględnieniem przekształceń strefy i warstw (`getScreenCTM().inverse().multiply(…)`); nie mylić `getBBox()` z `getBoundingClientRect()`;
+* tworzy narożniki i `el-obrys` — kopię samej geometrii i macierzy, bez `style`, `href`, `id` i innych atrybutów;
+* strefę mniejszą niż `MIN_STREFA` uzupełnia przezroczystym prostokątem;
+* z pierwszej strefy bierze środek (do centrowania) i miejsce kropki;
+* przy ponownym wywołaniu usuwa poprzednie `el-dekor`, jak dziś; nie generuje NaN.
 
-* obrazy i dekoracje nie przechwytują interakcji, chyba że jest to świadomie przewidziana strefa;
-* strefy domyślnie `pointer-events:none`, z włączaniem np. `pointer-events:visibleFill` wyłącznie przy dostępnej grupie; kontrolować dziedziczenie i specyficzność reguł;
-* wypełnienie zawsze transparentne w stanie spoczynku, nawet pod motywami; oddzielna dekoracja może zmieniać wygląd na hover/focus/wybór;
-* ukryte grupy i dzieci pozostają niewidoczne i nieklikalne nawet jeśli źródło ma własne style; używać dotychczasowego visibility zamiast display:none, aby geometria była mierzalna;
-* obrys kontrastowy na jasnych i ciemnych tłach, stała grubość przy zoomie (vector-effect: non-scaling-stroke tam, gdzie potrzeba); nie używać filtrów na wielkich rastrowych warstwach;
-* odrębny wygląd admina, zasłoniętych i nieklikalnych miejsc, podgląd gracza;
-* animacja odkrycia jest widoczna na dekoracji, również gdy nie ma tekstu. Rozważyć poszanowanie prefers-reduced-motion, nie przerywać jednak istniejącego sygnału tekstowego;
-* istniejące reguły dla wektorów pozostają niezmienione. Sprawdzić, czy żadna klasa motywu nie zmienia opacity obrazu.
+`ustawStany()` i obsługa gestów pozostają bez zmian. Nie podłączać zdarzeń do obrazów ani stref z osobna. Rozwiązań dotyku wymienionych w `AGENTS.md` nie ruszać.
+
+### 10.4. aplikacja/css/slate.css i filtry
+
+* `image` nigdy nie łapie kliknięć; w grupie `el-ze-strefa` łapią je tylko `[data-strefa]` i poszerzenia, z `pointer-events: visibleFill` i tylko gdy miejsce jest dostępne;
+* `[data-strefa]` jest przezroczysta w każdym stanie; wygląd zmienia wyłącznie `el-obrys`;
+* obrys widoczny przy najechaniu, fokusie, wyborze oraz przez czas klasy `el-odkryte` — także gdy miejsce nie jest klikalne;
+* zasłanianie dotychczasowym `visibility: hidden !important`, nie `display: none`;
+* filtr kolorów: `.motyw-zielony .plansza svg image { filter: url(#fosfor-zielony) }` i tak samo dla dwóch pozostałych. Definicje trzech filtrów w `kampania.html`; kolory zgodne z `MOTYWY` (dopisać do testu zgodności motywów).
 
 ### 10.5. Pozostałe moduły aplikacji
 
 | Moduł | Zalecenie |
 |---|---|
-| kampania.js | Zweryfikować adresy plików, cykl wczytywania, wyścigi ustawień, błędy dekodowania, wybór z indeksu i przejście na mapę szczegółową. Zmieniać tylko jeśli potrzebne. |
-| stan.js | Nie zmieniać semantyki 👁 i ◈. Nie dodawać pola „odkryte piksele”. Testować również stan niespójny. |
-| odkrycia.js | Zachować potwierdzenia i istniejące zapisy. Bez zmian schematu. |
-| indeks.js, panel.js, notatki.js, karty.js, formularze.js | Nie tworzyć osobnych kart/indeksu dla rastra. Testować identyczne zachowanie, powiązanie id i role. |
-| admin.js | Zachować dotychczasowe ustawienia; ewentualnie wyjaśnić znaczenie widoczności strefy na jawnym tle, bez nowej właściwości w bazie. |
-| dane.js, firebase.js, kopia.js, kopia-format.js, firestore.rules | Bez zmian w rekomendowanym zakresie. Nie zapisywać obrazów do kopii CSV ani bazy; są zasobami repozytorium. |
-| sesja.js, logowanie.js, start.js | Bez zmian. |
+| `kampania.js` | `przygotujMape()`: przekazać `() => stanyElementow(mapa)` zamiast gotowej listy; po błędzie wczytania usunąć mapę z `przegladarki`, żeby ponowne wejście na zakładkę spróbowało jeszcze raz (dziś błąd zostaje do odświeżenia strony). |
+| `stan.js`, `admin.js` | Bez zmian przy odpowiedzi „a” na pytanie 2. Przy „b”: opcjonalne `kolorStaly: true` w manifeście mapy, `stan.kolorMapy()` zwraca wtedy „oryginalny”, a lista kolorów tej mapy znika z zakładki Admin. |
+| `odkrycia.js` | Bez zmian. |
+| `indeks.js`, `panel.js`, `notatki.js`, `karty.js`, `formularze.js` | Bez zmian. |
+| `dane.js`, `firebase.js`, `kopia.js`, `kopia-format.js`, `firestore.rules` | Bez zmian. Obrazów nie zapisuje się w bazie ani w kopii CSV. |
+| `sesja.js`, `logowanie.js`, `start.js` | Bez zmian. |
 
-Uwaga: `Stan.rodzajNotatki` klasyfikuje notatkę o niedostępnym miejscu jako „bez-miejsca”. Nie zakładać, że zasłonięcie miejsca zapewnia poufność treści wcześniej zapisanej notatki. To istniejące zachowanie, którego nie należy zmieniać po cichu. Test regresyjny powinien potwierdzić brak ujawnienia nazwy/aliasu, wskaźnika i interakcji nowej strefy; ewentualne zmiany widoczności treści notatek wymagają osobnej decyzji.
+Uwaga: `Stan.rodzajNotatki` pokazuje notatkę o niedostępnym miejscu jako „bez miejsca”. Zasłonięcie miejsca nie ukrywa więc treści wcześniej zapisanej notatki. To istniejące zachowanie; ewentualna zmiana wymaga osobnej decyzji.
 
 ### 10.6. narzedzia/podglad_mapy.cjs
 
-Podgląd używa `page.setContent`, osadza SVG i obecnie czeka 150 ms. To może nie wystarczyć dla dużego obrazu. Dodać deterministyczne oczekiwanie na gotowość obrazów lub kontrolowaną walidację dekodowania, timeout i błąd z kodem wyjścia różnym od zera. Nie uznawać pustego obrazu za udany podgląd. Nie używać zewnętrznych URL. Utrzymać cztery motywy, `--wycinek` i `--na-start`; ostatni ukrywa grupy data-element i data-nalezy-do, więc powinien ukrywać też należące do nich rastry. Podgląd samego SVG nie jest pełnym testem dekoracji aplikacji. Opcjonalnie dodać przełącznik diagnostycznego rysowania stref dla autora (bez zmiany pliku SVG); pokazać geometrię, główną strefę i kolejność, nie wyświetlać materiału MG w trybie dla graczy. Testy pełnego UI pozostają konieczne.
+* **Błąd przy uszkodzonym obrazie.** Dziś podgląd uszkodzonej mapy kończy się bez błędu i zapisuje pusty obrazek. Przed zrzutem odczytać wszystkie obrazy (`decode()`), a przy niepowodzeniu wypisać komunikat i zakończyć kodem różnym od zera. Stałe 150 ms czekania w próbie wystarczyło nawet dla obrazu 12 mln pikseli, ale nie daje gwarancji.
+* **Nowa opcja `--strefy`**: rysuje na podglądzie obrysy stref z numerem i identyfikatorem miejsca. Użytkownik jednym spojrzeniem sprawdza, czy strefy trafiły w budynki. Bez zmiany pliku SVG. Nie było w próbie.
+* `--wycinek`, `--na-start` i cztery motywy zostają. Podgląd wczytuje sam SVG, więc filtry kolorów trzeba do niego dołączyć. `--na-start` musi ukrywać także obrazy w grupach miejsc.
+
+### 10.7. narzedzia/przygotuj_obraz.cjs (nowe, małe narzędzie)
+
+Zamienia zdjęcie albo skan w obraz gotowy do mapy: utrwala obrót aparatu, zmniejsza dłuższy bok (domyślnie do 2800 px), zapisuje JPG lub PNG bez żadnych metadanych i bez kolorów ukrytych pod przezroczystością. Używa przeglądarki z pakietu Playwright, który projekt już ma do podglądów i testów.
+
+W próbie zdjęcie 4200 × 2800 px z obrotem i współrzędnymi GPS zmieniło się w obraz 1867 × 2800 px, 294 KB, bez GPS. Plików HEIC (domyślny format iPhone'a) narzędzie nie czyta — trzeba zapisać zdjęcie jako JPG.
 
 ## 11. Bezpieczeństwo, prywatność i limity
 
 ### 11.1. Zasada minimalnego wyjątku
 
-Plik SVG jest częścią strony po document.importNode, a nie tylko biernym obrazkiem. Wprowadzenie obsługi dowolnych href, data URI, aktywnych formatów lub stylów mogłoby pozwolić na wykonywanie kodu, wysyłanie żądań lub psucie interfejsu. Dozwolony wyjątek dotyczy tylko danych statycznego PNG/JPEG w atrybucie obrazu. Walidacja generatora i przeglądarki ma być niezależna. Nie używać innerHTML dla treści notatek lub opisu.
+Po wstawieniu mapa staje się częścią strony, a nie biernym obrazkiem. Dopuszczenie dowolnych adresów pozwoliłoby jej wysyłać żądania albo psuć interfejs. Wyjątek dotyczy więc wyłącznie statycznego PNG i JPEG osadzonego w elemencie `image`. Wszystko inne pozostaje zabronione: adresy zdalne, `//host`, `file:`, `blob:`, `javascript:`, `data:text/html`, `data:image/svg+xml`, atrybuty `on*`, elementy aktywne. Odwołania `#id` potrzebne wektorom zostają. Zakaz dotyczy zasobów mapy, nie połączeń aplikacji z Firebase.
 
-Odrzucać adresy zdalne, względne, //host, file, blob w źródle, javascript, data:text/html, data:image/svg+xml, nietypowe kodowanie zamiast Base64, niewłaściwy MIME i sygnaturę, zduplikowane sprzeczne href, atrybuty on*, elementy aktywne, nieprawidłowe przestrzenie nazw i nowe sposoby pobierania danych. Zachować legalne lokalne odwołania #id potrzebne wektorom. Dla danych nie stosować odkodowania URL, które pozwoli ominąć kontrakt. Testować zarówno źródła złośliwe, jak i ręcznie podmienione wyjście generatora. Zakaz zewnętrznych żądań dotyczy zasobów mapy, nie istniejącego Firebase i innych jawnie wykorzystywanych usług aplikacji.
+W próbie ręcznie podmieniona mapa z obcym adresem obrazu nie otworzyła się i **nie wysłała żadnego żądania**.
 
-### 11.2. Obrazy jako nośnik spoilerów
+### 11.2. Prywatność i spoilery w obrazach
 
-Kontrola `kontrola_bezpieczenstwa` nie jest OCR i nie rozpozna napisów, ukrytej strzałki, czerwonej przerywanej linii, sekretu w pikselach ani informacji w metadanych PNG/JPEG. Tego nie naprawi odczyt samego XML. Wycięcie fragmentu przez viewBox/clipPath nie usuwa reszty danych obrazu. Przezroczystość w edytorze nie gwarantuje fizycznego usunięcia pikseli; kadrowanie warstwy lub maska nie wystarcza.
+| Zagrożenie | Co robi skrypt | Co musi zrobić człowiek |
+|---|---|---|
+| GPS, data, model telefonu w zdjęciu | usuwa z mapy dla graczy | **nie wrzucać surowego zdjęcia do repozytorium** — plik źródłowy też jest publiczny i zostaje w historii Git |
+| dane po końcu pliku (np. pozostałość przyciętego zrzutu, film z „ruchomego zdjęcia”) | ucina z mapy dla graczy | jak wyżej |
+| dopiski MG na obrazku | **nie widzi ich** | wymazać na kopii i zapisać nowy, płaski obraz; obejrzeć w pełnej wielkości |
+| treść przycięta kadrem albo zasłonięta maską | nie usuwa jej z pliku (obraz wystający poza kadr odrzuci) | przyciąć sam obraz w programie graficznym |
+| kolory ukryte pod przezroczystością PNG | nie usuwa | zapisać obraz narzędziem z rozdz. 10.7 (zeruje je) |
+| cudza ilustracja | nie sprawdza | używać własnych rysunków albo takich, które wolno publikować; kupiony podręcznik nie daje prawa do umieszczenia skanu w publicznym repozytorium |
 
-Procedura przed publikacją:
+Późniejsze usunięcie pliku nie usuwa go z historii repozytorium ani z cudzych kopii. Materiał, który musi pozostać tajny, trzyma się poza publicznym repozytorium. Logowanie w aplikacji nie chroni plików na GitHub Pages.
 
-1. Pracować na kopii obrazu dla graczy, nie na oryginale z dopiskami MG.
-2. Fizycznie usunąć tajne treści w edytorze rastrowym i wyeksportować nowy, spłaszczony obraz o docelowym kadrze. Jeśli obraz ma obszary alfa, zweryfikować również ukryte dane kolorów w przezroczystych pikselach.
-3. Usunąć EXIF (w tym GPS), komentarze, miniatury, dane autora i zbędne metadane; zachować jedynie potrzebne profile koloru, jeśli bezpieczny eksport to zapewnia. Sprawdzić orientację JPEG i zapisać ją fizycznie w pikselach, nie polegać na EXIF. Nie obiecywać, że prosty odczyt nagłówków automatycznie usuwa metadane.
-4. Obejrzeć pełny obraz w 100% skali i wszystkie ujawniane warstwy osobno, również poza planowanym kadrem.
-5. Obejrzeć wygenerowaną mapę w trybie normalnym i `--na-start`, sprawdzić zawartość osadzonych obrazów, następnie zatwierdzić publikację. W razie sekretu popełnionego wcześniej sam nowy commit nie usuwa go z historii Git ani z kopii/cache.
-6. Używać własnych lub licencjonowanych ilustracji. Nie publikować cudzych map bez odpowiedniego prawa do dystrybucji; skan zakupionego podręcznika nie oznacza automatycznie zgody na publiczny GitHub.
+### 11.3. Limity
 
-Jeśli potrzeba w pełni tajnych plików, wymaga to odrębnego hostingu i autoryzacji. Aktualne logowanie/Firestore nie zapewniają kontroli dostępu do plików GitHub Pages.
-
-### 11.3. Proponowane limity początkowe
-
-Limity są propozycją do zatwierdzenia i pomiarów, nie zmierzonymi możliwościami obecnej aplikacji.
-
-| Parametr | Zalecenie autorskie | Proponowana twarda granica |
+| Parametr | Zalecenie dla autora | Twarda granica w skrypcie |
 |---|---|---|
 | Dłuższy bok obrazu | 1600–3000 px | 4096 px |
-| Liczba pikseli w pojedynczym obrazie | ok. 4–8 mln | 12 mln |
-| Dane skompresowanego obrazu po dekodowaniu Base64 | zwykle 0,3–2 MiB | 5 MiB |
-| Suma danych osadzonych obrazów na mapę | poniżej 3 MiB | 8 MiB |
-| Suma pikseli wszystkich obrazów na mapę | możliwie mała | 20 mln |
-| Liczba obrazów na mapę | 1 tło + potrzebne warstwy | 32 |
-| Rozmiar całego pliku SVG hybrydowego | poniżej 5 MiB | 16 MiB |
+| Liczba pikseli jednego obrazu | 4–8 mln | 12 mln |
+| Wielkość jednego obrazu | 0,3–2 MB | 5 MiB |
+| Suma obrazów na mapę | poniżej 3 MB | 8 MiB |
+| Suma pikseli na mapę | jak najmniej | 20 mln |
+| Liczba obrazów na mapę | tło + potrzebne warstwy | 32 |
 
-Każdy limit ma być identyczny w generatorze i aplikacji dla map hybrydowych (wspólna specyfikacja i test zgodności). Nie wprowadzać nowych limitów starych map bez sprawdzenia ich rozmiarów i decyzji. Ograniczenie pobierania z nieznanym Content-Length wymaga osobnego bezpiecznego maksymalnego rozmiaru odpowiedzi, ustalonego po pomiarze istniejących map; po rozpoznaniu hybrydy zastosować jej limity. Sprawdzać rozmiary przed alokacją, nie używać rozbudowanych wyrażeń regularnych nad megabajtami danych w pętli. Rozmiar zakodowany Base64 to 4 × ceil(n/3) znaków, przed ewentualną kompresją HTTP. Obraz 4000 × 3000 po dekodowaniu do RGBA to ok. 48 MB (45,8 MiB), bez dodatkowych kopii przeglądarki i pamięci GPU. Mały JPG może rozpakować się do bardzo dużego bufora.
-
-Dla ilustracji nieprzezroczystej preferować rozsądnie skompresowany JPEG, a dla rysunku kreskowego i warstw alfa PNG. Nie zmniejszać obrazów automatycznie bez wiedzy MG (może to zmienić geometrię, szczegóły i kolory). Komunikat przekroczenia limitu ma podać mapę, indeks obrazu, rodzaj i wartość limitu oraz instrukcję zmniejszenia obrazu; nie wypisywać danych Base64 ani tajnych nazw. Duże obrazy zwiększają też historię Git — zmiana jednego piksela może znacząco zmienić plik binarny i jego kodowanie. Nie stosować Git LFS bez osobnej decyzji i sprawdzenia obsługi przez Pages.
+* Granice obowiązują w skrypcie. Aplikacja sprawdza dwie: długość adresu jednego obrazu (7 MiB tekstu, czyli 5 MiB obrazu z zapasem) i 12 mln pikseli. Test porównuje te liczby w obu plikach.
+* Obraz przy samej granicy (4200 × 2800 px) działał płynnie w pomiarze na spowolnionym komputerze. Wersja PNG otwierała się ok. 1,8 s, a JPG ok. 0,5 s. **Do zdjęć i skanów używać JPG**; PNG do warstw z przezroczystością.
+* Obraz 12 mln pikseli zajmuje w pamięci ok. 48 MB. Dlatego obowiązuje też suma pikseli.
+* Skrypt nigdy nie zmniejsza obrazów sam. Mówi, który obraz przekroczył jaki limit i jak go zmniejszyć.
+* Limity GitHuba (dokumentacja, 2026-12-22): 25 MiB na plik przy wgrywaniu przez stronę, 100 MiB na plik w ogóle; strona GitHub Pages do 1 GB i ok. 100 GB pobrań miesięcznie. Przy mapach poniżej 3 MB to duży zapas.
+* Zmiana `wersjaMapy` zmienia wszystkie pliki map kampanii, więc gracze pobierają je od nowa, a historia Git rośnie o wielkość obrazów. Nie wymaga to działań, ale duże obrazy warto podmieniać rzadko.
 
 ### 11.4. Macierz zagrożeń
 
 | Zagrożenie | Skutek | Ochrona i weryfikacja |
 |---|---|---|
-| Zbyt szeroki wyjątek href | Kod/obce żądania w kontekście aplikacji | Allowlista image/MIME, niezależna walidacja, test przechwycenia żądań |
-| Sekrety w pikselach, metadanych, poza kadrem | Ujawnienie wiedzy MG | Eksport czystego obrazu, kontrola ręczna pełnych danych i podglądu |
+| Zbyt szeroki wyjątek href | Kod/obce żądania w kontekście aplikacji | Wąska lista dozwolonych adresów w skrypcie i w aplikacji, test przechwycenia żądań |
+| Sekrety w pikselach, metadanych, poza kadrem | Ujawnienie wiedzy MG | Oczyszczanie w skrypcie, zakaz wystawania poza kadr, obejrzenie obrazu przez człowieka |
+| Surowe zdjęcie z GPS w repozytorium | Ujawnienie adresu autora, nieodwracalne | Oczyszczenie przed wrzuceniem (rozdz. 12.1), narzędzie z rozdz. 10.7 |
+| Czerwona linia MG oznaczona jako strefa | Kontrola MG ją pomija | Kontrola przed czyszczeniem stref (rozdz. 10.1), test P23 |
 | Błąd dekodowania | Puste tło, strefy „w powietrzu” | Wykryć błąd, nie aktywować mapy, umożliwić ponowienie |
 | Bardzo duży obraz lub wiele warstw | Brak pamięci, zacinanie na telefonie | Limity bajtów, wymiarów, sumy pikseli, test urządzeń |
-| Niezgodne współrzędne/proporcje | Kliknięcia w niewłaściwe obiekty | Jeden viewBox, walidacja kadru i test geometryczny |
+| Niezgodne współrzędne/proporcje | Kliknięcia w niewłaściwe obiekty | Jeden viewBox, kontrola proporcji i test geometryczny |
+| Zła skala mapy | Mapa startuje zbyt przybliżona, znaczniki za małe | Kontrola 800–2000 jednostek w skrypcie |
+| Nowy skan w innym kadrze | Strefy obok budynków | Podgląd `--strefy` po każdej podmianie obrazu |
 | Motyw przemaluje strefę | Niechciane kolorowe pola | Wyłączenie w generatorze i CSS, porównanie motywów |
-| Ukryte miejsce mignie przy wczytaniu | Spoiler podczas sesji | Stan przed DOM, obserwacja pierwszych klatek i opóźnionych danych |
-| Ukryte strefy przejmują kliknięcia | Gracz nie może wybrać jawnego miejsca | Jawny pointer-events, test z nakładającymi się strefami |
+| Filtr kolorów spowalnia tablet | Zacinanie po wyborze zielonego, bursztynowego lub czerwonego | Test na urządzeniu; wariant b z rozdz. 9.3 |
+| Ukryte miejsce mignie przy wczytaniu | Spoiler podczas sesji | Stan policzony tuż przed wstawieniem, bez `await` pomiędzy; naprawa z dodatku C |
+| Ukryte strefy przejmują kliknięcia | Gracz nie może wybrać jawnego miejsca | Kliknięcia tylko w strefy, test z nakładającymi się strefami i przezroczystym PNG |
 | Brak oznaczenia na dotyku | Gracz nie znajduje karty | Narożniki i indeks, test telefonu i klawiatury |
 | Zmiana identyfikatorów | Osierocone notatki/ustawienia | Zachować id, test zmiany typu mapy bez migracji |
 | Zmiana gestów | Regresja tabletów | Nie przepisywać mechanizmu gestów, pełne e2e |
@@ -438,242 +552,666 @@ Dla ilustracji nieprzezroczystej preferować rozsądnie skompresowany JPEG, a dl
 
 ## 12. Instrukcja dla MG — tworzenie i aktualizacja mapy
 
-Po wdrożeniu dokumentacja powinna zawierać instrukcję krok po kroku, także dla osoby bez znajomości kodu:
+Po wdrożeniu ta instrukcja trafi do `kampanie/README_Aktualizacja_map.md`. Przykłady są wymyślone.
 
-1. Zeskanuj mapę lub przygotuj zdjęcie. Wyprostuj perspektywę, obróć, przytnij i usuń dopiski MG w edytorze obrazu. Eksportuj czysty PNG/JPEG w docelowej rozdzielczości.
-2. Otwórz Inkscape, zaimportuj obraz z opcją **osadź**, nie „połącz” (link). Dopasuj stronę do obrazu. Ustaw jednostki i viewBox; zachowaj proporcje.
-3. Zablokuj warstwę z tłem. Na osobnej warstwie obrysuj wybrane budynki, napisy, regiony, studnie itp. Nie trzeba obrysowywać wszystkiego. Można na czas edycji użyć widocznego koloru pomocniczego.
-4. Zgrupuj obszary należące do jednego miejsca. Nadaj grupie `data-element`, a właściwym kształtom `data-strefa="true"` (np. edytorem XML Inkscape albo późniejszym prostym narzędziem autorskim). Zwykła nazwa warstwy lub id Inkscape nie zastępuje data-element. Uporządkuj duże regiony poniżej małych. Jeśli Inkscape eksportuje zagnieżdżone grupy warstw lub transformacje, znormalizuj je do uzgodnionego kontraktu; instrukcja ma pokazać dokładne czynności zweryfikowane na konkretnej wersji Inkscape, a nie zgadywać nazwy menu.
-5. Nadaj jawny tytuł grupy. Usuń kolor pomocniczy stref, ustaw wypełnienie przezroczyste. Zapisz jako SVG zgodny ze specyfikacją, z osadzonymi obrazami. Nie ufaj automatycznie eksportowi edytora; sprawdź raport generatora.
-6. Jeśli miejsce ma być ujawniane graficznie, przygotuj jawne tło bez tego elementu i dodaj osobny fragment obrazu z przezroczystością we właściwej grupie. Materiał MG trzymaj oddzielnie. Nie używaj maski zasłaniającej sekret w jednym obrazie.
-7. Dodaj plik rysunku do folderu kampanii, uzupełnij manifest według dotychczasowej konwencji i zdecyduj, które miejsca są widoczne i klikalne. Wygeneruj mapę graczy skryptem. Nie edytuj ręcznie `mapa_*.svg`.
-8. Uruchom podgląd wszystkich motywów i podgląd na start. Sprawdź każdy obszar i położenie na telefonie/komputerze. Zatwierdź jawność wszystkich obrazów. Dopiero potem opublikuj zgodnie z zasadami repozytorium.
+### 12.1. Najpierw: bezpieczny obrazek
 
-Przy aktualizacji obrazu: zachować kadr i proporcje albo świadomie przeliczyć geometrię wszystkich stref; sprawdzić, czy przesunięcia wynikające z nowego skanu nie rozjechały obrysów. Zachować id miejsc, mapy i kampanii. Zmienić wersjaMapy zgodnie z aktualną procedurą, ponownie uruchomić generator i podglądy. Nie zakładać, że sama podmiana obrazu w innym rozmiarze będzie poprawna. Notatki i ustawienia pozostają w bazie, o ile identyfikatory się nie zmieniły. Gdy usuwa się miejsce, istniejące notatki są obsługiwane zgodnie z dotychczasową polityką, nie kasować ich automatycznie.
+1. Zrób skan albo zdjęcie na wprost, w równym świetle. Najlepszy jest JPG, 1600–3000 pikseli na dłuższym boku. Na iPhonie wybierz zapis zgodny (JPG), nie HEIC.
+2. Przytnij i wyprostuj. Zrób to **przed** zaznaczaniem miejsc; późniejsze przycięcie przesunie wszystkie strefy.
+3. Usuń dopiski, których gracze nie mogą widzieć. Wymaż je na kopii obrazka; zakrycie naklejką w programie z warstwami nie wystarczy.
+4. **Nie wrzucaj surowego zdjęcia do repozytorium.** Zawiera zwykle miejsce wykonania. Do wyboru:
+   * przekaż zdjęcie agentowi AI w rozmowie, a on oczyści je narzędziem i do repozytorium doda tylko czysty obraz (najwygodniejsze);
+   * albo zrób zrzut ekranu zdjęcia i używaj zrzutu — nie zawiera położenia.
+5. Upewnij się, że wolno Ci opublikować ten obrazek.
+
+### 12.2. Zaznaczenie miejsc
+
+| Sposób | Co robisz | Zalety | Wady | Nakład wdrożenia |
+|---|---|---|---|---|
+| **a. Obrysy na kopii + agent AI** (zalecany na start) | na kopii obrazka (w telefonie albo w Paincie) obrysowujesz miejsca i wpisujesz numery, a w rozmowie podajesz listę: „1 – Karczma, 2 – Studnia” | żadnych nowych programów, kilka minut pracy | agent może obrysować coś niedokładnie — poprawiasz na podglądzie | tylko podgląd `--strefy` |
+| b. Inkscape | rysujesz kształty na obrazku i wpisujesz oznaczenia w edytorze XML | pełna kontrola, bez agenta | trzeba poznać program i oznaczenia | tylko instrukcja |
+| c. Agent sam proponuje miejsca | podajesz obrazek i nazwy, agent szuka ich na rysunku | najmniej pracy | najmniej pewne przy odręcznym rysunku; nie sprawdzono dokładności | tylko podgląd `--strefy` |
+| d. Prosta strona „Zaznaczanie stref” | klikasz rogi budynków na obrazku i wpisujesz nazwy; strona oddaje gotowy fragment rysunku | wygodna przy wielu mapach, dokładna | osobne narzędzie do zbudowania i utrzymania | ok. 300–400 wierszy kodu, osobne zadanie |
+
+Kolejne kroki przy sposobie **a**:
+
+1. Zrób dwie wersje obrazka: czystą (dla graczy) i kopię z obrysami i numerami (tylko dla agenta — nie trafia do repozytorium).
+2. Napisz agentowi listę: numer, nazwa, krótki opis oraz czy miejsce jest od początku widoczne i klikalne.
+3. Agent tworzy rysunek ze strefami, uzupełnia manifest według listy, uruchamia skrypt i odsyła podgląd z numerowanymi obrysami.
+4. Sprawdzasz podgląd i piszesz poprawki, np. „nr 3 za bardzo w lewo”.
+5. Dopiero po Twojej akceptacji mapa trafia na stronę.
+
+### 12.3. Budynek, który ma się dopiero pojawić
+
+Przygotuj dwa obrazki: mapę **bez** budynku i sam budynek na przezroczystym tle (PNG). Agent położy budynek w odpowiednim miejscu jako miejsce do odkrycia. Jeśli masz tylko mapę z budynkiem, trzeba go najpierw zamalować na kopii — samo zasłonięcie w aplikacji go nie ukryje.
+
+### 12.4. Dla osób rysujących w Inkscape
+
+Sprawdzone na wersji 1.2.2; nowsze wersje mogą się różnić.
+
+* Dokument domyślnie jest w milimetrach (viewBox 210 × 297). We właściwościach dokumentu ustaw obszar 1200 × 800 (albo w innych proporcjach obrazka, dłuższy bok 1000–1600).
+* Przy imporcie wybierz **osadź** albo zapisz rysunek z samą nazwą pliku obrazu leżącego obok. Połączenie ze ścieżką do folderu na dysku skrypt odrzuci.
+* Zablokuj warstwę z obrazkiem, a miejsca rysuj na osobnej warstwie, dowolnym kolorem — byle nie czerwoną linią przerywaną.
+* Zgrupuj kształty jednego miejsca. W edytorze XML nadaj grupie `data-element`, a kształtom `data-strefa` = `true`. Nazwa warstwy ani etykieta obiektu tego nie zastępują.
+* **`data-strefa` dodawaj na końcu.** „Obiekt w ścieżkę” gubi to oznaczenie na kształcie. Oznaczenie grupy zostaje.
+* Przesunięcia warstw zostaw — skrypt i aplikacja je uwzględniają.
+
+### 12.5. Aktualizacja obrazka
+
+* Ten sam kadr i proporcje: podmień plik `Obraz_….jpg`, uruchom skrypt. Stref nie trzeba ruszać.
+* Inny kadr albo nowy skan: strefy trzeba przesunąć. Zawsze sprawdź podgląd `--strefy`, bo skrypt nie wykryje, że strefa leży obok budynku.
+* Nie zmieniaj identyfikatorów miejsc, mapy ani kampanii — wiążą notatki z miejscami. Tak samo przy zamianie obecnej mapy wektorowej na obrazek.
+* Zmień `wersjaMapy` zgodnie z dotychczasową instrukcją. Plików `mapa_*.svg` nie edytuj ręcznie.
 
 ## 13. Wzór, dokumentacja i pliki przykładowe do zmiany przy wdrożeniu
 
-Zgodnie z AGENTS.md najpierw rozwijać wzór, a dopiero później konkretne kampanie. Proponowany przykład: fikcyjna mapa wioski z oryginalnie przygotowaną, lekką grafiką rastrową bez materiału prawdziwej kampanii. Jeden obraz tła, karczma (rect), studnia (circle), kuźnia (polygon), duży region nakładający się na mały budynek, miejsce bez tekstowego podpisu, miejsce z dwiema strefami, zwykłe miejsce wektorowe i jeden fragment grafiki ujawniany po odkryciu. Powinien istnieć także jawny budynek z wyłączoną interakcją.
+Zgodnie z AGENTS.md najpierw rozwija się wzór, a dopiero później kampanie. Przykład: wymyślona mapa „Wioska” z własną, lekką ilustracją (JPG poniżej 500 KB), wykonaną generatorem jak pozostałe mapy Wzoru. Zawiera: karczmę z dwiema strefami (rect), studnię (circle), kuźnię (polygon), ścieżkę (path), duży region z małym budynkiem na nim, miejsce wektorowe, warstwę PNG do odkrycia, miejsce do odkrycia będące samą strefą oraz budynek widoczny, ale nieklikalny.
 
 | Plik/katalog | Wymagana aktualizacja przy wdrożeniu |
 |---|---|
-| Template/Specyfikacja_rysunku_mapy.md | Definicje, dozwolone image, data-strefa, wymiary, warstwy, motywy, bezpieczeństwo, przykłady, lista kontrolna; zaktualizować wszystkie zakazy image i wymagania podpisu, nie tylko jedną tabelę. |
-| Template/README.md | Instrukcja dla autorów i agentów, przykład, informacja o mapie hybrydowej i eksporcie. |
-| Template/Przyklady/ | Kopia nowego źródłowego rysunku fikcyjnego, zgodna z przykładem kampanii Wzór; nie edytować ręcznie kopii wbrew konwencji. |
-| kampanie/Template/ | Źródło, generowany SVG, manifest, ewentualny generator przykładu i README; decyzja o dodatkowej zakładce Wzoru. |
-| Template/Changelog.md | Data, zakres rozszerzenia, uzasadnienie i wyniki testów. |
-| Template/Problemy/ | Jeśli w trakcie wdrożenia ujawni się rzeczywisty błąd mechanizmu map, dokumentować zgodnie z AGENTS.md i bez spoilerów. Brak obsługi image to obecnie znane ograniczenie projektowe, nie automatycznie usterka. |
-| kampanie/README.md, kampanie/README_Aktualizacja_map.md | Format, procedura eksportu, weryfikacja obrazu, odkrywanie, aktualizacja bez zmiany id. |
-| narzedzia/README.md | Opcje generatora/podglądu, ograniczenia i komunikaty. |
-| README.md | Funkcjonalności, ograniczenia, bezpieczeństwo, „Gdzie co zmieniać”, testy. |
-| testy/README.md | Polecenia i scenariusze nowych testów, sposób tworzenia fixtures. |
-| Analizy/RozbudowaOMapyHybrydowe.md | Po rzeczywistym wdrożeniu dodać datowaną notę „Wdrożone”, wskazując wybrany zakres, decyzje i wyniki; nie usuwać analizy. |
+| Template/Specyfikacja_rysunku_mapy.md | Kontrakt z rozdz. 7. Zmienić zakaz `image` w tabeli w rozdz. 10, listę kontrolną w rozdz. 15, wymagania podpisu w rozdz. 5.4 i zdanie, że mapa ma być w pełni wektorowa. Dodać rozdział o mapach hybrydowych z przykładem. |
+| Template/README.md | Informacja o mapach hybrydowych, nowe pliki przykładowe, polecenie dla innego agenta. |
+| Template/Przyklady/ | Kopie `Rysunek_wioska.svg` i `Obraz_*` tworzone przez generator, nie ręcznie. |
+| kampanie/Template/ | Generator, źródło, obrazy, mapa, manifest. README podaje dziś „3 mapy, 45 miejsc” — zmienić liczby. |
+| Template/Changelog.md | Wpis: co, dlaczego, wyniki testów. |
+| Template/Problemy/ | Zgłoszenia C1–C3 z dodatku C oraz: skrypt po cichu przepuszcza `image`, podgląd nie zauważa uszkodzonego obrazu. |
+| kampanie/README.md, kampanie/README_Aktualizacja_map.md | Instrukcja z rozdz. 12, liczba map Wzoru. |
+| narzedzia/README.md | `przygotuj_obraz.cjs`, `--strefy`, nowe komunikaty skryptu. |
+| README.md | „Co potrafi”, struktura plików, „Gdzie co zmieniać”, ograniczenia, liczby map i miejsc Wzoru. |
+| testy/README.md | Nowe testy i sposób tworzenia obrazów testowych. |
+| Analizy/RozbudowaOMapyHybrydowe.md | Po wdrożeniu nota „Wdrożone RRRR-MM-DD”; analizy nie usuwać. |
 
-AGENTS.md pozostaje wyłączony ze zmian. Nie dodawać nowego globalnego pliku instrukcji agentów. Nie zmieniać istniejącej kampanii fabularnej na hybrydową z własnej inicjatywy. W razie potrzeby ponownie wygenerować istniejące mapy skryptem i sprawdzić różnice zgodnie z zasadami repozytorium.
+AGENTS.md pozostaje bez zmian. Zawiera on zakaz zmieniania pliku przez agenta; jeśli użytkownik zechce dopisać do niego zasady o obrazach, agent przygotuje treść do wklejenia. Istniejących kampanii fabularnych nie zamieniać na hybrydowe z własnej inicjatywy.
 
 ## 14. Plan testów automatycznych
 
-Wszystkie nowe testy mają używać fikcyjnych danych i małych, legalnych obrazów testowych. Przykładowy PNG można wytworzyć deterministycznie z biblioteki standardowej Pythona (np. struct, zlib, binascii), JPEG z wcześniej zatwierdzonej małej fixture, bez zależności runtime i bez pobierania plików z Internetu. Fixture z wyraźnymi kolorowymi obszarami i punktami odniesienia ułatwi test pozycji. Testy negatywne nie mogą wykonywać rzeczywistego złośliwego kodu ani łączyć się z obcymi serwerami; użyć bezpiecznego znacznika, atrap i przechwycenia żądań.
+Testy używają wymyślonych danych i małych obrazów. PNG tworzy test z biblioteki standardowej (`struct`, `zlib`), a mały JPEG jest dołączony jako plik testowy lub tekst Base64. Bez pobierania z Internetu.
+
+**Obecne testy, które trzeba dostosować** (bez osłabiania sprawdzeń):
+
+* `test_mapy_graczy_aktualne_wzgledem_rysunkow` kopiuje do folderu tymczasowego tylko rysunek — musi kopiować także obrazy leżące obok;
+* test identyczności przykładów porównuje `Rysunek_*.svg` — dodać `Obraz_*`;
+* e2e (ok. wierszy 318–330) zakłada dokładnie trzy mapy w kampanii Wzór;
+* test zgodności motywów — dodać filtry kolorów.
 
 ### 14.1. Python — testy generatora
 
-Rozszerzyć `testy/test_przygotuj_mape.py` albo dodać odrębny moduł zgodny z discovery. Oczekiwanie to konkretna asercja, a nie jedynie kod wyjścia.
-
 | ID | Przypadek | Oczekiwany wynik |
 |---|---|---|
-| P01 | Poprawny osadzony PNG jako tło i rect jako strefa | Wyjście zawiera jeden prawidłowy image, identyczne dane i współrzędne, poprawny data-element/data-strefa. |
-| P02 | Poprawny JPEG, ewentualnie WebP jeśli przyjęty | Prawidłowy format przechodzi i jest identycznie zachowany. |
-| P03 | xlink:href, href, oba równe, oba sprzeczne | Normalizacja legalnych przypadków; konflikt odrzucony. |
-| P04 | Niedozwolone MIME, błędna sygnatura, SVG podszywające się pod PNG | Odrzucone; komunikat bez payloadu. |
-| P05 | Zewnętrzny URL, względna ścieżka, file, blob, javascript, data URI w innym elemencie | Odrzucone w nowym formacie; nie pobiera się zasobów. |
-| P06 | Błędne Base64, brak paddingu według kontraktu, zły alfabet, ucięte dane | Kontrolowany błąd, bez zapisu. Legalne zawijanie Base64 z Inkscape normalizowane, jeśli dopuszczone. |
-| P07 | PNG/APNG lub inny obraz animowany | Animacja odrzucona. |
-| P08 | Uszkodzone nagłówki, zerowe wymiary, ekstremalne wymiary, ucięte segmenty | Odrzucone bez dużej alokacji. |
-| P09 | Limity: poniżej, dokładnie na granicy i powyżej; suma pikseli/bajtów i liczba obrazów | Jednoznaczne zachowanie, ten sam kontrakt co JS. |
-| P10 | Obraz w tylko-mg, obraz jawny, raster w data-nalezy-do | MG usunięty z wyjścia wraz z danymi; jawny i ujawniany zachowane poprawnie. |
-| P11 | Dane MG poza kadrem/ukryte w pikselach | Test dokumentuje, że kontrola XML nie wykrywa treści pikseli; ręczna akceptacja pozostaje wymagana. Nie używać prawdziwych spoilerów. |
-| P12 | Rect/circle/ellipse/polygon, dozwolony path (jeśli przyjęty) | Wymiary i kształty zachowane, poprawne dane geometryczne. |
-| P13 | Brak grupy, zagnieżdżenie data-element, nieprawidłowa wartość data-strefa, niedozwolony tag | Odrzucone. |
-| P14 | Geometria zerowa, NaN, Infinity, ujemne wymiary, puste polygon, otwarta ścieżka | Odrzucone lub jednoznaczny komunikat wg kontraktu. |
-| P15 | Rozbieżne proporcje, kadr, transformacje | Nieobsługiwane przypadki odrzucone; wspierane zachowują dokładne położenie. |
-| P16 | Dwie strefy jednego miejsca | Jeden wpis raportu i manifestu, obie geometrie pozostają. |
-| P17 | Przezroczystość i wszystkie motywy | Strefa i obraz nie dostają klas ds-f/ds-s; wektory nadal dostają prawidłowe klasy. |
-| P18 | Style w dowolnej głębokości, title, metadata, aktywne elementy | Usunięcie/odrzucenie zgodnie z kontraktem; legalne wektory nienaruszone. |
-| P19 | Brak wpisu w manifeście, duplikaty id, błędne powiązanie data-nalezy-do | Raport bez autoedycji manifestu; błędy zgodnie z istniejącymi i nowymi regułami. |
-| P20 | Jedna poprawna mapa i druga błędna w tym samym przebiegu | Żaden wygenerowany plik nie zostaje zmieniony przy błędzie walidacji. |
-| P21 | --sprawdz, powtórne generowanie | Brak zapisu w trybie sprawdzania; deterministyczny wynik w normalnym trybie. |
-| P22 | Wszystkie istniejące kampanie, kontrola aktualności i identyczności przykładów | Brak niezamierzonych zmian; istniejące testy przechodzą. |
-
-Dodatkowo: sprawdzić, że raport nie zawiera danych obrazu, tajnych etykiet, surowych wyjątków dekodera z payloadem. W testach granic można wstrzykiwać mniejsze limity do czystej funkcji zamiast generować pliki wielkości gigabajtów.
+| P01 | Obraz jako plik obok rysunku i ten sam obraz osadzony | Oba dają identyczną mapę z osadzonym obrazem. |
+| P02 | PNG (RGB, paleta, przezroczysty), JPEG (zwykły, progresywny, szary) | Przyjęte, piksele bez zmian. |
+| P03 | `href`, `xlink:href`, oba równe, oba różne | Trzy pierwsze przyjęte; różne — błąd. |
+| P04 | GIF, SVG, WebP, SVG podający się za PNG | Błąd; komunikat bez danych obrazu. |
+| P05 | Adres internetowy, `../`, folder, `file:`, `javascript:`, brak pliku | Błąd z podaniem nazwy pliku. |
+| P06 | Base64 z zawijaniem wierszy; Base64 błędne | Pierwsze przyjęte, drugie — błąd. |
+| P07 | APNG, JPEG w CMYK, obrót EXIF 6 | Błąd z radą, co zrobić. |
+| P08 | Ucięty PNG, ucięty JPEG, zła suma kontrolna, nagłówek 60000 × 40000 | Błąd bez dużego zużycia pamięci. |
+| P09 | Każdy limit: na granicy i tuż ponad | Granica przyjęta, przekroczenie — błąd. |
+| P10 | EXIF z GPS, komentarze, dane po końcu obrazu | W mapie nie ma po nich śladu. |
+| P11 | Obraz w `tylko-mg` i w `data-nalezy-do` | Pierwszego nie ma w mapie ani w raporcie; drugi zostaje. |
+| P12 | Strefy rect, circle, ellipse, polygon, path (także niedomknięta) | Kształt bez zmian, `fill="transparent"`, kolor pomocniczy usunięty. |
+| P13 | Strefa poza grupą, na `text`, z wartością inną niż „true” | Błąd. |
+| P14 | Strefa zerowa, „nan”, ujemna, wielokąt z 2 punktów i wielokąt-kreska, środek poza mapą | Błąd z nazwą miejsca. |
+| P15 | Przesunięcie i skala na warstwie, grupie i strefie | Położenie zachowane co do 0,1 jednostki. |
+| P16 | Dwie strefy jednego miejsca | Jedno miejsce w raporcie, obie strefy w mapie. |
+| P17 | Obraz i strefy a motywy | Bez klas `ds-…`; pozostałe wektory mają je jak dotychczas. |
+| P18 | Obraz rozciągnięty o 0,5% i o 5%; obraz wystający poza kadr | Pierwszy przyjęty, pozostałe — błąd. |
+| P19 | Mapa z obrazem o boku 2400 jednostek; taka sama bez obrazu | Pierwsza — błąd z radą; druga przyjęta. |
+| P20 | Jedna poprawna mapa i jedna błędna | Żaden plik nie zmieniony. |
+| P21 | `--sprawdz`; dwukrotne uruchomienie | Brak zapisu; identyczny wynik. |
+| P22 | Wszystkie istniejące kampanie | Brak różnic w plikach map. |
+| P23 | Czerwona linia przerywana z `data-strefa="true"` | Zatrzymuje kontrola materiału MG. |
+| P24 | Obraz w `defs`, `pattern`, `mask` | Błąd. |
 
 ### 14.2. JavaScript — testy jednostkowe
 
-Wydzielić czyste funkcje walidacji href, nagłówków, limitów, geometrii i wyboru głównej strefy do modułu możliwego do importu bez DOM i bez Firebase. Nie duplikować tej samej logiki w wielu funkcjach. Rozszerzyć `testy/jednostkowe.mjs` lub dodać jawnie uruchamiany plik testowy. Użyć tych samych fixtures/co najmniej tych samych przypadków granicznych co Python, kontrolować zgodność limitów i listy MIME.
+Pełna kontrola obrazów jest w skrypcie, więc po stronie JS zostaje niewiele. `mapa.js` daje się wczytać w Node bez Firebase; wystarczy wyeksportować z niego wzorzec adresu i limity.
 
 | ID | Przypadek | Oczekiwany wynik |
 |---|---|---|
-| J01 | Poprawne PNG/JPEG | Walidator zwraca zaakceptowany typ, bajty i wymiary. |
-| J02 | Niedozwolone URI, MIME, sygnatury i payloady, atrybuty z konfliktami | Odrzucone bez wykonania lub żądań sieciowych. |
-| J03 | Limity rozmiarów i wymiarów, suma | Identyczna akceptacja/odmowa jak Python. |
-| J04 | Przezroczystość, typy stref i geometria | Tylko wspierane typy i skończone dane. |
-| J05 | Wybór środka i kropki przy wielu strefach | Pierwsza strefa jako punkt główny; brak NaN; brak zmiany zwykłych map. |
-| J06 | Widoczność/klikalność, admin, podgląd gracza, stan niespójny | Semantyka Stan zgodna z dotychczasową. |
-| J07 | Powiązanie notatek po zmianie typu mapy z zachowaniem id | Notatki i ustawienia pozostają przypisane. |
-| J08 | Wygaśnięcie/opóźnienie ładowania i anulowanie (jeśli wydzielono funkcję) | Wynik spóźniony nie nadpisuje nowszego, błędy czytelne. |
+| J01 | Wzorzec dozwolonego adresu: PNG, JPEG, SVG, HTML, http, `//host` | Przechodzą tylko dwa pierwsze. |
+| J02 | Limity w `mapa.js` a limity w skrypcie | Zgodne. |
+| J03 | `Stan`: wszystkie połączenia 👁 / ◈, admin, podgląd gracza | Bez zmian względem dzisiejszego działania. |
 
 ### 14.3. E2E — pełna aplikacja na udawanym Firebase
 
-Rozszerzyć `testy/e2e/uruchom.cjs`, korzystać z istniejącego fikcyjnego Firebase, kont testowych i scenariuszy urządzeń. Nie podłączać prawdziwej bazy. Używać selektorów `.plansza svg [data-element="..."]`, ponieważ indeks także zawiera data-element. Nie testować wyłącznie przez `element.click()` w JS: to omija realny hit-test. Używać Playwright mouse.click i touchscreen.tap w punktach obliczonych z SVG CTM, w tym w środku i poza nieregularnym obrysem.
+Rozszerzyć `testy/e2e/uruchom.cjs`. Selektory `.plansza svg [data-element="…"]`, bo indeks też ma `data-element`. Klikać prawdziwą myszą i dotykiem w punktach wyliczonych ze współrzędnych mapy, a nie przez `element.click()`, które omija sprawdzenie trafienia.
 
 | ID | Scenariusz | Oczekiwany wynik |
 |---|---|---|
-| E01 | Otwórz hybrydę jako Gracz | Widoczny skan w poprawnych kolorach; brak pustego tła. |
-| E02 | Kliknij punkt w karczmie, studni, wielokącie i wektorowym miejscu | Otwiera dokładnie odpowiadające karty. |
-| E03 | Kliknij pusty obraz, obwiednię poza wielokątem | Nie otwiera niewłaściwej karty. |
-| E04 | Kliknij dwie strefy tego samego miejsca | Ta sama karta, jeden wpis indeksu, jedna kropka. |
-| E05 | Duży region i mały obiekt na nim; wyłącz górną strefę | Aktywny górny wygrywa; nieaktywny przepuszcza kliknięcie do dostępnego dolnego. |
-| E06 | Hover, fokus Tab, Enter/Spacja, wybór, odznaczenie | Widoczne dekoracje, poprawny aria-label, brak widocznych wypełnień w spoczynku. |
-| E07 | Kliknięcie z indeksu i wyszukiwarki na mapie oraz z Notatek | Właściwa zakładka i centrum głównej strefy; brak zmian w istniejących filtrach. |
-| E08 | Edytor dodaje, zmienia i usuwa notatkę; Gracz/Admin obserwują | Synchronizacja, właściwa kropka, role bez regresji. |
-| E09 | Admin wyłącza ◈, pozostawia 👁 | Zostaje jawna grafika, gracz nie ma karty/indeksu/fokusu. |
-| E10 | Admin odkrywa miejsce (ANULUJ, potem potwierdź) | Brak zmiany przy anulowaniu; po potwierdzeniu stan i sygnał odkrycia aktualizują się na żywo. |
-| E11 | Odkrycie warstwy rastra, potem zasłonięcie | Fragment pojawia się i znika; tło poprawne, kliknięcia zgodne ze stanem. |
-| E12 | Początkowo zasłonięta warstwa, powolna sieć/dekodowanie/ustawienia | Brak mignięcia w DOM i na zrzutach pierwszych klatek, brak fokusu oraz aktywności. |
-| E13 | Podgląd gracza, powrót do admina, przywróć domyślne, przyciski zbiorcze | Dokładne odwzorowanie stanów, brak przypadkowego odkrycia. |
-| E14 | Ukrycie zakładki/kampanii w czasie ładowania lub otwarcia karty | Brak późnego wyświetlenia nieudostępnionego widoku; zachowanie jak dotychczas. |
-| E15 | Przesuwanie od tła i strefy, zoom kółkiem, przyciski, reset | Obraz i strefy poruszają się razem, drag nie jest kliknięciem. |
-| E16 | Pinch na telefonie/tablecie, puszczenie jednego palca, pointercancel | Brak skoku widoku, przypadkowej karty, utraty gestu. |
-| E17 | Zmiana orientacji/rozmiaru okna, ukrycie i ponowne otwarcie zakładki | Brak NaN, poprawne położenie stref, brak duplikacji dekoracji. |
-| E18 | Wszystkie motywy na jasnym i ciemnym obrazie | Oryginalny raster, czytelne strefy, wektory i interfejs zgodne z motywem. |
-| E19 | Brak/uszkodzony obraz, błędny href, zbyt duże dane | Komunikat błędu, brak interakcji na pustej mapie, możliwość ponowienia. |
-| E20 | Ręcznie podmieniony SVG z niedozwolonymi zasobami | Brak żądania do testowego hosta i brak działania testowego znacznika aktywnego kodu; błąd wg kontraktu. |
-| E21 | Wylogowanie lub zmiana mapy podczas powolnego ładowania | Brak powrotu mapy po czasie; nieaktywny stary renderer. |
-| E22 | Mapa szczegółowa z karty, przejście wektorowa ↔ hybrydowa | Działa w obu kierunkach, brak pomieszania stanów i notatek. |
-| E23 | Kopia CSV i przywracanie na udawanej bazie | Dane notatek i ustawień bez zmian formatu; brak obrazów w bazie. |
-| E24 | Wąski ekran, dostępność klawiaturą, duże powiększenie | Brak poziomego przewijania strony; karta, indeks i przyciski dostępne. |
-| E25 | Dotychczasowy pełny zestaw e2e | Wszystkie stare testy przechodzą bez osłabiania asercji. |
+| E01 | Gracz otwiera „Wioskę” | Widoczny obraz we właściwych kolorach. |
+| E02 | Klik w karczmę, studnię, kuźnię i bramę wektorową | Właściwe karty. |
+| E03 | Klik w tło i w róg prostokąta otaczającego koło | Nic się nie otwiera. |
+| E04 | Klik w drugą strefę karczmy | Ta sama karta, jeden wpis indeksu, jedna kropka. |
+| E05 | Mały budynek na dużym regionie; potem budynek wyłączony | Najpierw budynek, potem region. |
+| E06 | Najechanie, Tab, Enter, Spacja, wybór | Obrys widoczny, etykieta z manifestu, strefy przezroczyste. |
+| E07 | Wybór z indeksu, wyszukiwarki i Notatek | Właściwa zakładka, środek na głównej strefie, także przy przesuniętej warstwie. |
+| E08 | Edytor dodaje, zmienia i usuwa notatkę | Zmiany i kropka na żywo u Gracza. |
+| E09 | Admin wyłącza ◈, zostawia 👁 | Grafika zostaje; brak karty, wpisu i fokusu. |
+| E10 | Odkrywanie: ANULUJ, potem ODKRYJ | Najpierw bez zmian, potem na żywo. |
+| E11 | Odkrycie i zasłonięcie warstwy PNG | Budynek pojawia się i znika; przezroczysty róg przepuszcza kliknięcie. |
+| E12 | Zasłonięta warstwa, wolna sieć, admin zasłania miejsce **w trakcie** odczytu obrazu | Ani jednej klatki z widocznym miejscem. |
+| E13 | Odkrycie miejsca będącego samą strefą, z ◈ i bez ◈ | Obrys świeci kilka sekund; bez ◈ potem znika. |
+| E14 | Ukrycie zakładki, wylogowanie albo zmiana mapy w trakcie wczytywania | Mapa nie pojawia się po czasie. |
+| E15 | Przeciąganie od tła i od strefy, kółko, przyciski, reset | Obraz i strefy poruszają się razem (różnica do 1 px), karta się nie otwiera. |
+| E16 | Szczypanie, puszczenie jednego palca, `pointercancel` | Bez skoku widoku i przypadkowej karty. |
+| E17 | Obrót ekranu, zmiana okna, powrót na zakładkę | Bez NaN i bez podwójnych oznaczeń. |
+| E18 | Cztery kolory mapy | Oryginał: piksele jak w pliku. Pozostałe: tło obrazu ciemne, kreski w kolorze motywu, narożniki widoczne. |
+| E19 | Uszkodzony obraz, potem poprawny plik i ponowne wejście na zakładkę | Komunikat, brak stref; za drugim razem mapa się wczytuje. |
+| E20 | Podmieniona mapa z obcym adresem obrazu | Błąd i **zero żądań** do obcego adresu (zliczać, nie tylko blokować). |
+| E21 | Przejście między mapą wektorową i hybrydową, mapa szczegółowa z karty | Działa w obie strony. |
+| E22 | iPhone, Pixel, iPad | Bez przewijania na boki, małe strefy dają się trafić. |
+| E23 | Cały dotychczasowy zestaw | Przechodzi bez osłabiania sprawdzeń. |
 
-Dla E12 wykorzystać istniejącą technikę MutationObserver i rozszerzyć ją o obserwację widoczności rastrowego dziecka, stan rodzica przed dołączeniem, rzeczywistą widoczność w pierwszych klatkach. Sam brak elementu w indeksie nie dowodzi braku mignięcia obrazu. Testować zarówno stan domyślny ukryty, jak i stan zapisany w bazie różny od manifestu.
-
-Dla E15–E17 mierzyć pozycję tego samego charakterystycznego punktu grafiki i strefy po kilku cyklach zoom/pan (np. maksymalnie 1 CSS px błędu w wybranych punktach po uwzględnieniu zaokrągleń). W testach wielokątów kliknąć również narożniki prostokątnej obwiedni leżące poza faktyczną strefą. Dla E20 Playwright ma rejestrować próby requestów, nie tylko blokować je bez asercji. W przypadku ręcznie podmienionego pliku nie polegać na Pythonie.
+Dla C1 (dodatek C) osobny test z opóźnionymi ustawieniami, dodany razem z tamtą poprawką.
 
 ### 14.4. Podglądy i regresja wizualna
 
-Wygenerować zrzuty 4 motywów dla przykładowej hybrydy w normalnym trybie i `--na-start`, pełny kadr i powiększenie fragmentu. W podglądzie diagnostycznym (jeśli powstanie) zweryfikować rzeczywiste obrysy. W pełnym e2e zapisać zrzuty widoku Gracza, Admina, podglądu Gracza, fokusu i wyboru na desktopie, telefonie i tablecie.
-
-Dla syntetycznego PNG testować próbki pikseli wewnątrz jawnego tła z dala od dekoracji (tolerancja na zarządzanie kolorem i skalowanie). Obraz nie powinien zmieniać barwy pomiędzy motywami. Porównanie całych screenshotów w różnych przeglądarkach może być kruche ze względu na czcionki i antyaliasing; stosować tolerancję, testy geometrii i punktowe asercje zamiast wyłącznie porównywania bajtów PNG. Ręcznie obejrzeć zrzuty istniejących map po regeneracji, zwłaszcza w oryginalnym motywie.
+Zrzuty czterech motywów „Wioski”: zwykły, `--na-start` i `--strefy`. Zrzuty z e2e: Gracz, Admin, podgląd Gracza, wybrane miejsce, telefon i tablet. Obejrzeć je ręcznie. Porównywać punkty obrazu i położenia, a nie całe zrzuty bajt po bajcie — czcionki i wygładzanie różnią się między systemami.
 
 ### 14.5. Reguły bazy i CI
 
-Jeżeli nie zmieniono pól/zapisów, nie jest potrzebna zmiana firestore.rules ani ich publikacja w konsoli. Mimo to zalecane jest uruchomienie lokalnego testu reguł jako regresji; wymagane zgodnie z AGENTS.md w razie jakiejkolwiek zmiany zapisów lub reguł. Nowe testy generatora i jednostkowe muszą być objęte dotychczasowym workflow lub jawnie dodanym krokiem, aby nie zostały przypadkowo pominięte. E2e uruchomić lokalnie na udawanym Firebase; nie deklarować, że jest wykonywane przez CI, jeżeli konfiguracja workflow tego nie robi.
+Pola zapisywane w bazie się nie zmieniają, więc reguł nie trzeba zmieniać ani wklejać w konsoli. Test reguł jest wymagany tylko przy ich zmianie. Nowe testy Pythona i jednostkowe uruchamia obecny workflow „Testy”. Testów e2e workflow nie uruchamia — trzeba je wykonać przed wypchnięciem.
 
 ## 15. Testy manualne, wydajność i środowiska
 
 ### 15.1. Przeglądarki i urządzenia
 
-Minimalna macierz: aktualne Chromium/Chrome lub Edge na komputerze, Firefox, Safari/WebKit; fizyczny telefon z Androidem, iPhone i tablet, jeśli dostępne. Emulacja Playwright pomaga, ale nie zastępuje testu rzeczywistego urządzenia, dekodera i pamięci. Sprawdzić pion/poziom, gesty jedno- i wielodotykowe, gęstość pikseli, małe strefy, różne kontrasty, przeskok między zakładkami, powrót z indeksu i wielokrotne odkrywanie. W razie braku urządzenia zaznaczyć dokładnie, którego testu nie wykonano.
+Chrome albo Edge, Firefox i Safari na komputerze; prawdziwy telefon i tablet, jeśli są dostępne. Emulacja nie zastępuje urządzenia. Każdego niewykonanego testu nie pomijać milczeniem, tylko wymienić.
 
 ### 15.2. Próbki i pomiary
 
-Utworzyć trzy rozmiary fikcyjnych obrazów: mały (ok. 1200 px, 10–20 stref), typowy (2400 × 1600, ok. 50 stref), graniczny zgodny z limitami (do 12 mln pikseli i kilka warstw do sumarycznego limitu). Dodatkowo przygotować próbkę z większą liczbą stref (np. 150) oraz kampanię z kilkoma zakładkami. Nie wprowadzać na tym etapie nowych limitów liczby stref bez pomiarów.
+Punkt odniesienia to tabela w dodatku A. Po wdrożeniu powtórzyć pomiar dla „Wioski”, obrazu przy granicy limitów i obecnej mapy „Kraina”.
 
-Rejestrować: rozmiar SVG i transfer, czas od wyboru zakładki do widocznego poprawnego obrazu i aktywnych stref, czas parsowania/walidacji/dekodowania, opóźnienie kliknięcia, płynność pinch/pan (liczba długich klatek), pamięć procesu i zachowanie po wielokrotnym przełączaniu map. Mierzyć zimne i ciepłe ładowanie; zapisać urządzenie, przeglądarkę, warunki sieci i rozmiar. Przed zmianami zmierzyć porównywalną zwykłą mapę wektorową; po zmianach sprawdzić regresję.
+| Co | Cel |
+|---|---|
+| Otwarcie typowej mapy na telefonie, po pobraniu | do 2–3 s |
+| Reakcja na kliknięcie | poniżej 100 ms |
+| Przesuwanie na sprawnym urządzeniu | blisko 60 klatek na sekundę |
+| Obecne mapy wektorowe | mediana czasu nie gorsza niż o 15% |
+| Wielokrotne przełączanie map | pamięć nie rośnie bez końca |
 
-Proponowane cele orientacyjne do potwierdzenia pomiarami: typowa mapa na przeciętnym telefonie w sieci lokalnej gotowa do interakcji w ciągu ok. 2–3 s po pobraniu; odpowiedź kliknięcia bez zauważalnej zwłoki (cel poniżej 100 ms dla samej reakcji UI, bez czekania na sieć); płynne przesuwanie, docelowo w pobliżu 60 kl./s na sprawnych urządzeniach; brak trwałego wzrostu pamięci po wielokrotnym zamykaniu i otwieraniu mapy. Proponowana kontrola regresji zwykłych map: powtarzalny wzrost mediany czasu renderowania o ponad 15% w tych samych warunkach wymaga wyjaśnienia. To nie są gwarancje na każdym urządzeniu ani wyniki wykonanych testów. Jeśli limity nie zapewniają płynności, obniżyć je lub rozważyć wariant B w osobnym zadaniu.
-
-Sprawdzić, czy mapa.js/kampania.js przechowują wiele nieaktywnych SVG w pamięci. Jeśli tak i pomiary pokażą problem, rozważyć zwalnianie nieużywanych ciężkich map z zachowaniem oczekiwanej pozycji i stanu. Nie implementować cache/LRU bez potrzeby. Zachować renderowanie najwyżej raz na klatkę i nie przeliczać stref w każdej klatce ruchu.
+Aplikacja trzyma otwarte wcześniej mapy w pamięci. Przy kilku mapach z dużymi obrazami może to mieć znaczenie na starszym telefonie. Zwalnianie nieużywanych map dodać tylko wtedy, gdy pomiar pokaże problem.
 
 ### 15.3. Ręczny scenariusz akceptacyjny
 
-MG przygotowuje fikcyjny skan w Inkscape, co najmniej trzy strefy różnych kształtów, jedną ukrytą i jedną dodatkową grafikę do odkrycia. Uruchamia generator i podgląd. Na dwóch kartach testowych włącza Gracza i Admina, na trzeciej Edytora. Gracz klika karczmę po przybliżeniu; Edytor dopisuje notatkę; Admin odkrywa strefę i fragment grafiki; Gracz widzi zmianę na żywo. Admin ponownie zasłania miejsce. Testują indeks, telefon, powrót do zwykłej mapy i odświeżenie. Na końcu porównują tło z oryginalnym obrazem oraz sprawdzają, że nie ma niepożądanych wskazówek ani plików MG.
+1. Przygotować wymyślony obrazek i trzy obrysy sposobem z rozdz. 12.2 a. Jedno miejsce do odkrycia, jeden osobny obrazek budynku.
+2. Uruchomić skrypt i podgląd `--strefy`, poprawić strefy.
+3. W trzech przeglądarkach zalogować konta testowe: Admin, Edytor, Gracz (serwer lokalny, udawany Firebase).
+4. Gracz przybliża mapę i klika karczmę. Edytor dopisuje notatkę. Admin odkrywa miejsce i budynek, potem je zasłania. Gracz widzi każdą zmianę na żywo.
+5. Admin zmienia kolor mapy na zielony i z powrotem.
+6. Powtórzyć krok 4 na telefonie.
+7. Porównać mapę z oryginalnym obrazkiem i sprawdzić, że nie ma na niej nic niepożądanego.
 
-Najpierw używać lokalnego serwera i testowego Firebase. Ewentualny końcowy test na prawdziwej stronie użytkownik przeprowadza świadomie na kampanii testowej po zatwierdzeniu publikacji; nie zmieniać realnych danych na potrzeby testu bez wyraźnej zgody.
+Test na prawdziwej stronie przeprowadza użytkownik na kampanii testowej.
 
 ## 16. Kolejność wdrażania i polecenia weryfikacji
 
-1. **Decyzje:** zatwierdzić wariant A, kontrakt stref, formaty, limity, widoczność i zakres odkrywania.
-2. **Test bazowy:** uruchomić obecne testy, odnotować stan przed zmianami, przygotować fikcyjne fixtures i wzorcowe obrazy.
-3. **Generator:** walidacja obrazów i stref, wyłączenie przemalowania, raporty i testy negatywne. Doprowadzić do poprawnego deterministycznego SVG, bez zmiany bazy.
-4. **Renderer:** wąski wyjątek bezpieczeństwa, poprawne ładowanie i obsługa błędu, przezroczyste strefy, dekoracje i dostępność. Testy pojedynczych kliknięć i geometrii.
-5. **Integracja:** widoczność, odkrywanie, indeks, notatki, stan podczas asynchronicznego wczytania, motywy i urządzenia.
-6. **Przykład Wzoru i narzędzia:** przygotować przykładową mapę, podgląd i testy. Rozszerzyć dokumentację w tej samej zmianie co kod.
-7. **Regresja wszystkich kampanii:** uruchomić generator dla każdej kampanii z rejestru zgodnie z AGENTS.md; przejrzeć różnice, nie modyfikować niepotrzebnie źródeł i nie zmieniać identyfikatorów. Obejrzeć zrzuty.
-8. **Akceptacja:** test manualny, pomiary, kontrola bezpieczeństwa i aktualności dokumentacji. Wypchnąć zmiany dopiero zgodnie z poleceniem użytkownika. Nie publikować reguł bazy samodzielnie.
-9. **Po wdrożeniu:** oznaczyć niniejszą analizę notą „Wdrożone”, wskazać commit, zakres i niewykonane testy. Jeżeli część decyzji odłożono, wymienić je jawnie.
+Każdy krok kończy się przechodzącymi testami, więc można przerwać po dowolnym z nich.
 
-Przykładowe polecenia (z katalogu głównego repozytorium, do wykonania dopiero w zadaniu wdrożeniowym):
+| Krok | Zakres | Gotowe, gdy |
+|---|---|---|
+| 0 | Odpowiedzi z rozdz. 18 i polecenie wdrożenia | użytkownik odpowiedział |
+| 1 | Poprawka C1 (osobne zadanie) ze zgłoszeniem i testem | ukryte miejsce nie miga przy wolnej sieci |
+| 2 | Skrypt map: obrazy i strefy, testy P01–P24 | obecne mapy bez różnic, testy przechodzą |
+| 3 | Narzędzie do zdjęć, podgląd `--strefy` i błąd uszkodzonego obrazu | zdjęcie z GPS wychodzi czyste |
+| 4 | Aplikacja: wczytanie, strefy, style, ponowienie po błędzie | działają E01–E07, E15–E17, E19–E20 |
+| 5 | Odkrywanie i kolory | działają E08–E14, E18 |
+| 6 | Mapa „Wioska” w kampanii Wzór, dostosowanie obecnych testów | cały zestaw e2e przechodzi |
+| 7 | Specyfikacja i dokumentacja (rozdz. 13) | żadne miejsce w dokumentacji nie zabrania już obrazów |
+| 8 | Test użytkownika na telefonie i tablecie | decyzja 2a albo 2b potwierdzona |
+| 9 | Pierwsza prawdziwa mapa (osobne polecenie), nota „Wdrożone” w tej analizie | użytkownik zaakceptował podgląd |
+
+Specyfikację zmienia się w tym samym wypchnięciu co kod map (wymaga tego AGENTS.md), więc kroki 2–7 trafiają na `main` razem.
+
+Polecenia (z katalogu głównego repozytorium, dopiero w zadaniu wdrożeniowym):
 
 ~~~bash
 node testy/jednostkowe.mjs
 python3 -m unittest discover -s testy -p "test_*.py" -v
 python3 narzedzia/przygotuj_mape.py kampanie/Template --sprawdz
 node testy/e2e/uruchom.cjs
-~~~
-
-Podgląd nowej przykładowej mapy po jej utworzeniu (nazwa pliku jest proponowana):
-
-~~~bash
 node narzedzia/podglad_mapy.cjs kampanie/Template/mapa_wioska.svg
 node narzedzia/podglad_mapy.cjs kampanie/Template/mapa_wioska.svg --na-start
+node narzedzia/podglad_mapy.cjs kampanie/Template/mapa_wioska.svg --strefy
 ~~~
 
-Jeśli zmieniono zapis do bazy/reguły, obowiązkowo lokalny emulator:
-
-~~~bash
-cd testy/reguly
-npm install
-npm test
-~~~
-
-Zależności testowe według aktualnego testy/README.md, nie dodawać ich do kodu runtime. Jeżeli nowy plik testowy nie jest uruchamiany przez istniejące polecenia, jawnie zmienić workflow/instrukcję testów. W razie testu niewykonanego podać przyczynę, sposób testu ręcznego i jego ryzyko.
+Opcja `--strefy` i mapa „Wioska” powstaną dopiero przy wdrożeniu.
 
 ## 17. Kryteria odbioru (Definition of Done)
 
-Wdrożenie nie jest zakończone tylko dlatego, że udało się wyświetlić obraz w SVG. Wszystkie obowiązkowe warunki:
-
-- [ ] MG może przygotować i opublikować mapę ze skanu oraz stref bez przerysowania ilustracji.
-- [ ] Obraz i strefy są w jednym układzie współrzędnych; działają przy zoomie, przesuwaniu, pinch, zmianie rozmiaru.
-- [ ] Strefy są przezroczyste, mają czytelne oznaczenia dostępności i kontrastowy fokus; obszar poza strefą nie otwiera karty.
-- [ ] Różne kształty i kilka stref jednego miejsca działają, a kolejność nakładania jest przewidywalna.
-- [ ] Działa zwykła karta, indeks, notatki, wyszukiwanie, mapa szczegółowa i role.
-- [ ] Admin może odkrywać i zasłaniać strefy oraz należącą do nich grafikę; Gracz i podgląd Gracza nie widzą nieudostępnionych wskazówek.
-- [ ] Jawne tło nie znika przy ukryciu strefy; ograniczenie jest opisane. Brak mignięcia warstw ujawnianych.
-- [ ] Obrazy pozostają w oryginalnych kolorach, dotychczasowe motywy wektorowe działają.
-- [ ] Nie odblokowano dowolnych adresów, aktywnych formatów ani niebezpiecznych zasobów; oba walidatory i testy negatywne przechodzą.
-- [ ] Usunięto materiał MG z wygenerowanego SVG; przeprowadzono ręczną kontrolę pikseli i metadanych przed publikacją.
-- [ ] Rozmiary i wydajność zostały zmierzone na reprezentatywnych próbkach; brak nieakceptowalnej regresji.
-- [ ] Błędne obrazy nie prowadzą do aktywnych stref na pustej mapie; komunikaty po polsku, bez danych obrazu i spoilerów.
-- [ ] Nie zmieniono schematu bazy ani ról; istniejące notatki i ustawienia nadal działają.
-- [ ] Wszystkie dotychczasowe testy i nowe obowiązkowe testy przechodzą, a niewykonane testy są jawnie wymienione.
-- [ ] Nowy przykład Wzoru, jego kopie, dokumentacja i changelog są spójne z kodem; AGENTS.md pozostaje niezmieniony.
+- [ ] MG może przygotować mapę ze zdjęcia lub skanu bez przerysowywania i bez znajomości kodu (rozdz. 12).
+- [ ] Obraz i strefy trzymają się razem przy przybliżaniu, przesuwaniu, szczypaniu i zmianie rozmiaru okna.
+- [ ] Mapa otwiera się w takim samym przybliżeniu jak obecne mapy.
+- [ ] Strefy są niewidoczne, a dostępne miejsca mają czytelne oznaczenia; kliknięcie poza strefą nic nie otwiera.
+- [ ] Działają różne kształty, kilka stref jednego miejsca i nakładające się miejsca.
+- [ ] Karta, indeks, notatki, wyszukiwanie, mapa szczegółowa i role działają jak na obecnych mapach.
+- [ ] Odkrywanie i zasłanianie stref oraz osobnych obrazków działa na żywo, bez mignięcia.
+- [ ] Domyślnie obraz ma oryginalne kolory; pozostałe kolory działają zgodnie z odpowiedzią na pytanie 2.
+- [ ] Skrypt odrzuca niedozwolone i uszkodzone obrazy; aplikacja nie wysyła żądań do obcych adresów.
+- [ ] W mapach dla graczy nie ma metadanych zdjęć ani materiału MG; człowiek obejrzał każdy obraz.
+- [ ] Uszkodzony obraz daje komunikat po polsku, a ponowne wejście na zakładkę próbuje jeszcze raz.
+- [ ] Obecne mapy po ponownym wygenerowaniu są identyczne; ich płynność się nie pogorszyła.
+- [ ] Baza, reguły i role bez zmian; dotychczasowe notatki i ustawienia działają.
+- [ ] Wszystkie stare i nowe testy przechodzą, a niewykonane są wymienione.
+- [ ] Specyfikacja, przykłady, README i dziennik zmian są zgodne z kodem; AGENTS.md bez zmian.
 
 ## 18. Decyzje do podjęcia (z proponowaną odpowiedzią)
 
-Poniższe pytania nie blokują sporządzenia analizy, ale wymagają akceptacji przed implementacją. Nie należy traktować domyślnych rekomendacji jako już udzielonej zgody.
+Możesz odpisać krótko: „**wszystko domyślnie**” albo podać tylko numery, które chcesz zmienić, np. „2b, 5 nie”. Na pytania 8–12 potrzebna jest Twoja odpowiedź, bo tylko Ty ją znasz. Propozycje nie są jeszcze udzieloną zgodą na wdrożenie.
 
-| Nr | Pytanie | Proponowana odpowiedź |
+### 18.1. Pytania o działanie
+
+**1. Jak chcesz wskazywać miejsca na obrazku?**
+Przykład: na kopii mapy rysujesz w telefonie kółko wokół karczmy z cyfrą 1 i piszesz „1 – Karczma”.
+* **a) obrysy z numerami na kopii, resztę robi agent AI — proponowane**
+* b) samodzielnie w programie Inkscape
+* c) agent sam szuka miejsc na obrazku, a Ty poprawiasz
+* d) osobna prosta strona do klikania obrysów — wygodna przy wielu mapach, ale to dodatkowe zadanie; można ją dodać później
+
+**2. Co ma się stać z obrazkiem, gdy admin wybierze kolor mapy zielony, bursztynowy albo czerwony?**
+Domyślnie mapa i tak pokazuje się w kolorach oryginału. Pytanie dotyczy tylko sytuacji, gdy admin to zmieni.
+* **a) cały obrazek zmienia się w „ekran” w tym kolorze — proponowane**, o ile nie spowolni Twojego tabletu
+* b) obrazek zawsze w oryginalnych kolorach; dla takich map wybór koloru znika
+
+**3. Jak oznaczać miejsca, które można kliknąć?**
+* **a) małe narożniki stale, a pełny obrys po najechaniu albo wybraniu — proponowane** (tak wyglądają obecne mapy)
+* b) pełny obrys cały czas — czytelniej, ale zmienia wygląd rysunku
+* c) nic, dopóki gracz nie najedzie — na telefonie trzeba by zgadywać
+
+**4. Odkrywasz miejsce, które jest już narysowane na obrazku (np. studnię, o której karcie gracze jeszcze nie wiedzieli). Czy od razu ma być klikalne?**
+Sam obrazek się nie zmieni, bo studnia była na nim od początku.
+* **a) tak, od razu klikalne, a jego obrys przez kilka sekund świeci — proponowane.** Uwaga: gdy miejsce ponownie zasłonisz, a potem znów odkryjesz, trzeba zaznaczyć także ◈ — tak działa to już dziś
+* b) nie, najpierw tylko widoczne; klikalność włączasz osobno
+
+**5. Czy dodać przykładową mapę „Wioska” do kampanii „Wzór”?**
+Byłaby czwartą zakładką, z wymyśloną ilustracją. Służyłaby jako wzór do kopiowania i do testów.
+* **Tak — proponowane.** Bez niej nowa funkcja nie miałaby stałego testu.
+
+**6. Czy dodać małe narzędzie, które czyści zdjęcia (usuwa położenie GPS, zmniejsza, prostuje obrót)?**
+Używałby go głównie agent AI, gdy przekażesz mu zdjęcie.
+* **Tak — proponowane.**
+
+**7. Czy najpierw naprawić znalezioną przy okazji usterkę obecnej aplikacji?**
+Przy wolnym łączu gracz może przez chwilę zobaczyć miejsce albo zakładkę, które admin ukrył (szczegóły: dodatek C). Nie ma to związku z obrazkami.
+* **Tak, jako osobne, wcześniejsze małe zadanie — proponowane.**
+
+### 18.2. Pytania o pierwszą mapę
+
+**8. Czy masz już obrazek pierwszej mapy?** Skan czy zdjęcie? JPG, PNG czy inny format?
+*Bez odpowiedzi:* wdrożenie obejmie tylko przykładową „Wioskę”, a prawdziwą mapę dodamy później.
+
+**9. W której kampanii ma się znaleźć** — w istniejącej (której) czy w nowej? Czy zastępuje obecną mapę, czy jest dodatkową zakładką?
+*Bez odpowiedzi:* dodatkowa zakładka; żadnej obecnej mapy nie zastępujemy.
+
+**10. Ile mniej więcej miejsc ma być klikalnych i czy któreś mają być do odkrycia później?** Wystarczą liczby, bez opisywania tajemnic.
+*Bez odpowiedzi:* wszystkie wskazane miejsca widoczne i klikalne od początku.
+
+**11. Czy na obrazku są rzeczy, których gracze nie powinni widzieć, i czy wolno go opublikować?** Wystarczy „tak” albo „nie”. Repozytorium jest publiczne, więc obrazek będzie mógł pobrać każdy.
+*Bez odpowiedzi:* obrazek nie trafi do repozytorium.
+
+**12. Na jakim telefonie lub tablecie możesz sprawdzić mapę po wdrożeniu?** Agent nie ma prawdziwych urządzeń. Od tego testu zależy, czy zostaje odpowiedź 2a.
+*Bez odpowiedzi:* kolorowe wersje obrazka pozostaną oznaczone jako niesprawdzone na urządzeniu.
+
+### 18.3. Ustalenia techniczne (nie wymagają odpowiedzi)
+
+Obowiązują, jeśli użytkownik nie zdecyduje inaczej. Zawierają też decyzje z pierwszej wersji analizy.
+
+| Nr | Sprawa | Ustalenie |
 |---|---|---|
-| 1 | Osadzenie czy osobne pliki obrazów? | Osadzenie w SVG (Base64); później rozważyć osobne pliki, jeśli pomiary wykażą potrzebę. |
-| 2 | Jakie formaty? | PNG i JPEG statyczne; WebP dopiero po weryfikacji walidacji i zgodności. |
-| 3 | Jak tworzyć strefy? | Inkscape i data-strefa na kształtach w data-element. Nie budować edytora w aplikacji. |
-| 4 | Czy strefy mają być całkowicie niewidoczne? | Wypełnienie niewidoczne, dyskretne narożniki miejsc dostępnych; mocniejszy obrys po wyborze. |
-| 5 | Czy można kliknąć także podpis? | Tak, można dodać kolejną strefę tego samego miejsca, bez nowego id. |
-| 6 | Czy odkrywanie ma fizycznie zasłaniać fragment skanu? | Wspólne tło pozostaje jawne. Faktycznie ujawniana grafika jest osobnym fragmentem. Nie wdrażać odwróconych masek/fog of war. |
-| 7 | Czy zmieniać kolory obrazu na Data-Slate? | Nie, obraz zawsze zachowuje oryginalne kolory; motyw dotyczy wektorów i interfejsu. |
-| 8 | Czy wspierać wiele paneli jednego ogromnego rastra i dowolne kadrowanie? | Nie w pierwszej wersji; samodzielny rysunek na mapę, pełny kadr. Dotychczasowe mapy wektorowe bez zmian. |
-| 9 | Czy dopuszczać transformacje stref? | Początkowo normalizować do układu mapy lub odrzucać nieobsługiwane, zamiast generować błędną geometrię. |
-| 10 | Jakie limity? | Przyjąć wartości z sekcji 11.3 jako punkt wyjścia, potwierdzić pomiarami i dopiero wtedy utrwalić w specyfikacji. |
-| 11 | Gdzie pokazać wzorcową mapę? | Nowa fikcyjna zakładka Wioska w kampanii Wzór, bez zmiany istniejącej kampanii fabularnej. |
-| 12 | Czy tworzyć narzędzie do łatwego oznaczania stref? | Instrukcja Inkscape i ewentualnie diagnostyczny podgląd wystarczą. Osobny edytor lub konwerter jako przyszła decyzja. |
-| 13 | Czy zmieniać Firestore lub logowanie? | Nie. |
-| 14 | Czy mapy mają gwarantować poufność sekretów w publicznym repo? | Nie; obowiązuje obecne rozróżnienie między materiałem MG a odkrywaniem w aplikacji. Prawdziwa poufność wymaga odrębnego rozwiązania. |
+| T1 | Gdzie jest obraz | Osobny plik obok rysunku źródłowego; w mapie dla graczy zawsze osadzony. |
+| T2 | Formaty | PNG i JPEG, nieruchome. Bez WebP, GIF, SVG. |
+| T3 | Podpis klikalny razem z budynkiem | Tak, jako druga strefa tego samego miejsca. |
+| T4 | Zasłanianie fragmentu wspólnego obrazka | Nie. Bez masek i „mgły wojny”; grafika do odkrycia to osobny obrazek. |
+| T5 | Kilka map z jednego wielkiego obrazka | Nie w pierwszej wersji. Jeden rysunek na zakładkę. |
+| T6 | Przesunięcia i skalowanie warstw | Obsługiwane (zmiana względem pierwszej wersji analizy). |
+| T7 | Limity | Wartości z rozdz. 11.3. |
+| T8 | Kontrola obrazów w aplikacji | Prosta: dozwolony adres, limit, udane odczytanie. Pełna kontrola w skrypcie. |
+| T9 | Edytor map w aplikacji | Nie. |
+| T10 | Baza danych, reguły, logowanie | Bez zmian. |
+| T11 | Poufność plików w publicznym repozytorium | Nie jest zapewniana; zasady jak dotychczas. |
 
 ## 19. Nakład pracy, niepewności i rekomendacja końcowa
 
-Jest to umiarkowane rozszerzenie istniejącego pipeline map, nie przebudowa całego projektu. Największy nakład to poprawne i bezpieczne dopuszczenie obrazów, testy przeglądarek oraz regresja interakcji; sam mechanizm przypisania obszaru do miejsca już istnieje. Wariant B wymaga dodatkowego zarządzania ścieżkami i wersjonowaniem zasobów; wariant C ma największe ryzyko regresji gestów. Nie podawać dokładnego terminu realizacji bez pomiaru i oceny kodu po rozpoczęciu implementacji.
+**Nakład.** To średnie rozszerzenie istniejącego mechanizmu, nie przebudowa. Kod próbnej wersji to ok. 340 wierszy i działa. Większą częścią pracy będą testy, przykładowa mapa „Wioska”, specyfikacja i dokumentacja.
 
-Niepewności do zamknięcia prototypem: rzeczywisty sposób eksportu osadzonych PNG/JPEG przez używaną wersję Inkscape (w tym xlink i zawijanie Base64), zakres bezpiecznej walidacji nagłówków bez dodatkowych bibliotek, niezawodność wykrywania błędów dekodera SVG image w trzech silnikach przeglądarek, koszt pamięci na fizycznych telefonach i dokładna geometria narożników po transformacjach. Nie uznawać za potwierdzone, dopóki testy nie przejdą. Aktualna analiza nie jest audytem całego bezpieczeństwa aplikacji.
+| Część | Wielkość | Ryzyko |
+|---|---|---|
+| Poprawka z dodatku C | mała | małe |
+| Skrypt map (obrazy, strefy) | średnia, w większości sprawdzona | małe |
+| Aplikacja (wczytanie, strefy, style, filtr) | mała, w większości sprawdzona | średnie — filtr na tablecie |
+| Podgląd `--strefy` i narzędzie do zdjęć | mała | małe |
+| Przykład „Wioska”, testy, dokumentacja | największa | małe |
+| Strona do zaznaczania stref (tylko przy odpowiedzi 1d) | średnia, osobne zadanie | średnie |
 
-**Rekomendowany efekt końcowy:** użytkownik może w jednej kampanii mieszać dotychczasowe mapy wektorowe i zeskanowane ilustracje z klikalnymi obszarami. Nie zmienia sposobu używania NotatkiRPG przez graczy. Nie potrzebuje nowej bazy, osobnego systemu notatek ani automatycznego rozpoznawania obrazu. Jednocześnie nowy format ma jednoznaczne reguły, ograniczenia, przykłady, testy i zachowane mechanizmy bezpieczeństwa.
+**Pytania z pierwszej wersji, które próby zamknęły:** sposób zapisu obrazów przez Inkscape, sprawdzanie JPEG bez dodatkowych bibliotek, wykrywanie uszkodzonych obrazów w trzech silnikach, narożniki przy przesuniętych warstwach.
 
-**Status końcowy niniejszej analizy:** niewdrożone. Zgoda dotyczyła tylko zapisu tego dokumentu na main. Żadna rekomendacja z powyższych sekcji nie upoważnia do dalszych zmian w repozytorium.
+**Czego nie sprawdzono:**
+
+| Niepewność | Jak sprawdzić |
+|---|---|
+| Prawdziwy telefon i tablet (gesty, płynność, pamięć), zwłaszcza filtr kolorów | Po wdrożeniu otworzyć „Wioskę” na urządzeniu, przybliżać i przesuwać przez minutę w kolorach oryginału i w zielonym. Jeśli zielony wyraźnie się zacina — wariant 2b. |
+| Szczypanie dwoma palcami na mapie z obrazem | Test e2e E16 i ręcznie na urządzeniu. Kod gestów się nie zmienia. |
+| Dokładność stref nakładanych przez agenta AI | Pierwsza mapa: porównać podgląd `--strefy` z obrazkiem, policzyć poprawki. |
+| Nowsze wersje Inkscape | Zapisać próbny rysunek i uruchomić skrypt z `--sprawdz`. |
+| Prawdziwy skan użytkownika, pliki HEIC | Przepuścić przez narzędzie z rozdz. 10.7 (HEIC najpierw zapisać jako JPG). |
+| Prawdziwa baza | Po publikacji: na kampanii testowej odkryć i zasłonić miejsce, patrząc z drugiego urządzenia jako gracz. |
+
+Dokument nie jest audytem bezpieczeństwa całej aplikacji.
+
+**Rekomendacja końcowa:** wdrożyć wariant A w kolejności z rozdz. 16, zaczynając od poprawki z dodatku C. Użytkownik będzie mógł w jednej kampanii mieszać obecne mapy i zeskanowane ilustracje z klikalnymi miejscami, a dla graczy sposób korzystania się nie zmieni.
+
+**Status końcowy:** niewdrożone. Do rozpoczęcia prac potrzebne są odpowiedzi z rozdz. 18 i osobne polecenie wdrożenia.
+
+## Dodatek A. Wyniki prób (2026-12-22)
+
+Wszystkie próby wykonano na kopii poza repozytorium, na wymyślonych rysunkach i zdjęciach.
+
+| Co sprawdzono | Wynik |
+|---|---|
+| Obecne testy na obecnym kodzie | jednostkowe 29/29, skrypt map 18/18, e2e 89/89 |
+| Te same testy na próbnej wersji | 29/29, 18/18, 89/89 |
+| Ponowne wygenerowanie map Wzór i Iliac próbnym skryptem | żadnej różnicy w plikach |
+| Mapa z obrazem w **obecnej** aplikacji i skrypcie | skrypt kończy się bez ostrzeżenia, w aplikacji puste tło i kolorowe pola stref |
+| Skrypt: obrazy i strefy, 29 przypadków | wszystkie zgodne z oczekiwaniem; dwie luki w strefach znalezione osobno (współrzędna „nan”, wielokąt-kreska) — rozdz. 7.3 |
+| Kolejność kontroli MG i czyszczenia stref | przy złej kolejności czerwona linia przerywana przechodziła; po zmianie zatrzymuje skrypt, pozostałe wyniki bez zmian |
+| Aplikacja: klikanie, 13 kroków (prostokąt, dwie strefy, koło, róg poza kołem, miejsce zasłonięte, tło, przeciąganie od strefy, uszkodzony obraz, obcy adres) | wszystkie poprawne, bez błędów w konsoli |
+| Odkrywanie na żywo z osobnym obrazkiem budynku, 6 kroków | wszystkie poprawne; kliknięcie w przezroczysty róg przechodzi do miejsca pod spodem |
+| Próbny `mapa.js` w Firefox 162 i WebKitGTK 2.52 | trafienia, środki, wybór i komunikat o uszkodzonym obrazie takie same jak w Chromium |
+| Filtr kolorów | działa w Chromium, Firefox i WebKitGTK |
+| Uszkodzone obrazy w przeglądarkach | ucięty JPEG i śmieci: błąd; **ucięty PNG: brak błędu** — wykrywa go tylko skrypt (suma kontrolna) |
+| Które wypełnienia są klikalne | `transparent`, `fill-opacity:0`, `opacity:0` — tak; `fill="none"` — nie |
+| Inkscape 1.2.2 | zapisuje `xlink:href`, dane łamane co 76 znaków, warstwę z `transform`, dokument w mm; „Obiekt w ścieżkę” gubi `data-strefa` |
+| Rozmiar | osadzenie: +33% na dysku; po kompresji 92–101% obrazu; GitHub Pages wysyła SVG z kompresją gzip |
+| Podgląd uszkodzonej mapy | dzisiejszy `podglad_mapy.cjs` zapisuje pusty obrazek i kończy kodem 0 |
+| Narzędzie do zdjęć | 4200 × 2800 px z obrotem i GPS → 1867 × 2800 px, 294 KB, bez GPS i EXIF |
+
+Płynność i pamięć (Chromium bez okna, procesor spowolniony czterokrotnie; mediana czasu klatki, 17 ms = 60 klatek na sekundę):
+
+| Mapa | Przesuwanie / przybliżanie | Otwarcie | Pamięć |
+|---|---|---|---|
+| obecna wektorowa „Kraina” | 17 / 33 ms | 630 ms | 196 MB |
+| skan 2400 × 1600 JPG | 17 / 17 ms | 338 ms | 169 MB |
+| skan 2400 × 1600 JPG z filtrem | 17 / 17–18 ms | 348 ms | 180 MB |
+| skan 4200 × 2800 JPG | 17 / 17 ms | 457 ms | 228 MB |
+| skan 4200 × 2800 PNG | 17 / 17 ms | 1822 ms | 261 MB |
+
+Skan jest więc lżejszy niż rozbudowana mapa wektorowa. Pomiar nie zastępuje testu na telefonie. WebKitGTK to ten sam silnik co w Safari, ale nie iPhone.
+
+## Dodatek B. Sprawdzone fragmenty kodu
+
+Kod próbnej wersji, do wykorzystania przy wdrożeniu. Działał w próbach z dodatku A. Nie jest częścią aplikacji.
+
+### B.1. `przygotuj_mape.py` — czyszczenie obrazów
+
+Wymaga `import base64, binascii, struct, zlib`. Funkcje zwracają `(dane, szerokość, wysokość)` albo zgłaszają `ValueError` z powodem.
+
+~~~python
+LIMITY_OBRAZOW = {"bok": 4096, "piksele": 12_000_000, "bajty": 5 * 2**20, "suma_bajtow": 8 * 2**20, "suma_pikseli": 20_000_000, "liczba": 32}
+PLIK_OBRAZU = re.compile(r"[A-Za-z0-9_-]+\.(?:png|jpg|jpeg)", re.IGNORECASE)
+DANE_OBRAZU = re.compile(r"data:image/(png|jpeg|jpg);base64,", re.IGNORECASE)
+PNG_ZOSTAJE = {b"IHDR", b"PLTE", b"tRNS", b"IDAT", b"IEND", b"gAMA", b"cHRM", b"sRGB", b"iCCP"}
+
+
+def czysc_png(d: bytes):
+    """Sprawdza budowę PNG i zwraca (dane bez metadanych i bez „ogona” po IEND, szerokość, wysokość)."""
+    if d[:8] != b"\x89PNG\r\n\x1a\n":
+        raise ValueError("to nie jest plik PNG")
+    poz, wynik, wymiary, sa_piksele = 8, [d[:8]], None, False
+    while poz + 12 <= len(d):
+        dl, typ = struct.unpack(">I4s", d[poz : poz + 8])
+        koniec = poz + 12 + dl
+        if koniec > len(d) or zlib.crc32(d[poz + 4 : koniec - 4]) != struct.unpack(">I", d[koniec - 4 : koniec])[0]:
+            raise ValueError("plik jest uszkodzony albo ucięty")
+        if wymiary is None and typ != b"IHDR":
+            raise ValueError("plik jest uszkodzony (brak nagłówka)")
+        if typ == b"IHDR":
+            wymiary = struct.unpack(">II", d[poz + 8 : poz + 16])
+        if typ in (b"acTL", b"fcTL", b"fdAT"):
+            raise ValueError("obraz jest animowany")
+        sa_piksele = sa_piksele or typ == b"IDAT"
+        if typ in PNG_ZOSTAJE:
+            wynik.append(d[poz:koniec])
+        if typ == b"IEND" and sa_piksele:
+            return b"".join(wynik), *wymiary
+        poz = koniec
+    raise ValueError("plik jest uszkodzony albo ucięty")
+
+
+def obrot_exif(seg: bytes) -> int:
+    """Pole „orientacja” z EXIF (1 = bez obrotu)."""
+    if seg[:6] != b"Exif\0\0" or len(seg) < 14:
+        return 1
+    t = seg[6:]
+    k = "<" if t[:2] == b"II" else ">"
+    try:
+        ifd = struct.unpack(k + "I", t[4:8])[0]
+        for i in range(struct.unpack(k + "H", t[ifd : ifd + 2])[0]):
+            wpis = t[ifd + 2 + 12 * i : ifd + 14 + 12 * i]
+            if struct.unpack(k + "H", wpis[:2])[0] == 0x0112:
+                return struct.unpack(k + "H", wpis[8:10])[0]
+    except struct.error:
+        pass
+    return 1
+
+
+def czysc_jpeg(d: bytes):
+    """Jak czysc_png: usuwa EXIF (także położenie GPS), XMP, IPTC, komentarze i dane po końcu obrazu."""
+    if d[:2] != b"\xff\xd8":
+        raise ValueError("to nie jest plik JPEG")
+    poz, wynik, wymiary = 2, [d[:2]], None
+    while poz + 2 <= len(d):
+        if d[poz] != 0xFF:
+            raise ValueError("plik jest uszkodzony")
+        z = d[poz + 1]
+        if z == 0xFF:
+            poz += 1
+            continue
+        if z == 0xD9:
+            break
+        dl = struct.unpack(">H", d[poz + 2 : poz + 4])[0]
+        koniec = poz + 2 + dl
+        if dl < 2 or koniec > len(d):
+            raise ValueError("plik jest uszkodzony albo ucięty")
+        seg = d[poz + 4 : koniec]
+        if z in (0xC0, 0xC1, 0xC2):
+            wys, szer, skladowe = struct.unpack(">HHB", seg[1:6])
+            if skladowe not in (1, 3):
+                raise ValueError("obraz ma kolory do druku (CMYK) — zapisz go jako zwykły RGB")
+            wymiary = (szer, wys)
+        elif 0xC3 <= z <= 0xCF and z not in (0xC4, 0xC8, 0xCC):
+            raise ValueError("nieobsługiwana odmiana JPEG — zapisz obraz ponownie w zwykłym programie")
+        if z == 0xE1 and obrot_exif(seg) not in (0, 1):
+            raise ValueError("zdjęcie jest obrócone tylko „na papierze” (znacznik aparatu) — zapisz je ponownie po obróceniu")
+        zostaje = not (0xE0 <= z <= 0xEF or z == 0xFE) or z in (0xE0, 0xEE) or (z == 0xE2 and seg[:12] == b"ICC_PROFILE\0")
+        if zostaje:
+            wynik.append(d[poz:koniec])
+        poz = koniec
+        if z == 0xDA:  # dane pikseli — do następnego prawdziwego znacznika
+            start = poz
+            while True:
+                poz = d.find(b"\xff", poz)
+                if poz < 0 or poz + 1 >= len(d):
+                    raise ValueError("plik jest uszkodzony albo ucięty")
+                if d[poz + 1] == 0 or 0xD0 <= d[poz + 1] <= 0xD7:
+                    poz += 2
+                    continue
+                break
+            wynik.append(d[start:poz])
+    else:
+        raise ValueError("plik jest uszkodzony albo ucięty")
+    if wymiary is None or 0 in wymiary:
+        raise ValueError("plik jest uszkodzony (brak wymiarów)")
+    return b"".join(wynik) + b"\xff\xd9", *wymiary
+~~~
+
+Wywołanie: funkcję wybierać po początku pliku (`dane[:4] == b"\x89PNG"`), nie po rozszerzeniu ani deklarowanym typie. Łapać także `struct.error`. Dane osadzone odczytywać przez `base64.b64decode("".join(adres.split()), validate=True)` po odcięciu przedrostka.
+
+### B.2. `mapa.js` — obrazy
+
+~~~js
+const OBRAZ_OSADZONY = /^data:image\/(png|jpeg);base64,[A-Za-z0-9+/]/;
+const MAX_ADRES_OBRAZU = 7 * 2 ** 20;
+const MAX_PIKSELI = 12e6;
+const CZAS_OBRAZU = 20000;
+const ATRYBUTY_KSZTALTU = ["x", "y", "width", "height", "rx", "ry", "cx", "cy", "r", "points", "d"];
+
+// w oczysc(), przed warunkiem usuwającym href — jedyny wyjątek:
+//   else if (nazwa === "href" && n.localName === "image" && n.namespaceURI === NS && OBRAZ_OSADZONY.test(a.value)) continue;
+// w wczytaj(), po oczysc(korzen):
+//   await sprawdzObrazy(korzen);
+// w wczytaj(), tuż przed this.kontener.append(svg):
+//   if (stany) this.ustawStany(typeof stany === "function" ? stany() : stany);
+
+/** Obrazy mapy hybrydowej: każdy musi być osadzony i dać się odczytać — inaczej mapa się nie otwiera. */
+async function sprawdzObrazy(korzen) {
+  await Promise.all(
+    [...korzen.querySelectorAll("image")].map(async (n) => {
+      const adres = n.getAttribute("href") || "";
+      if (!OBRAZ_OSADZONY.test(adres) || adres.length > MAX_ADRES_OBRAZU) throw new Error("mapa zawiera niedozwolony obraz.");
+      const obraz = new Image();
+      obraz.src = adres;
+      let zegar;
+      try {
+        await Promise.race([obraz.decode(), new Promise((_, nie) => (zegar = setTimeout(nie, CZAS_OBRAZU)))]);
+      } catch {
+        throw new Error("nie da się odczytać obrazu mapy.");
+      } finally {
+        clearTimeout(zegar);
+      }
+      if (obraz.naturalWidth * obraz.naturalHeight > MAX_PIKSELI) throw new Error("obraz mapy jest za duży.");
+      n.setAttribute("decoding", "sync");
+    })
+  );
+}
+
+/** Macierz: układ elementu „z” → układ elementu „do” (działa także z transform warstw). */
+function wzgledem(cel, z) {
+  return cel.getScreenCTM().inverse().multiply(z.getScreenCTM());
+}
+
+function prostokatPoPrzeksztalceniu(b, m) {
+  const p = [[b.x, b.y], [b.x + b.width, b.y], [b.x, b.y + b.height], [b.x + b.width, b.y + b.height]].map(([x, y]) => new DOMPoint(x, y).matrixTransform(m));
+  const xs = p.map((q) => q.x);
+  const ys = p.map((q) => q.y);
+  const x = Math.min(...xs);
+  const y = Math.min(...ys);
+  const w = Math.max(...xs) - x;
+  const h = Math.max(...ys) - y;
+  return [x, y, w, h].every(Number.isFinite) && w > 0 && h > 0 ? { x, y, w, h } : null;
+}
+~~~
+
+### B.3. `mapa.js` — strefy
+
+Wywołanie w pętli `przygotujDekoracje()`, po usunięciu starych `el-dekor`: jeżeli `g.querySelectorAll("[data-strefa]")` coś znalazło, to `dekorujStrefy(id, g, strefy)` i `continue`.
+
+~~~js
+  /** Miejsce z jawnymi strefami (mapa hybrydowa): narożniki i obrys każdej strefy, jedna kropka. */
+  dekorujStrefy(id, g, strefy) {
+    g.classList.add("el-ze-strefa");
+    const pola = document.createElementNS(NS, "g");
+    pola.setAttribute("class", "el-dekor el-strefy");
+    const ozdoby = document.createElementNS(NS, "g");
+    ozdoby.setAttribute("class", "el-dekor el-narozniki");
+    let pierwsza = true;
+    for (const s of strefy) {
+      // Obwiednia strefy w układzie grupy (strefa mogła mieć własne przekształcenia).
+      const b = prostokatPoPrzeksztalceniu(s.getBBox(), wzgledem(g, s));
+      if (!b) continue;
+      if (b.w < MIN_STREFA || b.h < MIN_STREFA) {
+        const w = Math.max(MIN_STREFA, b.w);
+        const h = Math.max(MIN_STREFA, b.h);
+        pola.append(prostokat(b.x + b.w / 2 - w / 2, b.y + b.h / 2 - h / 2, w, h, "el-strefa"));
+      }
+      const obrys = document.createElementNS(NS, s.localName);
+      for (const a of ATRYBUTY_KSZTALTU) if (s.hasAttribute(a)) obrys.setAttribute(a, s.getAttribute(a));
+      const m = wzgledem(g, s);
+      obrys.setAttribute("transform", `matrix(${m.a} ${m.b} ${m.c} ${m.d} ${m.e} ${m.f})`);
+      obrys.setAttribute("class", "el-obrys");
+      ozdoby.append(obrys);
+      const naroznik = document.createElementNS(NS, "path");
+      naroznik.setAttribute("d", sciezkaNaroznikow(b.x, b.y, b.w, b.h));
+      naroznik.setAttribute("class", "el-naroznik");
+      ozdoby.append(naroznik);
+      if (pierwsza) {
+        pierwsza = false;
+        const k = wzgledem(this.svg, g);
+        const p = new DOMPoint(b.x + b.w / 2, b.y + b.h / 2).matrixTransform(k);
+        this.srodki.set(id, { x: p.x, y: p.y });
+        ozdoby.append(kropka(b.x + b.w, b.y, null));
+      }
+    }
+    g.insertBefore(pola, g.firstChild);
+    g.append(ozdoby);
+  }
+~~~
+
+### B.4. `slate.css`
+
+~~~css
+/* Mapy hybrydowe: obraz nigdy nie przejmuje kliknięć (przezroczysty PNG łapałby je całym
+   prostokątem), a w miejscu ze strefami klikalne są tylko strefy. */
+.plansza svg image {
+  pointer-events: none;
+}
+.plansza svg .el-ze-strefa.el-dostepny {
+  pointer-events: none;
+}
+.plansza svg .el-ze-strefa.el-dostepny [data-strefa],
+.plansza svg .el-ze-strefa.el-dostepny .el-strefa {
+  pointer-events: visibleFill;
+}
+.plansza svg [data-strefa] {
+  fill: transparent;
+  stroke: none;
+}
+.plansza svg .el-obrys {
+  fill: none;
+  stroke: var(--klik);
+  stroke-width: 2.6px;
+  vector-effect: non-scaling-stroke;
+  opacity: 0;
+}
+.plansza svg.mapa-slate .el-dostepny:hover .el-obrys,
+.plansza svg.mapa-slate .el-dostepny:focus-visible .el-obrys,
+.plansza svg.mapa-slate .el-dostepny.wybrany .el-obrys,
+.plansza svg .el-odkryte .el-obrys {
+  opacity: 1;
+}
+/* Odkryte miejsce bez własnej grafiki — obrys widać przez chwilę także, gdy nie jest klikalne. */
+.plansza svg .el-ze-strefa.el-odkryte .el-dekor {
+  display: inline;
+}
+~~~
+
+### B.5. Filtr kolorów
+
+Papier (jasny) zamienia się w tło ekranu, tusz (ciemny) w kolor fosforu. Dla każdego kanału koloru (R, G, B; wartości 0–1): `d = (fosfor − tlo) × 1,25`, a wiersz macierzy to `−0,2126·d  −0,7152·d  −0,0722·d  0  tlo + 0,93·d`. Kolory `tlo` i `fosfor` jak w `MOTYWY`.
+
+~~~html
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="fosfor-zielony" color-interpolation-filters="sRGB" x="0" y="0" width="1" height="1">
+    <feColorMatrix values="-0.1105 -0.3716 -0.0375 0 0.4911  -0.2439 -0.8204 -0.0828 0 1.1099  -0.1407 -0.4733 -0.0478 0 0.6350  0 0 0 1 0"/>
+  </filter>
+  <!-- tak samo fosfor-bursztynowy i fosfor-czerwony -->
+</svg>
+~~~
+
+## Dodatek C. Znalezione przy okazji w obecnej aplikacji
+
+Te sprawy istnieją już dziś i nie zależą od map hybrydowych. Niczego nie naprawiono, bo bieżące polecenie pozwala zmieniać tylko ten plik. Zgodnie z zasadami repozytorium przy naprawie trzeba je też zgłosić w `Template/Problemy/`.
+
+**C1. Ukryte miejsce może na chwilę pokazać się graczowi (ważne).**
+Aplikacja wyświetla mapę, nie czekając na ustawienia admina z bazy. Do ich nadejścia pokazuje stan domyślny z manifestu. Jeśli więc miejsce jest w manifeście widoczne, a admin zasłonił je w aplikacji, gracz z wolnym łączem przez chwilę je widzi. W próbie z ustawieniami opóźnionymi o 1,2 s miejsce było widoczne przez ponad sekundę. Tak samo zachowuje się ukryta zakładka.
+
+* *Kogo nie dotyczy:* miejsc zasłoniętych już w manifeście (`"widocznyDomyslnie": false`), czyli zwykłych miejsc do odkrycia.
+* *Rozwiązanie:* u Gracza i Edytora nie pokazywać map ani zakładek, dopóki `stan.wczytano.ustawienia` nie jest prawdą. Do tego czasu napis „Wczytywanie ustawień…”, a po ok. 10 s bez odpowiedzi komunikat o braku połączenia zamiast mapy.
+* *Do tego czasu:* miejsca i zakładki, których gracze nie mogą zobaczyć, oznaczać jako ukryte także w manifeście.
+* *Test:* e2e z opóźnionymi ustawieniami; zasłonięte miejsce i ukryta zakładka ani razu nie są widoczne.
+
+**C2. Po nieudanym wczytaniu mapa nie wraca aż do odświeżenia strony.**
+Wystarczy chwilowa przerwa w sieci. Poprawka to kilka wierszy w `przygotujMape()` (rozdz. 10.5) i jest w planie map hybrydowych.
+
+**C3. Centrowanie z indeksu przy przesuniętych grupach.**
+Z czytania kodu wynika, że środek miejsca wektorowego nie uwzględnia `transform` grupy, więc widok mógłby przesunąć się obok celu. Nie sprawdzono tego osobno. Nowe miejsca ze strefami liczą środek poprawnie. Zostawić, dopóki nie okaże się problemem.
