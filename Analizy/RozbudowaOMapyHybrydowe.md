@@ -1304,7 +1304,7 @@ malarz = Przemalowanie(bez_motywow=z_obrazem)
 #     if not nazwa: return
 # Przemalowanie.arkusz(), po regule z czcionką:
 #     if self.bez_motywow:
-#         linie.append(f"{zakres} .h{{paint-order:stroke;stroke:{obwodka};stroke-width:3px;stroke-linejoin:round}}")
+#         linie.append(zakres + " .h{paint-order:stroke;stroke:" + obwodka + ";stroke-width:3px;stroke-linejoin:round}")
 #         return "\n".join(linie)
 ~~~
 
