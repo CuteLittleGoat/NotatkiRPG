@@ -4,9 +4,16 @@
 // przetrwają przejście między stronami, a zmiany widać na żywo w innych kartach
 // (zdarzenie „storage”). Flaga localStorage „falszywa-baza-odmowa” = "1" udaje
 // reguły blokujące dostęp (permission-denied).
+// Flaga „falszywa-baza-ustawienia” udaje kłopoty z samymi ustawieniami admina
+// (kampanie/{id}/ustawienia/…), reszta bazy działa:
+//   "czekaj" — odpowiedź jeszcze nie przyszła (wolna sieć),
+//   "pamiec" — brak połączenia: pusta migawka z pamięci (fromCache), jak w prawdziwym SDK,
+//   "odmowa" — permission-denied.
+// Usunięcie flagi w innej karcie (zdarzenie „storage”) = ustawienia właśnie przyszły.
 
 const KLUCZ = "falszywa-baza";
 const KLUCZ_ODMOWY = "falszywa-baza-odmowa";
+const KLUCZ_USTAWIEN = "falszywa-baza-ustawienia";
 
 export class Timestamp {
   constructor(seconds, nanoseconds) {
@@ -83,6 +90,15 @@ const odmowa = () => {
   }
 };
 
+const klopotZUstawieniami = (cel) => {
+  if (!/^kampanie\/[^/]+\/ustawienia(\/|$)/.test(cel.path)) return null;
+  try {
+    return localStorage.getItem(KLUCZ_USTAWIEN);
+  } catch {
+    return null;
+  }
+};
+
 // ---- serializacja do localStorage ----
 function doZapisu(v) {
   if (v instanceof Timestamp) return { __ts: [v.seconds, v.nanoseconds] };
@@ -147,11 +163,11 @@ function kopiaDanych(surowe) {
   return zZapisu(JSON.parse(JSON.stringify(surowe)));
 }
 class DocumentSnapshot {
-  constructor(path, surowe) {
+  constructor(path, surowe, { zPamieci = false } = {}) {
     this.ref = new DocumentReference(path);
     this.id = this.ref.id;
     this._surowe = surowe;
-    this.metadata = { fromCache: false, hasPendingWrites: false };
+    this.metadata = { fromCache: zPamieci, hasPendingWrites: false };
   }
   exists() {
     return this._surowe !== undefined;
@@ -193,7 +209,13 @@ export function onSnapshot(cel, ...reszta) {
   if (reszta[0] && typeof reszta[0] === "object" && typeof reszta[0] !== "function") reszta.shift();
   const [przyDanych, przyBledzie] = reszta;
   const wyslij = () => {
-    if (odmowa()) {
+    const klopot = klopotZUstawieniami(cel);
+    if (klopot === "czekaj") return;
+    if (klopot === "pamiec") {
+      przyDanych(new DocumentSnapshot(cel.path, undefined, { zPamieci: true }));
+      return;
+    }
+    if (odmowa() || klopot === "odmowa") {
       przyBledzie?.(blad("permission-denied"));
       return;
     }
@@ -210,6 +232,7 @@ window.addEventListener("storage", (ev) => {
     baza = wczytaj();
     powiadom();
   }
+  if (ev.key === KLUCZ_USTAWIEN) powiadom();
 });
 
 // ---- zapisy ----

@@ -49,6 +49,11 @@ Pierwsze dwa uruchamia też GitHub Actions po każdej zmianie na `main` (zakład
   odznacza ◈; podgląd gracza; przyciski zbiorcze nie odkrywają; „PRZYWRÓĆ DOMYŚLNE”.
   **Uwaga przy pisaniu testów:** przyciski indeksu też mają atrybut `data-element` —
   miejsce na mapie wskazuj selektorem `.plansza svg [data-element="…"]`.
+* Wolna sieć (kampania Wzór, osobne przeglądarki): flaga `falszywa-baza-ustawienia` w
+  `localStorage` udaje kłopoty z samymi ustawieniami admina — `czekaj` (odpowiedź jeszcze
+  nie przyszła), `pamiec` (brak połączenia), `odmowa`; usunięcie flagi w drugiej karcie =
+  ustawienia właśnie przyszły. Skrypt w karcie co klatkę zapisuje, czy Gracz albo Edytor
+  zobaczył zasłonięte miejsce, ukrytą zakładkę lub cokolwiek przed ustawieniami.
 * Serwer plików: `e2e/serwer.cjs` (można go uruchomić osobno: `node testy/e2e/serwer.cjs 8000`).
 * Zrzuty ekranu i pobrane w teście pliki kopii: `e2e/wyniki/` (nie trafiają do repozytorium).
 * `CZCIONKI=1 node testy/e2e/uruchom.cjs` — z prawdziwymi czcionkami z Google Fonts

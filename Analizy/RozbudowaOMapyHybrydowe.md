@@ -2,7 +2,7 @@
 
 **Data analizy:** 2026-12-16; sprawdzenie, uzupełnienie i decyzje użytkownika: 2026-12-22  
 **Status:** decyzje podjęte, projekt gotowy do wdrożenia — **niewdrożone**. Dokument nie stanowi polecenia automatycznego wdrożenia.  
-**Stan odniesienia:** commit [d7105d2](https://github.com/CuteLittleGoat/NotatkiRPG/commit/d7105d2) (kod aplikacji i skryptów bez zmian od [0ad19ae](https://github.com/CuteLittleGoat/NotatkiRPG/commit/0ad19ae7cda9bcfbdf3ff345d283f538271ee972)).  
+**Stan odniesienia:** commit [d7105d2](https://github.com/CuteLittleGoat/NotatkiRPG/commit/d7105d2) (kod aplikacji i skryptów bez zmian od [0ad19ae](https://github.com/CuteLittleGoat/NotatkiRPG/commit/0ad19ae7cda9bcfbdf3ff345d283f538271ee972)). Później, 2026-12-22, naprawiono usterkę C1 (dodatek C) — zmienił się `aplikacja/js/kampania.js`.  
 **Zakres bieżącej zgody:** zmiana wyłącznie niniejszego pliku. Zmiany kodu, map, manifestów, testów, reguł bazy i innych dokumentów wymagają odrębnego polecenia.
 
 **Jak czytać:**
@@ -72,7 +72,7 @@ Główny pomysł z pierwszej wersji analizy się potwierdził. Próby wykazały 
 | Inkscape zapisuje strefy inaczej, niż zakładano: gubi oznaczenie przy „Obiekt w ścieżkę”, używa milimetrów i dodaje przesunięcia warstw | poprawnie narysowana mapa byłaby odrzucana albo strefy byłyby przesunięte | ścieżki i przesunięcia obsługiwane od pierwszej wersji (rozdz. 7.3) |
 | Przezroczysty obrazek łapie kliknięcia całym prostokątem | niewidoczny róg jednego budynku zasłania drugi | klikalne są tylko strefy, nigdy obrazek (rozdz. 7.3) |
 | Obawa, że osadzony obrazek zwiększa pobieranie o 1/3, nie potwierdziła się | — | GitHub Pages wysyła mapy skompresowane; narzut praktycznie znika (rozdz. 6) |
-| Przy okazji: **dzisiejsza aplikacja** przy wolnym łączu może przez chwilę pokazać graczowi zasłonięte miejsce | możliwe zdradzenie niespodzianki, niezależnie od nowych map | osobna, mała poprawka przed mapami hybrydowymi (dodatek C, decyzja 7) |
+| Przy okazji: aplikacja przy wolnym łączu mogła przez chwilę pokazać graczowi zasłonięte miejsce | możliwe zdradzenie niespodzianki, niezależnie od nowych map | **naprawione 2026-12-22** jako osobna, mała poprawka (dodatek C, decyzja 7) |
 
 ## 3. Zakres analizy i źródła
 
@@ -674,7 +674,7 @@ Test pilnuje, że lista formatów w specyfikacji zgadza się z listą w skrypcie
 | Template/Przyklady/ | Kopie `Rysunek_wioska.svg` i `Obraz_wioska.jpg` tworzone przez generator, nie ręcznie. |
 | kampanie/Template/ | Generator, źródło, obrazy, mapa, manifest. README podaje dziś „3 mapy, 45 miejsc” — zmienić liczby i dopisać źródło obrazka. |
 | Template/Changelog.md | Wpis: co, dlaczego, wyniki testów. |
-| Template/Problemy/ | Zgłoszenia C1–C3 z dodatku C oraz: skrypt po cichu przepuszcza `image`, podgląd nie zauważa uszkodzonego obrazu. |
+| Template/Problemy/ | Zgłoszenia C2–C3 z dodatku C (C1 już jest) oraz: skrypt po cichu przepuszcza `image`, podgląd nie zauważa uszkodzonego obrazu. |
 | kampanie/README.md, kampanie/README_Aktualizacja_map.md | Instrukcja z rozdz. 12, liczba map Wzoru. |
 | narzedzia/README.md | `przygotuj_obraz.cjs`, `--strefy`, nowe komunikaty skryptu. |
 | README.md | „Co potrafi”, struktura plików, „Gdzie co zmieniać”, ograniczenia, liczby map i miejsc Wzoru. |
@@ -766,7 +766,7 @@ Rozszerzyć `testy/e2e/uruchom.cjs`. Selektory `.plansza svg [data-element="…"
 | E22 | iPhone, Pixel, iPad | Bez przewijania na boki, małe strefy dają się trafić. |
 | E23 | Cały dotychczasowy zestaw | Przechodzi bez osłabiania sprawdzeń. |
 
-Dla C1 (dodatek C) osobny test z opóźnionymi ustawieniami, dodany razem z tamtą poprawką.
+Dla C1 (dodatek C) testy z opóźnionymi ustawieniami już są — dodane 2026-12-22 razem z poprawką. Muszą przechodzić także po dodaniu map z obrazkiem.
 
 ### 14.4. Podglądy i regresja wizualna
 
@@ -815,7 +815,7 @@ Każdy krok kończy się przechodzącymi testami, więc można przerwać po dowo
 | Krok | Zakres | Gotowe, gdy |
 |---|---|---|
 | 0 | Odpowiedzi z rozdz. 18 — **są**; polecenie wdrożenia — **brak** | użytkownik zlecił prace |
-| 1 | Poprawka C1 (osobne zadanie) ze zgłoszeniem i testem | ukryte miejsce nie miga przy wolnej sieci |
+| 1 | ✔ **zrobione 2026-12-22:** poprawka C1 (osobne zadanie) ze zgłoszeniem i testem | ukryte miejsce nie miga przy wolnej sieci |
 | 2 | Skrypt map: obrazy i strefy, testy P01–P24 | obecne mapy bez różnic, testy przechodzą |
 | 3 | Narzędzie do obrazków, podgląd `--strefy` i błąd uszkodzonego obrazu | zdjęcie z GPS wychodzi czyste |
 | 4 | Aplikacja: wczytanie, strefy, style, ponowienie po błędzie | działają E01–E07, E15–E17, E19–E20 |
@@ -900,7 +900,7 @@ Użytkownik odpowiedział 2026-12-22. Odpowiedzi są przytoczone dosłownie. Pyt
 **7. Czy najpierw naprawić znalezioną przy okazji usterkę obecnej aplikacji?**
 > Tak, jako osobne, wcześniejsze małe zadanie — proponowane.
 
-*Wynika z tego:* krok 1 w rozdz. 16, opis w dodatku C (C1).
+*Wynika z tego:* krok 1 w rozdz. 16, opis w dodatku C (C1). Naprawione 2026-12-22.
 
 ### 18.2. Pytania o pierwszą mapę
 
@@ -948,7 +948,7 @@ Które obiekty to będą, wskazuje użytkownik obrysami. Agent nie dopisuje miej
 
 | Kiedy | Co |
 |---|---|
-| teraz | polecenie rozpoczęcia prac: najpierw poprawka C1, potem mapy z obrazkiem |
+| teraz | polecenie rozpoczęcia prac nad mapami z obrazkiem (poprawka C1 jest już zrobiona) |
 | przed mapą „Wioska” | obrazek w `kampanie/Template/` i informacja, skąd pochodzi |
 | razem z obrazkiem | kopia z obrysami i numerami oraz lista nazw (w rozmowie, nie w repozytorium) |
 | po wdrożeniu | model tabletu i krótki test (rozdz. 15.3) |
@@ -1330,14 +1330,16 @@ obszarMap.classList.toggle("z-obrazem", plansze.get(mapa.id).classList.contains(
 
 ## Dodatek C. Znalezione przy okazji w obecnej aplikacji
 
-Te sprawy istnieją już dziś i nie zależą od map hybrydowych. Niczego nie naprawiono, bo bieżące polecenie pozwala zmieniać tylko ten plik. Zgodnie z zasadami repozytorium przy naprawie trzeba je też zgłosić w `Template/Problemy/`.
+Te sprawy nie zależą od map hybrydowych. C1 naprawiono 2026-12-22 na osobne polecenie; C2 i C3 czekają. Zgodnie z zasadami repozytorium przy naprawie trzeba je też zgłosić w `Template/Problemy/`.
 
 **C1. Ukryte miejsce może na chwilę pokazać się graczowi (ważne).**
+
+> **Naprawione 2026-12-22.** Wybrano rozwiązanie opisane niżej; dodatkowo pusta odpowiedź z pamięci przeglądarki (brak połączenia) nie liczy się jako ustawienia. Opis i przyczyna: [`2026-12-22_Ukryte_miejsca_i_zakladki_widoczne_przed_wczytaniem_ustawien.md`](../Template/Problemy/2026-12-22_Ukryte_miejsca_i_zakladki_widoczne_przed_wczytaniem_ustawien.md), kod: „czekanie na ustawienia” w `aplikacja/js/kampania.js`. Poniżej stan sprzed naprawy.
+
 Aplikacja wyświetla mapę, nie czekając na ustawienia admina z bazy. Do ich nadejścia pokazuje stan domyślny z manifestu. Jeśli więc miejsce jest w manifeście widoczne, a admin zasłonił je w aplikacji, gracz z wolnym łączem przez chwilę je widzi. W próbie z ustawieniami opóźnionymi o 1,2 s miejsce było widoczne przez ponad sekundę. Tak samo zachowuje się ukryta zakładka.
 
 * *Kogo nie dotyczy:* miejsc zasłoniętych już w manifeście (`"widocznyDomyslnie": false`), czyli zwykłych miejsc do odkrycia.
 * *Rozwiązanie:* u Gracza i Edytora nie pokazywać map ani zakładek, dopóki `stan.wczytano.ustawienia` nie jest prawdą. Do tego czasu napis „Wczytywanie ustawień…”, a po ok. 10 s bez odpowiedzi komunikat o braku połączenia zamiast mapy.
-* *Do tego czasu:* miejsca i zakładki, których gracze nie mogą zobaczyć, oznaczać jako ukryte także w manifeście.
 * *Test:* e2e z opóźnionymi ustawieniami; zasłonięte miejsce i ukryta zakładka ani razu nie są widoczne.
 
 **C2. Po nieudanym wczytaniu mapa nie wraca aż do odświeżenia strony.**

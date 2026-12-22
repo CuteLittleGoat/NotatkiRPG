@@ -179,6 +179,11 @@ tylko ◈ miejsc widocznych — nigdy niczego nie odkrywają), „PRZYWRÓĆ DOM
 przywracanie. Pole **PODGLĄD GRACZA** w nagłówku pokazuje zakładki, mapy i indeks tak,
 jak widzą je gracze (bez zasłoniętych miejsc).
 
+**Wolny internet:** Gracz i Edytor widzą mapy i notatki dopiero wtedy, gdy aplikacja
+odczyta z bazy, co admin ukrył. Do tego czasu na ekranie jest „WCZYTYWANIE USTAWIEŃ…”, a
+bez połączenia (albo po 10 s bez odpowiedzi) — „BRAK POŁĄCZENIA Z BAZĄ”; gdy sieć wróci,
+strona pokaże się sama. Dzięki temu nic ukrytego nie mignie graczowi. Admin nie czeka.
+
 **Admin — LOG:** w zakładce ADMIN pole „LOG” zbiera potwierdzenia wszystkich zmian
 (najnowsze na górze, z godziną) — także tych zrobionych w pasku zakładek, w indeksie
 i na liście kampanii. Przycisk WYCZYŚĆ opróżnia log.
@@ -254,6 +259,7 @@ ją dezaktualizuje (nowy plik, przeniesiona funkcja, nowa ścieżka).
 | pola admina przy miejscach: 👁 widoczne, ◈ klikalne | `aplikacja/js/odkrycia.js`; logika: `stan.js` (`elementWidoczny`, `elementDostepnyDlaGraczy`); zasłanianie na mapie: `mapa.js` (`ustawStany`, `data-nalezy-do`); napis „Nowe odkrycie” u graczy: `sprawdzOdkrycia()` w `kampania.js` |
 | nowa zakładka (inna niż mapa) | wpis w `ZAKLADKI_STALE` (`konfiguracja.js`), sekcja `widok-{id}` w `kampania.html`, obsługa w `przelacz()` w `kampania.js`; widoczność dla graczy zapisuje się sama w `ustawienia/mapy` → `zakladki.{id}` |
 | widoczność (domyślne z manifestu + ustawienia admina) | `aplikacja/js/stan.js` |
+| ekran przed wczytaniem ustawień („WCZYTYWANIE USTAWIEŃ…”, „BRAK POŁĄCZENIA Z BAZĄ”) | „czekanie na ustawienia” w `aplikacja/js/kampania.js`; napis `#oczekiwanie` w `kampania.html` |
 | zapis/odczyt bazy | `aplikacja/js/dane.js` |
 | kopia i przywracanie | `aplikacja/js/kopia.js`, format: `kopia-format.js` |
 | komunikaty i LOG admina | `komunikat()` w `aplikacja/js/narzedzia.js`; pole LOG w `admin.js` |
@@ -527,7 +533,7 @@ Sprawdzone automatycznie (szczegóły i polecenia: [`testy/README.md`](testy/REA
   miejsc, kopia i przywracanie) przechodzi; obce pola, za długie teksty, widoczność
   inna niż tak/nie, nieznane kolekcje (w tym usunięte `postep` i `powiazania`) i każda
   zmiana kont są odrzucane; partia przywracania z kontem zostaje odrzucona w całości.
-* **Cała aplikacja w przeglądarce** (Chromium, 89 kroków) na **udawanym Firebase**:
+* **Cała aplikacja w przeglądarce** (Chromium, 96 kroków) na **udawanym Firebase**:
   bez logowania nic nie widać (strona startowa bez nazw kampanii, strona kampanii
   przenosi do logowania i po nim wraca), trzy profile (Gracz tylko czyta — nawet z
   `DisplayName` „Skryba”, Edytor pisze — z dowolnym `DisplayName`, Admin ustawia),
@@ -563,7 +569,9 @@ Sprawdzone automatycznie (szczegóły i polecenia: [`testy/README.md`](testy/REA
   filtrze notatek; admin widzi je przygaszone, ◈ nieaktywne; odkrycie z potwierdzeniem
   i ANULUJ; gracz widzi odkrycie od razu, z napisem i mruganiem; ◈ po odkryciu,
   zasłonięcie odznacza ◈; podgląd gracza; przyciski zbiorcze nie odkrywają;
-  „PRZYWRÓĆ DOMYŚLNE”);
+  „PRZYWRÓĆ DOMYŚLNE”); **wolna sieć** (ustawienia admina spóźnione, brak połączenia,
+  odmowa: Gracz i Edytor ani przez chwilę nie widzą zasłoniętego miejsca i ukrytej
+  zakładki; po nadejściu ustawień otwiera się miejsce z adresu; admin nie czeka);
   **telefony (iPhone 13, Pixel 5) i tablet (iPad Mini pionowo i poziomo)**:
   brak przewijania w bok (logowanie, listy kampanii, mapa, indeks na mapie i na
   zakładce Notatki, panel admina,

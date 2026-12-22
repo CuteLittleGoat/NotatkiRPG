@@ -4,6 +4,28 @@ Zmiany specyfikacji rysunku, skryptu map, podglądu, generatorów i przykładów
 najnowszych. Każdy wpis: **co** się zmieniło, **dlaczego** i **skąd wiadomo, że działa**.
 Zasady: [`README.md`](README.md).
 
+## 2026-12-22 — ukryte miejsca i zakładki nie pokazują się przed ustawieniami admina
+
+**Co:**
+
+* Aplikacja (`aplikacja/js/kampania.js`, `kampania.html`): Gracz i Edytor nie widzą
+  zakładek, map ani indeksu, dopóki ustawienia admina nie przyjdą z bazy. Do tego czasu
+  na ekranie jest „WCZYTYWANIE USTAWIEŃ…”, a przy braku połączenia (albo po 10 s bez
+  odpowiedzi) — „BRAK POŁĄCZENIA Z BAZĄ”. Po powrocie sieci strona otwiera się sama, na
+  mapie i miejscu z adresu. U admina bez zmian.
+* Udawana baza do testów (`testy/e2e/falszywy-firebase/`): flaga
+  `falszywa-baza-ustawienia` — opóźnienie, brak połączenia albo odmowa samych ustawień.
+* Specyfikacja, skrypt map i przykłady — bez zmian; map nie trzeba przygotowywać od nowa.
+
+**Dlaczego:** miejsce zasłonięte w aplikacji (a widoczne w manifeście) i ukryta zakładka
+pokazywały się graczowi na chwilę, a bez połączenia — na stałe. Zgłoszenie:
+[`Problemy/2026-12-22_Ukryte_miejsca_i_zakladki_widoczne_przed_wczytaniem_ustawien.md`](Problemy/2026-12-22_Ukryte_miejsca_i_zakladki_widoczne_przed_wczytaniem_ustawien.md).
+
+**Skąd wiadomo, że działa:** nowe kroki testu e2e nie przechodzą na starym kodzie, a na
+nowym tak (razem 96/96); testy jednostkowe 29/29 i skryptu map 18/18. Próba z prawdziwymi
+bibliotekami Firebase 13.2.0 i lokalnym emulatorem bazy: przed zmianą ukryte miejsce i
+zakładka były widoczne 0,1 s (szybka sieć) i 1,1 s (wolna sieć), po zmianie — ani razu.
+
 ## 2026-11-17 — samodzielna specyfikacja rysunku
 
 **Co:**

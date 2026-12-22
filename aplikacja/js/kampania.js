@@ -35,6 +35,9 @@ import {
 // Indeks jako stała kolumna obok mapy dopiero od 1280 px — węziej wysuwa się nad mapę.
 const SZEROKI = window.matchMedia("(min-width: 1280px)");
 
+// Po tylu milisekundach bez ustawień z bazy gracz widzi komunikat o braku połączenia.
+const CZEKANIE_NA_USTAWIENIA_MS = 10000;
+
 const $ = (id) => document.getElementById(id);
 
 function ustawMotyw(nazwa) {
@@ -558,8 +561,30 @@ async function start() {
     renderStatusu();
   }
 
+  // ------------------------------------------------------------- czekanie na ustawienia
+  // Co jest ukryte, wiadomo dopiero z ustawień admina. Gracz i Edytor do ich nadejścia nie
+  // widzą więc żadnej zakładki, mapy ani indeksu — wartości domyślne z manifestu mogłyby na
+  // chwilę pokazać coś, co admin ukrył. Admin i tak widzi wszystko, więc nie czeka.
+  const czekaNaUstawienia = !jestAdminem(stan.sesja);
+  let gotowe = !czekaNaUstawienia; // czy wolno rysować zakładki i mapy
+  let ustawieniaPrzyszly = null;
+  const pierwszeUstawienia = new Promise((rozwiaz) => (ustawieniaPrzyszly = rozwiaz));
+  function pokazOczekiwanie(naglowek, tekst = "") {
+    if (gotowe) return;
+    const napis = $("oczekiwanie");
+    napis.replaceChildren(el("span", { tekst: `+++ ${naglowek} +++` }), el("span", { tekst }));
+    napis.hidden = false;
+  }
+  const brakPolaczenia = () =>
+    pokazOczekiwanie("BRAK POŁĄCZENIA Z BAZĄ", "Nie wiadomo jeszcze, co udostępnił Mistrz Gry, więc mapy i notatki są schowane. Sprawdź internet — gdy połączenie wróci, strona pokaże się sama.");
+
   // ------------------------------------------------------------- reakcje na zmiany
   stan.sluchaj((co) => {
+    if (!gotowe) {
+      if (co === "ustawienia") sprawdzOdkrycia(); // punkt odniesienia dla późniejszych odkryć
+      renderStatusu();
+      return;
+    }
     if (co === "dokumentKampanii") admin?.render();
     if (co === "ustawienia" || co === "sesja" || co === "podglad") {
       renderKonta();
@@ -596,12 +621,32 @@ async function start() {
   renderStatusu();
   poZmianieKampanii = (dokument) => stan.ustaw("dokumentKampanii", dokument);
   poBledzieKampanii = pokazBlad;
+  const limitCzekania = czekaNaUstawienia ? setTimeout(brakPolaczenia, CZEKANIE_NA_USTAWIENIA_MS) : null;
+  pokazOczekiwanie("WCZYTYWANIE USTAWIEŃ…");
   dane.subskrybujUstawienia((u, meta) => {
     stan.polaczenie = meta.fromCache ? "pamiec" : "na-zywo";
+    // Gracz czeka na odpowiedź z serwera. Pusta odpowiedź z pamięci = brak połączenia
+    // (to nie są ustawienia admina); niepusta = serwer zaraz ją potwierdzi.
+    if (!gotowe && meta.fromCache) {
+      if (!Object.keys(u).length) brakPolaczenia();
+      renderStatusu();
+      return;
+    }
     $("baner").hidden = true;
     stan.ustaw("ustawienia", u);
-  }, pokazBlad);
+    ustawieniaPrzyszly();
+  }, (e) => {
+    clearTimeout(limitCzekania);
+    pokazBlad(e);
+    pokazOczekiwanie("NIE UDAŁO SIĘ WCZYTAĆ USTAWIEŃ", "Nie wiadomo, co udostępnił Mistrz Gry, więc mapy i notatki są schowane. Odśwież stronę, a jeśli to nie pomoże — daj znać Mistrzowi Gry.");
+  });
   dane.subskrybuj("notatki", (w) => stan.ustaw("notatki", w), pokazBlad);
+  if (czekaNaUstawienia) {
+    await pierwszeUstawienia;
+    clearTimeout(limitCzekania);
+    gotowe = true;
+    $("oczekiwanie").hidden = true;
+  }
 
   // Zakładka z adresu (#okolice, #okolice/kopiec-iliac, #notatki…).
   // Bez adresu zakładki: pierwsza dostępna (Notatki).
@@ -611,7 +656,9 @@ async function start() {
     return { cel, element };
   };
   const poczatek = celZHasha();
-  await przelacz(poczatek.cel, { zHasha: true });
+  const przelaczanie = przelacz(poczatek.cel, { zHasha: true });
+  if (czekaNaUstawienia) renderZakladek(); // pasek zakładek od razu, nie dopiero po pobraniu mapy
+  await przelaczanie;
   if (poczatek.element) pokazElement(poczatek.element);
   // Ręczna zmiana adresu albo przycisk „wstecz” w obrębie strony.
   window.addEventListener("hashchange", async () => {

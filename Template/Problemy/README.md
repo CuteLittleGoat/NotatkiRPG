@@ -40,4 +40,5 @@ Co zmieniono albo co proponuję zmienić; jaki test pilnuje, żeby problem nie w
 
 | Plik | Stan |
 |---|---|
+| [`2026-12-22_Ukryte_miejsca_i_zakladki_widoczne_przed_wczytaniem_ustawien.md`](2026-12-22_Ukryte_miejsca_i_zakladki_widoczne_przed_wczytaniem_ustawien.md) | naprawiony 2026-12-22 |
 | [`2026-11-15_Arkusz_style_poza_defs_trafial_do_map_graczy.md`](2026-11-15_Arkusz_style_poza_defs_trafial_do_map_graczy.md) | naprawiony 2026-11-15 |

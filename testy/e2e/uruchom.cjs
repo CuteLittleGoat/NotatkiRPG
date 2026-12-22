@@ -1034,6 +1034,129 @@ async function bezPrzewijaniaWBok(strona) {
     await sa.waitForSelector('.plansza:not([hidden]) svg[data-mapa="okolice"]');
   });
 
+  // ---- wolna sieć: ustawienia admina przychodzą później niż reszta strony
+  // Kampania Wzór: admin zasłonił Wysogród i ukrył zakładkę Pałac (w manifeście oba są
+  // widoczne). Zanim ustawienia przyjdą, gracz nie może zobaczyć ani jednego, ani drugiego.
+  const USTAWIENIA_WZOR = { elementyWidoczne: { wysogrod: false }, elementy: { wysogrod: false }, mapy: { palac: { widoczna: false } } };
+  const otworzPrzedUstawieniami = async (login, haslo, klopot, adres, { zegar = false } = {}) => {
+    const cw = await nowyKontekst(przegladarka);
+    const w = await nowaStrona(cw, bledy);
+    if (zegar) await w.clock.install();
+    // Co klatkę: czy widać coś, co admin ukrył, albo cokolwiek przed nadejściem ustawień.
+    await w.addInitScript(() => {
+      window.__mignelo = [];
+      const zapisz = (co) => window.__mignelo.includes(co) || window.__mignelo.push(co);
+      const sprawdz = () => {
+        const g = document.querySelector('.plansza svg [data-element="wysogrod"]');
+        if (g && getComputedStyle(g).visibility !== "hidden") zapisz("Wysogród na mapie");
+        for (const z of document.querySelectorAll("#zakladki .zakladka")) if (z.textContent.includes("PAŁAC")) zapisz("zakładka Pałac");
+        if (document.querySelector('.plansza[data-mapa="palac"]')) zapisz("mapa Pałac");
+        if (localStorage.getItem("falszywa-baza-ustawienia") && document.querySelector("#zakladki .zakladka, .plansza, .widok:not([hidden]), #indeks:not([hidden])")) zapisz("treść kampanii przed ustawieniami");
+        requestAnimationFrame(sprawdz);
+      };
+      sprawdz();
+    });
+    await w.goto(`${ADRES}/index.html`);
+    await zaloguj(w, login, haslo);
+    await w.evaluate(
+      ([ustawienia, k]) => {
+        const baza = JSON.parse(localStorage.getItem("falszywa-baza"));
+        baza["kampanie/wzor/ustawienia/mapy"] = ustawienia;
+        localStorage.setItem("falszywa-baza", JSON.stringify(baza));
+        localStorage.setItem("falszywa-baza-ustawienia", k);
+      },
+      [USTAWIENIA_WZOR, klopot]
+    );
+    await w.goto(`${ADRES}/kampania.html?k=wzor${adres}`);
+    // Ustawienia „przychodzą”: druga karta usuwa flagę, a udawana baza ponawia odpowiedzi.
+    const przyszlyUstawienia = async () => {
+      const druga = await cw.newPage();
+      await druga.goto(`${ADRES}/aplikacja/grafika/ikona.svg`);
+      await druga.evaluate(() => localStorage.removeItem("falszywa-baza-ustawienia"));
+      await druga.close();
+    };
+    return { cw, w, przyszlyUstawienia };
+  };
+  const nicNieMignelo = async (w) => {
+    const mignelo = await w.evaluate(() => window.__mignelo);
+    zalozenie(mignelo.length === 0, `gracz zobaczył przed ustawieniami: ${mignelo.join(", ")}`);
+  };
+
+  for (const [kto, login, haslo] of [["gracz", "test-gracz", "haslo-gracza"], ["edytor", "test-edytor", "haslo-edytora"]]) {
+    await krok(`${kto}: wolna sieć — przed ustawieniami admina nie widać zakładek ani map; potem otwiera się miejsce z adresu`, async () => {
+      const { cw, w, przyszlyUstawienia } = await otworzPrzedUstawieniami(login, haslo, "czekaj", "#kraina/rybaki");
+      await w.waitForSelector("#status .status-bazy");
+      await w.waitForTimeout(1000); // tyle wystarczało, żeby mapa się wczytała i pokazała zasłonięte miejsce
+      await nicNieMignelo(w);
+      zalozenie((await w.textContent("#oczekiwanie:not([hidden])")).includes("WCZYTYWANIE USTAWIEŃ"), "brak napisu o wczytywaniu ustawień");
+      if (kto === "gracz") await w.screenshot({ path: path.join(WYNIKI, "16_gracz_czekanie_na_ustawienia.png") });
+      await przyszlyUstawienia();
+      await w.waitForSelector('.plansza:not([hidden]) svg[data-mapa="kraina"] [data-element="rybaki"].el-dostepny');
+      await w.waitForSelector("#panel:not([hidden]):has-text('Rybaki')");
+      zalozenie(await w.$eval("#oczekiwanie", (x) => x.hidden), "napis o wczytywaniu nie zniknął");
+      const zakladki = await w.$$eval("#zakladki .zakladka", (z) => z.map((x) => x.textContent.replace(/[▤◈⚙⊘]/g, "").trim()));
+      zalozenie(zakladki.join("|") === "NOTATKI|KRAINA|POLE BITWY", `zakładki: ${zakladki.join("|")}`);
+      zalozenie(await w.$eval('.plansza svg [data-element="wysogrod"]', (e) => getComputedStyle(e).visibility === "hidden"), "Wysogród nie jest zasłonięty");
+      zalozenie((await w.evaluate(() => location.hash)) === "#kraina/rybaki", "adres miejsca nie został zachowany");
+      zalozenie((await w.locator(".komunikat").count()) === 0, "zbędny komunikat o odkryciu przy pierwszym wczytaniu");
+      await nicNieMignelo(w);
+      await cw.close();
+    });
+  }
+
+  await krok("gracz: wolna sieć — odnośnik do ukrytej zakładki otwiera pierwszą dostępną, ukryta mapa się nie wczytuje", async () => {
+    const { cw, w, przyszlyUstawienia } = await otworzPrzedUstawieniami("test-gracz", "haslo-gracza", "czekaj", "#palac");
+    await w.waitForSelector("#status .status-bazy");
+    await w.waitForTimeout(600);
+    await przyszlyUstawienia();
+    await w.waitForSelector("#widok-notatki:not([hidden])");
+    await nicNieMignelo(w);
+    await cw.close();
+  });
+
+  await krok("gracz: brak odpowiedzi przez 10 s → komunikat o braku połączenia; po powrocie sieci strona otwiera się sama", async () => {
+    const { cw, w, przyszlyUstawienia } = await otworzPrzedUstawieniami("test-gracz", "haslo-gracza", "czekaj", "#kraina", { zegar: true });
+    await w.waitForSelector("#oczekiwanie:not([hidden]):has-text('WCZYTYWANIE USTAWIEŃ')");
+    await w.clock.fastForward(10500);
+    await w.waitForSelector("#oczekiwanie:not([hidden]):has-text('BRAK POŁĄCZENIA Z BAZĄ')");
+    await nicNieMignelo(w);
+    await przyszlyUstawienia();
+    await w.waitForSelector('.plansza:not([hidden]) svg[data-mapa="kraina"] .el');
+    zalozenie(await w.$eval("#oczekiwanie", (x) => x.hidden), "komunikat o braku połączenia nie zniknął");
+    await nicNieMignelo(w);
+    await cw.close();
+  });
+
+  await krok("gracz: bez połączenia (pusta odpowiedź z pamięci) → komunikat zamiast mapy z ustawieniami domyślnymi", async () => {
+    const { cw, w, przyszlyUstawienia } = await otworzPrzedUstawieniami("test-gracz", "haslo-gracza", "pamiec", "#kraina");
+    await w.waitForSelector("#oczekiwanie:not([hidden]):has-text('BRAK POŁĄCZENIA Z BAZĄ')");
+    await w.waitForTimeout(600);
+    await nicNieMignelo(w);
+    await w.screenshot({ path: path.join(WYNIKI, "16_gracz_brak_polaczenia.png") });
+    await przyszlyUstawienia();
+    await w.waitForSelector('.plansza:not([hidden]) svg[data-mapa="kraina"] .el');
+    await nicNieMignelo(w);
+    await cw.close();
+  });
+
+  await krok("gracz: odmowa odczytu ustawień → komunikat zamiast mapy", async () => {
+    const { cw, w } = await otworzPrzedUstawieniami("test-gracz", "haslo-gracza", "odmowa", "#kraina");
+    await w.waitForSelector("#baner:not([hidden]):has-text('reguły bazy')");
+    await w.waitForSelector("#oczekiwanie:not([hidden]):has-text('NIE UDAŁO SIĘ WCZYTAĆ USTAWIEŃ')");
+    await w.waitForTimeout(600);
+    await nicNieMignelo(w);
+    await w.screenshot({ path: path.join(WYNIKI, "16_gracz_odmowa_ustawien.png") });
+    await cw.close();
+  });
+
+  await krok("admin: wolna sieć — nie czeka na ustawienia (i tak widzi wszystko)", async () => {
+    const { cw, w } = await otworzPrzedUstawieniami("test-admin", "haslo-admina", "czekaj", "#kraina");
+    await w.waitForSelector('.plansza:not([hidden]) svg[data-mapa="kraina"] .el');
+    await w.waitForSelector("#zakladki .zakladka:has-text('ADMIN')");
+    zalozenie(await w.$eval("#oczekiwanie", (x) => x.hidden), "admin widzi napis o czekaniu na ustawienia");
+    await cw.close();
+  });
+
   await krok("komputer: brak przewijania w bok", async () => {
     await bezPrzewijaniaWBok(s);
     await bezPrzewijaniaWBok(sa);
