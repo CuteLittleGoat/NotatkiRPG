@@ -1,13 +1,13 @@
 # Rozbudowa NotatkiRPG o mapy hybrydowe (rastrowo-wektorowe)
 
-**Data analizy:** 2026-12-16; sprawdzenie i uzupełnienie: 2026-12-22  
-**Status:** projekt gotowy do decyzji — **niewdrożone**. Dokument nie stanowi polecenia automatycznego wdrożenia.  
+**Data analizy:** 2026-12-16; sprawdzenie, uzupełnienie i decyzje użytkownika: 2026-12-22  
+**Status:** decyzje podjęte, projekt gotowy do wdrożenia — **niewdrożone**. Dokument nie stanowi polecenia automatycznego wdrożenia.  
 **Stan odniesienia:** commit [d7105d2](https://github.com/CuteLittleGoat/NotatkiRPG/commit/d7105d2) (kod aplikacji i skryptów bez zmian od [0ad19ae](https://github.com/CuteLittleGoat/NotatkiRPG/commit/0ad19ae7cda9bcfbdf3ff345d283f538271ee972)).  
 **Zakres bieżącej zgody:** zmiana wyłącznie niniejszego pliku. Zmiany kodu, map, manifestów, testów, reguł bazy i innych dokumentów wymagają odrębnego polecenia.
 
 **Jak czytać:**
 
-* **użytkownik** — wystarczą rozdziały [2 (W skrócie)](#2-w-skrócie), [12 (Jak przygotować mapę)](#12-instrukcja-dla-mg--tworzenie-i-aktualizacja-mapy) i [18 (Pytania przed wdrożeniem)](#18-decyzje-do-podjęcia-z-proponowaną-odpowiedzią);
+* **użytkownik** — wystarczą rozdziały [2 (W skrócie)](#2-w-skrócie), [12 (Jak przygotować mapę)](#12-instrukcja-dla-mg--tworzenie-i-aktualizacja-mapy) i [18 (Decyzje i co z nich wynika)](#18-decyzje-użytkownika-i-co-z-nich-wynika);
 * **osoba lub agent AI, który będzie wdrażać** — całość; plan zmian w kodzie jest w rozdziale 10, kolejność prac w 16, a wyniki prób i sprawdzone fragmenty kodu w dodatkach A i B.
 
 ## 1. Polecenie użytkownika
@@ -31,6 +31,10 @@ Polecenie sprawdzenia i uzupełnienia (2026-12-22):
 >
 > Sprawdź analizę Analizy/RozbudowaOMapyHybrydowe.md - w razie potrzeby dopisz do pliku możliwe rozwiązania i ewentualne problemy oraz pytania jakie masz przed wdrożeniem. W tej rozmowie przygotuj tylko plik Analizy/RozbudowaOMapyHybrydowe.md tak, żeby był gotowym plikiem projektowym do rozbudowy aplikacji.
 
+Odpowiedzi na pytania i polecenie ich dopisania (2026-12-22) — odpowiedzi są przytoczone dosłownie w rozdz. 18:
+
+> Dopisz moje odpowiedzi do analizy. Co do formatu mapy to jaki proponujesz? Trzeba będzie gdzieś w dokumentacji też zapisać jakie są obsługiwane (po wdrożeniu).
+
 ## 2. W skrócie
 
 **Tak, da się to zrobić.** Mapą może być zwykły obrazek (zdjęcie, skan, rysunek), a wybrane miejsca będą na nim klikalne. Zostało to sprawdzone na działającej próbnej wersji, zrobionej na kopii aplikacji poza repozytorium. W samej aplikacji nic jeszcze nie zmieniono.
@@ -41,6 +45,8 @@ Jak to będzie wyglądać:
 2. Agent AI nakłada na obrazek przezroczyste **strefy** w tych miejscach. Skrypt robi z tego mapę dla graczy, tak jak dla obecnych map.
 3. Gracz widzi Twój oryginalny obrazek z dyskretnymi narożnikami przy klikalnych miejscach. Kliknięcie otwiera zwykłą kartę miejsca z notatkami.
 
+**Najlepszy format obrazka: JPG, dłuższy bok ok. 2400 pikseli, do 2 MB.** PNG też działa (rozdz. 7.2). Pierwsza mapa powstanie w kampanii „Wzór” z obrazka, który użytkownik wrzuci do folderu `kampanie/Template/` (rozdz. 12.1).
+
 Notatki, indeks, wyszukiwarka, odkrywanie miejsc i pola 👁 / ◈ działają tak samo jak na obecnych mapach. Niczego nie trzeba przerysowywać, a baza danych, logowanie i istniejące mapy się nie zmieniają.
 
 **Rekomendacja:** rozszerzyć istniejący format map (SVG) o osadzone obrazy i jawnie oznaczone przezroczyste strefy. Nie tworzyć drugiej przeglądarki map, osobnego systemu notatek ani nowej bazy.
@@ -50,6 +56,7 @@ Notatki, indeks, wyszukiwarka, odkrywanie miejsc i pola 👁 / ◈ działają ta
 * **Zdjęcie z telefonu zwykle zawiera miejsce jego zrobienia (GPS), np. adres domu.** Repozytorium jest publiczne, a raz wrzucony plik zostaje w historii nawet po usunięciu. Dlatego surowego zdjęcia nie wrzuca się do repozytorium: najpierw trzeba je oczyścić (rozdz. 12.1).
 * **Ukrycie strefy nie usuwa budynku narysowanego na obrazku.** Jeśli budynek ma się pojawić dopiero po odkryciu, potrzebne są dwa obrazki: mapa bez tego budynku i sam budynek (rozdz. 8.2).
 * **Komputer nie rozumie, co jest na obrazku.** Obecna kontrola znajduje dopiski MG w rysunku wektorowym, ale na zdjęciu ich nie zobaczy. Przed publikacją obrazek musi obejrzeć człowiek.
+* **Wrzucenie obrazka to jego publikacja.** Zrzut z Google Maps ma ograniczenia, a ilustracji ze znanych światów (np. „Gry o Tron”) nie wolno publikować bez zgody. Bezpieczne źródła są w rozdz. 11.3.
 * **Pliki map są publiczne.** Rzeczy „do odkrycia” aplikacja tylko zasłania. Najważniejszych tajemnic nie umieszcza się na mapie dla graczy w żadnej postaci. Tak jest już dziś.
 
 ### 2.2. Co zmieniło sprawdzenie z 2026-12-22
@@ -60,12 +67,12 @@ Główny pomysł z pierwszej wersji analizy się potwierdził. Próby wykazały 
 |---|---|---|
 | Zalecany rozmiar mapy „1 jednostka = 1 piksel obrazka” (2400 × 1600) jest zły | mapa otwierałaby się mocno przybliżona: na telefonie widać 20% szerokości zamiast 41%, na komputerze 51% zamiast 100%, a znaczniki byłyby o połowę mniejsze | dłuższy bok mapy **1000–1600 jednostek**, niezależnie od liczby pikseli (rozdz. 7.1) |
 | Dzisiejszy skrypt map przepuszcza obrazek bez słowa ostrzeżenia, a aplikacja go usuwa | puste, ciemne tło i kolorowe plamy zamiast mapy, bez żadnego komunikatu | sprawdzanie obrazów w skrypcie i czytelny błąd w aplikacji (rozdz. 10) |
-| W kolorach zielonym, bursztynowym i czerwonym niezmieniony obrazek wygląda źle | jasny papier pod liniami ekranu, narożniki i napisy prawie niewidoczne | domyślnie kolory oryginału; po wybraniu innego koloru cały obrazek zmienia się w „ekran” tego koloru (rozdz. 9.3, pytanie 2) |
-| Miejsce będące samą strefą, odkryte, ale jeszcze nieklikalne, niczego graczowi nie pokazuje | napis „Nowe odkrycie”, a na mapie nic się nie zmienia | krótki obrys przy odkryciu; takie miejsce od razu klikalne (rozdz. 8.1, pytanie 4) |
+| W kolorach zielonym, bursztynowym i czerwonym niezmieniony obrazek wygląda źle | jasny papier pod liniami ekranu, narożniki i napisy prawie niewidoczne | cały obszar mapy z obrazkiem zawsze w kolorach oryginału; kolor zmienia tylko interfejs wokół (rozdz. 9.3, decyzja 2) |
+| Miejsce będące samą strefą, odkryte, ale jeszcze nieklikalne, niczego graczowi nie pokazuje | napis „Nowe odkrycie”, a na mapie nic się nie zmienia | krótki obrys przy odkryciu; takie miejsce od razu klikalne (rozdz. 8.1, decyzja 4) |
 | Inkscape zapisuje strefy inaczej, niż zakładano: gubi oznaczenie przy „Obiekt w ścieżkę”, używa milimetrów i dodaje przesunięcia warstw | poprawnie narysowana mapa byłaby odrzucana albo strefy byłyby przesunięte | ścieżki i przesunięcia obsługiwane od pierwszej wersji (rozdz. 7.3) |
 | Przezroczysty obrazek łapie kliknięcia całym prostokątem | niewidoczny róg jednego budynku zasłania drugi | klikalne są tylko strefy, nigdy obrazek (rozdz. 7.3) |
 | Obawa, że osadzony obrazek zwiększa pobieranie o 1/3, nie potwierdziła się | — | GitHub Pages wysyła mapy skompresowane; narzut praktycznie znika (rozdz. 6) |
-| Przy okazji: **dzisiejsza aplikacja** przy wolnym łączu może przez chwilę pokazać graczowi zasłonięte miejsce | możliwe zdradzenie niespodzianki, niezależnie od nowych map | osobna, mała poprawka przed mapami hybrydowymi (dodatek C, pytanie 7) |
+| Przy okazji: **dzisiejsza aplikacja** przy wolnym łączu może przez chwilę pokazać graczowi zasłonięte miejsce | możliwe zdradzenie niespodzianki, niezależnie od nowych map | osobna, mała poprawka przed mapami hybrydowymi (dodatek C, decyzja 7) |
 
 ## 3. Zakres analizy i źródła
 
@@ -201,12 +208,28 @@ Zasady:
 
 ### 7.2. Obraz jako element SVG
 
+**Obsługiwane formaty obrazów** — ta tabela trafi do dokumentacji (rozdz. 13):
+
+| Format | Na mapie | Uwagi |
+|---|---|---|
+| **JPG / JPEG** | **tak — zalecany** | zdjęcia, skany, ilustracje; najmniejszy plik i najszybsze otwieranie |
+| **PNG** | **tak** | zrzuty ekranu, rysunki kreskowe i obrazki z przezroczystym tłem; duże zdjęcie w PNG otwiera się ok. 4 razy dłużej niż JPG |
+| WebP, AVIF, GIF, BMP | nie wprost | narzędzie z rozdz. 10.7 zamienia je na JPG (sprawdzone) |
+| HEIC (zdjęcia z iPhone'a) | nie | zapisać w telefonie jako JPG |
+| PDF, TIFF, pliki programów graficznych | nie | wyeksportować do JPG lub PNG |
+| animacje | nie | z animowanego GIF narzędzie bierze jeden nieruchomy obraz |
+
+Zalecenie: **JPG, dłuższy bok ok. 2400 pikseli** (dobrze działa 1600–3000), do 2 MB, w poziomie, o proporcjach od kwadratu do 16:9. Obrazek mniejszy niż ok. 1500 pikseli będzie nieostry po przybliżeniu.
+
+Zasady zapisu:
+
 * Element `image` z jednym adresem `href` albo `xlink:href`; dwa różne adresy to błąd.
 * Adres to **nazwa pliku PNG/JPG leżącego obok rysunku** (`Obraz_wioska.jpg`: litery bez polskich znaków, cyfry, `_`, `-`; bez folderów i `../`) albo obraz osadzony `data:image/png|jpeg;base64,…` (zawijanie wierszy z Inkscape dozwolone).
 * Zabronione i odrzucane z komunikatem: adresy internetowe, GIF, SVG jako obraz, WebP, animacje (APNG), JPEG w kolorach do druku (CMYK), pliki uszkodzone lub ucięte, obraz w `defs`, `pattern`, `clipPath`, `mask`, `marker` albo `symbol`.
-* WebP świadomie poza pierwszą wersją: wymagałby osobnego sprawdzania, a JPG i PNG wystarczają.
+* WebP i inne formaty nie są przyjmowane wprost: każdy wymagałby osobnego sprawdzania w skrypcie. Zamienia je narzędzie z rozdz. 10.7.
 * Zdjęcie obrócone tylko znacznikiem aparatu (EXIF) jest odrzucane. Przeglądarka po usunięciu znacznika pokazałaby je bokiem, a strefy rozjechałyby się z rysunkiem. Obrót utrwala narzędzie z rozdz. 10.7.
 * Skrypt zostawia przy obrazie tylko: `x`, `y`, `width`, `height`, `transform`, `opacity`, `class`. Wynik ma zawsze `preserveAspectRatio="none"` i `href="data:image/…"`.
+* Skrypt ostrzega (bez zatrzymywania), gdy na jednostkę mapy przypada mniej niż 1,3 piksela obrazu — mapa będzie nieostra po przybliżeniu. Nie było tego w próbie.
 * Tło leży na samym spodzie, poza grupami miejsc. Obraz do odkrycia leży w grupie swojego miejsca albo w grupie z `data-nalezy-do`.
 
 ### 7.3. Strefy klikalne
@@ -305,7 +328,7 @@ Fragment manifestu — bez żadnych nowych pól:
 }
 ~~~
 
-Aplikacja sama rozpoznaje mapę hybrydową po zawartości pliku. Znacznik „to jest mapa hybrydowa” w manifeście nie jest potrzebny (wyjątek: odpowiedź „b” na pytanie 2, rozdz. 9.3).
+Aplikacja sama rozpoznaje mapę hybrydową po zawartości pliku. Znacznik „to jest mapa hybrydowa” w manifeście nie jest potrzebny.
 
 ### 7.5. Kolejność warstw
 
@@ -360,7 +383,7 @@ Zachować istniejące potwierdzenie odkrycia, anulowanie, pojedynczy zapis przy 
 
 | Wariant | Co widzi gracz | Zalety | Wady |
 |---|---|---|---|
-| **a. Narożniki stale, pełny obrys przy wskazaniu i wyborze** (zalecany) | dyskretne narożniki przy każdym dostępnym miejscu, obrys kształtu po najechaniu, zaznaczeniu klawiaturą albo wyborze | obrazek prawie nietknięty, na telefonie widać, co da się kliknąć; tak samo wyglądają obecne mapy | przy bardzo gęstych miejscach narożniki się zbliżają |
+| **a. Narożniki stale, pełny obrys przy wskazaniu i wyborze** (wybrany przez użytkownika) | dyskretne narożniki przy każdym dostępnym miejscu, obrys kształtu po najechaniu, zaznaczeniu klawiaturą albo wyborze | obrazek prawie nietknięty, na telefonie widać, co da się kliknąć; tak samo wyglądają obecne mapy | przy bardzo gęstych miejscach narożniki się zbliżają |
 | b. Pełny obrys stale | cienka linia wokół każdego dostępnego miejsca | najbardziej czytelne | mocno zmienia wygląd odręcznej mapy |
 | c. Nic, dopóki gracz nie najedzie | sam obrazek | obrazek nietknięty | na telefonie nie ma najeżdżania — gracz musi zgadywać; odradzany |
 
@@ -377,17 +400,17 @@ Jedna kropka na miejsce przy głównej strefie. Kropka nie jest osobnym celem kl
 
 ### 9.3. Kolory (motywy)
 
-W kolorach oryginału obrazek wygląda dokładnie tak, jak go narysowano, i to jest ustawienie domyślne. Admin może jednak wybrać dla mapy kolor zielony, bursztynowy lub czerwony. Pierwsza wersja analizy zakładała, że obrazek zawsze pozostaje w oryginalnych kolorach. Próba pokazała, że daje to zły efekt: jasny papier z ciemnymi liniami ekranu, na którym narożniki i jasne napisy prawie znikają.
+**Decyzja użytkownika: na mapie z obrazkiem kolor zmienia tylko interfejs.** Obrazek, strefy i wektory narysowane na nim mają zawsze oryginalne kolory. Zielony, bursztynowy lub czerwony zmienia ekran wokół: pasek, przyciski, indeks i kartę.
 
-| Wariant | Efekt | Zalety | Wady |
-|---|---|---|---|
-| **a. Przemalowanie obrazka przez przeglądarkę** (zalecany) | po wyborze np. zielonego papier staje się ciemny, a kreski świecą na zielono | pasuje do reszty aplikacji, narożniki czytelne, plik mapy ten sam, bez zmian w ustawieniach admina | filtr może spowolnić słabszy tablet (rozdz. 15) |
-| b. Mapa ze skanem zawsze w kolorach oryginału | wybór koloru dla takiej mapy znika z ekranu admina | zero ryzyka spowolnienia | nowe pole w manifeście, zmiany w `stan.js` i `admin.js`; mapa nie pasuje do „ekranu” |
-| c. Obrazek w oryginale pod kolorowym interfejsem | jak w pierwszej wersji analizy | najmniej pracy | nieczytelne — odradzany |
+Dziś kolor wybrany dla mapy zmienia cały ekran jej zakładki razem z rysunkiem. Samo pozostawienie obrazka bez zmian nie wystarcza: w pierwszej próbie linie ekranu przebarwiały papier, a jasne narożniki i napisy prawie na nim znikały. Trzeba więc zostawić w oryginale cały obszar mapy:
 
-Wariant a sprawdzono w Chromium, Firefoksie i WebKit. W pomiarze na spowolnionym komputerze nie pogorszył płynności, ale specyfikacja map ostrzega, że filtry spowalniały tablety. Dlatego o pozostawieniu wariantu a decyduje test na prawdziwym urządzeniu. Jeśli wypadnie źle, przechodzi się na wariant b. Kolory oryginału filtra nie używają, więc ustawienie domyślne nie ryzykuje niczym.
+* skrypt nie dodaje mapie z obrazem kolorów motywów (klas `ds-…`); w pliku są tylko kolory rysunku;
+* aplikacja oznacza taką mapę klasą `z-obrazem`, a style dają jej te same znaczniki co w „kolorach oryginału” (malinowe narożniki, czytelne i na jasnym, i na ciemnym tle) i wyłączają linie ekranu;
+* lista kolorów mapy w zakładce Admin zostaje. Obok niej jedno zdanie: „Na mapach z obrazkiem kolor zmienia tylko ekran wokół mapy”.
 
-Stref nie przemalowuje się w żadnym motywie. Zwykłe wektory na obrazku zachowują dotychczasowe reguły.
+Sprawdzone w próbie: wycinek ekranu z mapą jest co do piksela identyczny przy czterech ustawieniach koloru, a kolor interfejsu się zmienia. Obecne mapy wektorowe działają bez zmian.
+
+Warianty odrzucone: przemalowanie obrazka filtrem (działało, ale mogło spowolnić tablet, a zrzutu z Google Maps nie wolno przebarwiać) oraz usunięcie wyboru koloru dla takich map (wymagałoby nowego pola w manifeście).
 
 ## 10. Szczegółowy plan zmian w kodzie
 
@@ -398,10 +421,10 @@ Zmieniane pliki aplikacji i narzędzi:
 | Plik | Zmiana | Rozmiar w próbie |
 |---|---|---|
 | `narzedzia/przygotuj_mape.py` | sprawdzanie, czyszczenie i osadzanie obrazów; strefy | ok. 210 wierszy |
-| `aplikacja/js/mapa.js` | wyjątek dla osadzonych obrazów, odczyt przed pokazaniem, oznaczenia stref | ok. 90 wierszy |
-| `aplikacja/js/kampania.js` | świeży stan miejsc, ponowienie po błędzie | ok. 5 wierszy |
-| `aplikacja/css/slate.css` | kliknięcia w strefy, obrys, filtr | ok. 35 wierszy |
-| `kampania.html` | definicje trzech filtrów kolorów | ok. 10 wierszy (w próbie wstawiane testem) |
+| `aplikacja/js/mapa.js` | wyjątek dla osadzonych obrazów, odczyt przed pokazaniem, oznaczenia stref, klasa `z-obrazem` | ok. 90 wierszy |
+| `aplikacja/js/kampania.js` | świeży stan miejsc, ponowienie po błędzie, klasa `z-obrazem` | ok. 6 wierszy |
+| `aplikacja/css/slate.css` | kliknięcia w strefy, obrys, oryginalne kolory mapy z obrazem | ok. 35 wierszy |
+| `aplikacja/js/admin.js` | jedno zdanie przy liście kolorów (rozdz. 9.3) | do napisania |
 | `narzedzia/podglad_mapy.cjs` | błąd przy uszkodzonym obrazie, `--strefy` | do napisania |
 | `narzedzia/przygotuj_obraz.cjs` (nowy) | oczyszczanie zdjęć | ok. 20 wierszy |
 
@@ -418,6 +441,7 @@ W `przygotuj_mape()` po `wytnij_obszar()` zachować **dokładnie tę kolejność
 Ponadto:
 
 * `Przemalowanie.przemaluj()` pomija `image` i elementy z `data-strefa`;
+* mapa z co najmniej jednym obrazem nie dostaje klas `ds-…` ani reguł motywów — także dla zwykłych wektorów na niej (dodatek B.5);
 * obrazy w `tylko-mg` znikają przed sprawdzaniem (jak dotychczas), więc nie są ani odczytywane, ani wymieniane w raporcie;
 * `czysc_png()` sprawdza sygnaturę i sumę kontrolną każdego fragmentu, odrzuca animacje, zostawia tylko dane obrazu i profil kolorów, ucina wszystko po końcu obrazu;
 * `czysc_jpeg()` przechodzi segmenty pliku, odrzuca CMYK, nietypowe odmiany i obrót EXIF, usuwa EXIF (z GPS), XMP, IPTC i komentarze, ucina dane po końcu obrazu. Pikseli nie dekompresuje;
@@ -455,20 +479,21 @@ W `przygotujDekoracje()` grupa z co najmniej jedną `[data-strefa]` idzie do now
 
 `ustawStany()` i obsługa gestów pozostają bez zmian. Nie podłączać zdarzeń do obrazów ani stref z osobna. Rozwiązań dotyku wymienionych w `AGENTS.md` nie ruszać.
 
-### 10.4. aplikacja/css/slate.css i filtry
+### 10.4. aplikacja/css/slate.css
 
 * `image` nigdy nie łapie kliknięć; w grupie `el-ze-strefa` łapią je tylko `[data-strefa]` i poszerzenia, z `pointer-events: visibleFill` i tylko gdy miejsce jest dostępne;
 * `[data-strefa]` jest przezroczysta w każdym stanie; wygląd zmienia wyłącznie `el-obrys`;
 * obrys widoczny przy najechaniu, fokusie, wyborze oraz przez czas klasy `el-odkryte` — także gdy miejsce nie jest klikalne;
 * zasłanianie dotychczasowym `visibility: hidden !important`, nie `display: none`;
-* filtr kolorów: `.motyw-zielony .plansza svg image { filter: url(#fosfor-zielony) }` i tak samo dla dwóch pozostałych. Definicje trzech filtrów w `kampania.html`; kolory zgodne z `MOTYWY` (dopisać do testu zgodności motywów).
+* mapa z obrazem (`z-obrazem`): malinowe narożniki i brak linii ekranu przy każdym kolorze — przez rozszerzenie dwóch istniejących reguł `.motyw-oryginalny` (dodatek B.5). Bez filtrów.
 
 ### 10.5. Pozostałe moduły aplikacji
 
 | Moduł | Zalecenie |
 |---|---|
 | `kampania.js` | `przygotujMape()`: przekazać `() => stanyElementow(mapa)` zamiast gotowej listy; po błędzie wczytania usunąć mapę z `przegladarki`, żeby ponowne wejście na zakładkę spróbowało jeszcze raz (dziś błąd zostaje do odświeżenia strony). |
-| `stan.js`, `admin.js` | Bez zmian przy odpowiedzi „a” na pytanie 2. Przy „b”: opcjonalne `kolorStaly: true` w manifeście mapy, `stan.kolorMapy()` zwraca wtedy „oryginalny”, a lista kolorów tej mapy znika z zakładki Admin. |
+| `stan.js` | Bez zmian. |
+| `admin.js` | Tylko zdanie „Na mapach z obrazkiem kolor zmienia tylko ekran wokół mapy” przy listach kolorów. |
 | `odkrycia.js` | Bez zmian. |
 | `indeks.js`, `panel.js`, `notatki.js`, `karty.js`, `formularze.js` | Bez zmian. |
 | `dane.js`, `firebase.js`, `kopia.js`, `kopia-format.js`, `firestore.rules` | Bez zmian. Obrazów nie zapisuje się w bazie ani w kopii CSV. |
@@ -480,13 +505,13 @@ Uwaga: `Stan.rodzajNotatki` pokazuje notatkę o niedostępnym miejscu jako „be
 
 * **Błąd przy uszkodzonym obrazie.** Dziś podgląd uszkodzonej mapy kończy się bez błędu i zapisuje pusty obrazek. Przed zrzutem odczytać wszystkie obrazy (`decode()`), a przy niepowodzeniu wypisać komunikat i zakończyć kodem różnym od zera. Stałe 150 ms czekania w próbie wystarczyło nawet dla obrazu 12 mln pikseli, ale nie daje gwarancji.
 * **Nowa opcja `--strefy`**: rysuje na podglądzie obrysy stref z numerem i identyfikatorem miejsca. Użytkownik jednym spojrzeniem sprawdza, czy strefy trafiły w budynki. Bez zmiany pliku SVG. Nie było w próbie.
-* `--wycinek`, `--na-start` i cztery motywy zostają. Podgląd wczytuje sam SVG, więc filtry kolorów trzeba do niego dołączyć. `--na-start` musi ukrywać także obrazy w grupach miejsc.
+* `--wycinek`, `--na-start` i cztery motywy zostają. Dla mapy z obrazem wszystkie cztery obrazki wyjdą jednakowe, więc wystarczy `--motywy=oryginalny`. `--na-start` musi ukrywać także obrazy w grupach miejsc.
 
 ### 10.7. narzedzia/przygotuj_obraz.cjs (nowe, małe narzędzie)
 
 Zamienia zdjęcie albo skan w obraz gotowy do mapy: utrwala obrót aparatu, zmniejsza dłuższy bok (domyślnie do 2800 px), zapisuje JPG lub PNG bez żadnych metadanych i bez kolorów ukrytych pod przezroczystością. Używa przeglądarki z pakietu Playwright, który projekt już ma do podglądów i testów.
 
-W próbie zdjęcie 4200 × 2800 px z obrotem i współrzędnymi GPS zmieniło się w obraz 1867 × 2800 px, 294 KB, bez GPS. Plików HEIC (domyślny format iPhone'a) narzędzie nie czyta — trzeba zapisać zdjęcie jako JPG.
+W próbie zdjęcie 4200 × 2800 px z obrotem i współrzędnymi GPS zmieniło się w obraz 1867 × 2800 px, 294 KB, bez GPS. Obrazki WebP, AVIF, GIF, BMP i PNG o wymiarach 2400 × 1600 px zmieniły się w JPG po 225–314 KB. Plików HEIC (domyślny format iPhone'a) narzędzie nie czyta — trzeba zapisać zdjęcie jako JPG.
 
 ## 11. Bezpieczeństwo, prywatność i limity
 
@@ -505,11 +530,25 @@ W próbie ręcznie podmieniona mapa z obcym adresem obrazu nie otworzyła się i
 | dopiski MG na obrazku | **nie widzi ich** | wymazać na kopii i zapisać nowy, płaski obraz; obejrzeć w pełnej wielkości |
 | treść przycięta kadrem albo zasłonięta maską | nie usuwa jej z pliku (obraz wystający poza kadr odrzuci) | przyciąć sam obraz w programie graficznym |
 | kolory ukryte pod przezroczystością PNG | nie usuwa | zapisać obraz narzędziem z rozdz. 10.7 (zeruje je) |
-| cudza ilustracja | nie sprawdza | używać własnych rysunków albo takich, które wolno publikować; kupiony podręcznik nie daje prawa do umieszczenia skanu w publicznym repozytorium |
+| cudza ilustracja | nie sprawdza | sprawdzić źródło w rozdz. 11.3; kupiony podręcznik nie daje prawa do umieszczenia skanu w publicznym repozytorium |
 
 Późniejsze usunięcie pliku nie usuwa go z historii repozytorium ani z cudzych kopii. Materiał, który musi pozostać tajny, trzyma się poza publicznym repozytorium. Logowanie w aplikacji nie chroni plików na GitHub Pages.
 
-### 11.3. Limity
+### 11.3. Skąd wziąć obrazek
+
+Repozytorium i strona są publiczne, więc wrzucenie obrazka jest jego publikacją — niezależnie od logowania w aplikacji. To nie jest porada prawna; stan źródeł na 2026-12-22.
+
+| Źródło | Czy można | Na co uważać |
+|---|---|---|
+| **Własny rysunek, zdjęcie własnej mapy** | tak | wyczyścić z GPS (rozdz. 12.1) |
+| **Generatory map Watabou**, np. [Village Generator](https://watabou.github.io/village-generator/) (wioski) — **zalecane dla przykładu** | tak; autor [pozwala](https://watabou.github.io/faq.html) kopiować, zmieniać i używać map dowolnie, bez obowiązku podania źródła | nie sprzedawać samych map |
+| **OpenStreetMap** (prawdziwe miejsca) | tak, [pod warunkiem](https://www.openstreetmap.org/copyright) podania źródła „© OpenStreetMap contributors” i licencji | podpis musi być widoczny przy mapie |
+| **Google Maps, zrzut ekranu** | z ograniczeniami. [Zasady Google](https://about.google/brand-resource-center/products-and-services/geo-guidelines/) pozwalają zrobić zrzut i dodać własne oznaczenia, ale nie wolno zmieniać kolorów ani usuwać lub przycinać podpisu z prawami autorskimi. Dla stron internetowych wskazują osadzanie mapy Google; o zwykłym zrzucie na stronie nie mówią wprost | zostawić podpis na dole obrazka; przyciąć z ekranu zdjęcie konta i pole wyszukiwania; nie pokazywać okolicy własnego domu |
+| **Ilustracja ze znanego świata** (np. „Gra o Tron”) | nie bez zgody właściciela praw — nawet jeśli obrazek jest dostępny w Internecie | odradzane w publicznym repozytorium; podobny klimat da generator albo własny rysunek |
+
+Źródło i warunki użycia obrazka zapisuje się w `README.md` kampanii. Dla mapy przykładowej ma to dodatkowe znaczenie: kampania „Wzór” jest przeznaczona do kopiowania, więc obrazek pójdzie dalej razem z nią.
+
+### 11.4. Limity
 
 | Parametr | Zalecenie dla autora | Twarda granica w skrypcie |
 |---|---|---|
@@ -527,7 +566,7 @@ Późniejsze usunięcie pliku nie usuwa go z historii repozytorium ani z cudzych
 * Limity GitHuba (dokumentacja, 2026-12-22): 25 MiB na plik przy wgrywaniu przez stronę, 100 MiB na plik w ogóle; strona GitHub Pages do 1 GB i ok. 100 GB pobrań miesięcznie. Przy mapach poniżej 3 MB to duży zapas.
 * Zmiana `wersjaMapy` zmienia wszystkie pliki map kampanii, więc gracze pobierają je od nowa, a historia Git rośnie o wielkość obrazów. Nie wymaga to działań, ale duże obrazy warto podmieniać rzadko.
 
-### 11.4. Macierz zagrożeń
+### 11.5. Macierz zagrożeń
 
 | Zagrożenie | Skutek | Ochrona i weryfikacja |
 |---|---|---|
@@ -540,15 +579,14 @@ Późniejsze usunięcie pliku nie usuwa go z historii repozytorium ani z cudzych
 | Niezgodne współrzędne/proporcje | Kliknięcia w niewłaściwe obiekty | Jeden viewBox, kontrola proporcji i test geometryczny |
 | Zła skala mapy | Mapa startuje zbyt przybliżona, znaczniki za małe | Kontrola 800–2000 jednostek w skrypcie |
 | Nowy skan w innym kadrze | Strefy obok budynków | Podgląd `--strefy` po każdej podmianie obrazu |
-| Motyw przemaluje strefę | Niechciane kolorowe pola | Wyłączenie w generatorze i CSS, porównanie motywów |
-| Filtr kolorów spowalnia tablet | Zacinanie po wyborze zielonego, bursztynowego lub czerwonego | Test na urządzeniu; wariant b z rozdz. 9.3 |
+| Motyw przemaluje strefę albo wektory na obrazku | Kolorowe pola, jasne napisy na jasnym papierze | Mapa z obrazem bez klas motywów; porównanie czterech ustawień koloru (E18) |
 | Ukryte miejsce mignie przy wczytaniu | Spoiler podczas sesji | Stan policzony tuż przed wstawieniem, bez `await` pomiędzy; naprawa z dodatku C |
 | Ukryte strefy przejmują kliknięcia | Gracz nie może wybrać jawnego miejsca | Kliknięcia tylko w strefy, test z nakładającymi się strefami i przezroczystym PNG |
 | Brak oznaczenia na dotyku | Gracz nie znajduje karty | Narożniki i indeks, test telefonu i klawiatury |
 | Zmiana identyfikatorów | Osierocone notatki/ustawienia | Zachować id, test zmiany typu mapy bez migracji |
 | Zmiana gestów | Regresja tabletów | Nie przepisywać mechanizmu gestów, pełne e2e |
 | Niespójne generowanie | Stare lub częściowo zmienione mapy | Walidacja wszystkich przed zapisem, deterministyczny generator, kontrola aktualności |
-| Publiczny obraz chroniony prawem autorskim | Nieuprawniona publikacja | Ustalenie licencji i akceptacja MG przed commitem |
+| Publiczny obraz chroniony prawem autorskim | Nieuprawniona publikacja, kopiowana dalej z kampanią „Wzór” | Ustalenie źródła przed przygotowaniem mapy (rozdz. 11.3), zapis źródła w README kampanii |
 
 ## 12. Instrukcja dla MG — tworzenie i aktualizacja mapy
 
@@ -556,19 +594,29 @@ Po wdrożeniu ta instrukcja trafi do `kampanie/README_Aktualizacja_map.md`. Przy
 
 ### 12.1. Najpierw: bezpieczny obrazek
 
-1. Zrób skan albo zdjęcie na wprost, w równym świetle. Najlepszy jest JPG, 1600–3000 pikseli na dłuższym boku. Na iPhonie wybierz zapis zgodny (JPG), nie HEIC.
-2. Przytnij i wyprostuj. Zrób to **przed** zaznaczaniem miejsc; późniejsze przycięcie przesunie wszystkie strefy.
+**Jaki plik:** JPG (albo PNG), dłuższy bok ok. 2400 pikseli, do 2 MB. Tabela formatów: rozdz. 7.2. Skąd go wziąć: rozdz. 11.3.
+
+1. Skan albo zdjęcie zrób na wprost, w równym świetle. Zrzut ekranu zrób na możliwie dużym ekranie i przytnij do samej mapy.
+2. Przytnij i wyprostuj obrazek **przed** zaznaczaniem miejsc; późniejsze przycięcie przesunie wszystkie strefy.
 3. Usuń dopiski, których gracze nie mogą widzieć. Wymaż je na kopii obrazka; zakrycie naklejką w programie z warstwami nie wystarczy.
-4. **Nie wrzucaj surowego zdjęcia do repozytorium.** Zawiera zwykle miejsce wykonania. Do wyboru:
-   * przekaż zdjęcie agentowi AI w rozmowie, a on oczyści je narzędziem i do repozytorium doda tylko czysty obraz (najwygodniejsze);
-   * albo zrób zrzut ekranu zdjęcia i używaj zrzutu — nie zawiera położenia.
-5. Upewnij się, że wolno Ci opublikować ten obrazek.
+4. Przekaż obrazek:
+   * **zrzut ekranu, obrazek z generatora albo z Internetu** możesz wrzucić do repozytorium od razu;
+   * **zdjęcia z telefonu nie wrzucaj samodzielnie** — zawiera zwykle miejsce wykonania. Dołącz je w rozmowie z agentem AI, a on je oczyści i doda czysty plik. Możesz też zrobić zrzut ekranu zdjęcia i wrzucić zrzut.
+5. Napisz, skąd pochodzi obrazek.
+
+**Gdzie wrzucić obrazek mapy przykładowej:** folder `kampanie/Template/`, nazwa `Obraz_wioska.jpg` (lub `.png`). Jeśli to nie wioska, zmień drugi człon, np. `Obraz_miasto.jpg` — bez spacji i polskich znaków. W przeglądarce:
+
+1. Otwórz [stronę wgrywania do tego folderu](https://github.com/CuteLittleGoat/NotatkiRPG/upload/main/kampanie/Template) (trzeba być zalogowanym na GitHubie).
+2. Przeciągnij plik na stronę i naciśnij zielony przycisk „Commit changes”.
+3. Napisz agentowi, że obrazek jest, i dołącz w rozmowie kopię z numerami.
+
+Sam obrazek niczego w aplikacji nie zmieni, dopóki agent nie przygotuje mapy. Sprawdzono na kopii, że dodatkowy plik w tym folderze nie psuje testów uruchamianych na GitHubie.
 
 ### 12.2. Zaznaczenie miejsc
 
 | Sposób | Co robisz | Zalety | Wady | Nakład wdrożenia |
 |---|---|---|---|---|
-| **a. Obrysy na kopii + agent AI** (zalecany na start) | na kopii obrazka (w telefonie albo w Paincie) obrysowujesz miejsca i wpisujesz numery, a w rozmowie podajesz listę: „1 – Karczma, 2 – Studnia” | żadnych nowych programów, kilka minut pracy | agent może obrysować coś niedokładnie — poprawiasz na podglądzie | tylko podgląd `--strefy` |
+| **a. Obrysy na kopii + agent AI** (wybrany przez użytkownika) | na kopii obrazka (w telefonie albo w Paincie) obrysowujesz miejsca i wpisujesz numery, a w rozmowie podajesz listę: „1 – Karczma, 2 – Studnia” | żadnych nowych programów, kilka minut pracy | agent może obrysować coś niedokładnie — poprawiasz na podglądzie | tylko podgląd `--strefy` |
 | b. Inkscape | rysujesz kształty na obrazku i wpisujesz oznaczenia w edytorze XML | pełna kontrola, bez agenta | trzeba poznać program i oznaczenia | tylko instrukcja |
 | c. Agent sam proponuje miejsca | podajesz obrazek i nazwy, agent szuka ich na rysunku | najmniej pracy | najmniej pewne przy odręcznym rysunku; nie sprawdzono dokładności | tylko podgląd `--strefy` |
 | d. Prosta strona „Zaznaczanie stref” | klikasz rogi budynków na obrazku i wpisujesz nazwy; strona oddaje gotowy fragment rysunku | wygodna przy wielu mapach, dokładna | osobne narzędzie do zbudowania i utrzymania | ok. 300–400 wierszy kodu, osobne zadanie |
@@ -605,14 +653,26 @@ Sprawdzone na wersji 1.2.2; nowsze wersje mogą się różnić.
 
 ## 13. Wzór, dokumentacja i pliki przykładowe do zmiany przy wdrożeniu
 
-Zgodnie z AGENTS.md najpierw rozwija się wzór, a dopiero później kampanie. Przykład: wymyślona mapa „Wioska” z własną, lekką ilustracją (JPG poniżej 500 KB), wykonaną generatorem jak pozostałe mapy Wzoru. Zawiera: karczmę z dwiema strefami (rect), studnię (circle), kuźnię (polygon), ścieżkę (path), duży region z małym budynkiem na nim, miejsce wektorowe, warstwę PNG do odkrycia, miejsce do odkrycia będące samą strefą oraz budynek widoczny, ale nieklikalny.
+Zgodnie z AGENTS.md najpierw rozwija się wzór, a dopiero później kampanie. Mapa przykładowa („Wioska” to nazwa robocza) powstanie w kampanii „Wzór” z obrazka użytkownika. Skład miejsc: rozdz. 18.2, decyzja 10. Rysunek ze strefami tworzy krótki generator `kampanie/Template/generator/wioska.py`, tak jak pozostałe rysunki Wzoru, i kopiuje go razem z obrazem do `Template/Przyklady/`.
+
+**Gdzie zapisać obsługiwane formaty.** Tabelę z rozdz. 7.2 wstawić w jednym miejscu w całości, a w pozostałych krótko, z odnośnikiem — żeby przy przyszłej zmianie poprawiać jedną tabelę:
+
+| Dokument | Co wpisać |
+|---|---|
+| `Template/Specyfikacja_rysunku_mapy.md`, nowy rozdział „Mapy z obrazkiem” | pełna tabela formatów, limity (rozdz. 11.4), zasady zapisu (rozdz. 7) |
+| `kampanie/README_Aktualizacja_map.md` | dla użytkownika: „JPG albo PNG, ok. 2400 pikseli, do 2 MB”, instrukcja z rozdz. 12, odnośnik do tabeli |
+| `README.md`, „Co potrafi” i „Gdzie co zmieniać” | jedno zdanie: mapą może być obrazek JPG lub PNG; odnośnik |
+| `narzedzia/README.md` | formaty, które narzędzie do obrazków zamienia na JPG |
+| komunikat skryptu przy złym formacie | „Obsługiwane są JPG i PNG” oraz nazwa narzędzia |
+
+Test pilnuje, że lista formatów w specyfikacji zgadza się z listą w skrypcie.
 
 | Plik/katalog | Wymagana aktualizacja przy wdrożeniu |
 |---|---|
 | Template/Specyfikacja_rysunku_mapy.md | Kontrakt z rozdz. 7. Zmienić zakaz `image` w tabeli w rozdz. 10, listę kontrolną w rozdz. 15, wymagania podpisu w rozdz. 5.4 i zdanie, że mapa ma być w pełni wektorowa. Dodać rozdział o mapach hybrydowych z przykładem. |
 | Template/README.md | Informacja o mapach hybrydowych, nowe pliki przykładowe, polecenie dla innego agenta. |
-| Template/Przyklady/ | Kopie `Rysunek_wioska.svg` i `Obraz_*` tworzone przez generator, nie ręcznie. |
-| kampanie/Template/ | Generator, źródło, obrazy, mapa, manifest. README podaje dziś „3 mapy, 45 miejsc” — zmienić liczby. |
+| Template/Przyklady/ | Kopie `Rysunek_wioska.svg` i `Obraz_wioska.jpg` tworzone przez generator, nie ręcznie. |
+| kampanie/Template/ | Generator, źródło, obrazy, mapa, manifest. README podaje dziś „3 mapy, 45 miejsc” — zmienić liczby i dopisać źródło obrazka. |
 | Template/Changelog.md | Wpis: co, dlaczego, wyniki testów. |
 | Template/Problemy/ | Zgłoszenia C1–C3 z dodatku C oraz: skrypt po cichu przepuszcza `image`, podgląd nie zauważa uszkodzonego obrazu. |
 | kampanie/README.md, kampanie/README_Aktualizacja_map.md | Instrukcja z rozdz. 12, liczba map Wzoru. |
@@ -627,12 +687,13 @@ AGENTS.md pozostaje bez zmian. Zawiera on zakaz zmieniania pliku przez agenta; j
 
 Testy używają wymyślonych danych i małych obrazów. PNG tworzy test z biblioteki standardowej (`struct`, `zlib`), a mały JPEG jest dołączony jako plik testowy lub tekst Base64. Bez pobierania z Internetu.
 
+**Testy nie używają obrazka użytkownika.** Mają własną małą kampanię z obrazem testowym, podstawianą w testach e2e (przechwycenie zapytań o `kampanie.json` i jej pliki). Dzięki temu wdrożenie nie czeka na obrazek, a jego późniejsza podmiana niczego nie zepsuje. Po dodaniu „Wioski” dochodzi jeden krótki test: mapa się otwiera, a wskazane miejsca są klikalne.
+
 **Obecne testy, które trzeba dostosować** (bez osłabiania sprawdzeń):
 
 * `test_mapy_graczy_aktualne_wzgledem_rysunkow` kopiuje do folderu tymczasowego tylko rysunek — musi kopiować także obrazy leżące obok;
 * test identyczności przykładów porównuje `Rysunek_*.svg` — dodać `Obraz_*`;
-* e2e (ok. wierszy 318–330) zakłada dokładnie trzy mapy w kampanii Wzór;
-* test zgodności motywów — dodać filtry kolorów.
+* e2e (ok. wierszy 318–330) zakłada dokładnie trzy mapy w kampanii Wzór — zmienić razem z dodaniem „Wioski”.
 
 ### 14.1. Python — testy generatora
 
@@ -654,7 +715,7 @@ Testy używają wymyślonych danych i małych obrazów. PNG tworzy test z biblio
 | P14 | Strefa zerowa, „nan”, ujemna, wielokąt z 2 punktów i wielokąt-kreska, środek poza mapą | Błąd z nazwą miejsca. |
 | P15 | Przesunięcie i skala na warstwie, grupie i strefie | Położenie zachowane co do 0,1 jednostki. |
 | P16 | Dwie strefy jednego miejsca | Jedno miejsce w raporcie, obie strefy w mapie. |
-| P17 | Obraz i strefy a motywy | Bez klas `ds-…`; pozostałe wektory mają je jak dotychczas. |
+| P17 | Mapa z obrazem a motywy | Brak klas `ds-…` w całej mapie, oryginalne kolory wektorów i obwódki napisów; mapy bez obrazu — jak dotychczas. |
 | P18 | Obraz rozciągnięty o 0,5% i o 5%; obraz wystający poza kadr | Pierwszy przyjęty, pozostałe — błąd. |
 | P19 | Mapa z obrazem o boku 2400 jednostek; taka sama bez obrazu | Pierwsza — błąd z radą; druga przyjęta. |
 | P20 | Jedna poprawna mapa i jedna błędna | Żaden plik nie zmieniony. |
@@ -662,6 +723,8 @@ Testy używają wymyślonych danych i małych obrazów. PNG tworzy test z biblio
 | P22 | Wszystkie istniejące kampanie | Brak różnic w plikach map. |
 | P23 | Czerwona linia przerywana z `data-strefa="true"` | Zatrzymuje kontrola materiału MG. |
 | P24 | Obraz w `defs`, `pattern`, `mask` | Błąd. |
+| P25 | Obraz o małej liczbie pikseli | Ostrzeżenie, mapa powstaje. |
+| P26 | Formaty wymienione w specyfikacji a lista w skrypcie | Zgodne. |
 
 ### 14.2. JavaScript — testy jednostkowe
 
@@ -679,7 +742,7 @@ Rozszerzyć `testy/e2e/uruchom.cjs`. Selektory `.plansza svg [data-element="…"
 
 | ID | Scenariusz | Oczekiwany wynik |
 |---|---|---|
-| E01 | Gracz otwiera „Wioskę” | Widoczny obraz we właściwych kolorach. |
+| E01 | Gracz otwiera mapę z obrazem | Widoczny obraz we właściwych kolorach. |
 | E02 | Klik w karczmę, studnię, kuźnię i bramę wektorową | Właściwe karty. |
 | E03 | Klik w tło i w róg prostokąta otaczającego koło | Nic się nie otwiera. |
 | E04 | Klik w drugą strefę karczmy | Ta sama karta, jeden wpis indeksu, jedna kropka. |
@@ -696,7 +759,7 @@ Rozszerzyć `testy/e2e/uruchom.cjs`. Selektory `.plansza svg [data-element="…"
 | E15 | Przeciąganie od tła i od strefy, kółko, przyciski, reset | Obraz i strefy poruszają się razem (różnica do 1 px), karta się nie otwiera. |
 | E16 | Szczypanie, puszczenie jednego palca, `pointercancel` | Bez skoku widoku i przypadkowej karty. |
 | E17 | Obrót ekranu, zmiana okna, powrót na zakładkę | Bez NaN i bez podwójnych oznaczeń. |
-| E18 | Cztery kolory mapy | Oryginał: piksele jak w pliku. Pozostałe: tło obrazu ciemne, kreski w kolorze motywu, narożniki widoczne. |
+| E18 | Cztery kolory mapy z obrazem; potem przejście na mapę wektorową i z powrotem | Obszar mapy identyczny co do piksela, zmienia się tylko interfejs. Mapa wektorowa zmienia kolor jak dotychczas i ma linie ekranu. |
 | E19 | Uszkodzony obraz, potem poprawny plik i ponowne wejście na zakładkę | Komunikat, brak stref; za drugim razem mapa się wczytuje. |
 | E20 | Podmieniona mapa z obcym adresem obrazu | Błąd i **zero żądań** do obcego adresu (zliczać, nie tylko blokować). |
 | E21 | Przejście między mapą wektorową i hybrydową, mapa szczegółowa z karty | Działa w obie strony. |
@@ -707,7 +770,7 @@ Dla C1 (dodatek C) osobny test z opóźnionymi ustawieniami, dodany razem z tamt
 
 ### 14.4. Podglądy i regresja wizualna
 
-Zrzuty czterech motywów „Wioski”: zwykły, `--na-start` i `--strefy`. Zrzuty z e2e: Gracz, Admin, podgląd Gracza, wybrane miejsce, telefon i tablet. Obejrzeć je ręcznie. Porównywać punkty obrazu i położenia, a nie całe zrzuty bajt po bajcie — czcionki i wygładzanie różnią się między systemami.
+Zrzuty „Wioski”: zwykły, `--na-start` i `--strefy`. Zrzut całego ekranu w każdym z czterech kolorów. Zrzuty z e2e: Gracz, Admin, podgląd Gracza, wybrane miejsce, telefon i tablet. Obejrzeć je ręcznie. Porównywać punkty obrazu i położenia, a nie całe zrzuty bajt po bajcie — czcionki i wygładzanie różnią się między systemami.
 
 ### 14.5. Reguły bazy i CI
 
@@ -739,8 +802,8 @@ Aplikacja trzyma otwarte wcześniej mapy w pamięci. Przy kilku mapach z dużymi
 2. Uruchomić skrypt i podgląd `--strefy`, poprawić strefy.
 3. W trzech przeglądarkach zalogować konta testowe: Admin, Edytor, Gracz (serwer lokalny, udawany Firebase).
 4. Gracz przybliża mapę i klika karczmę. Edytor dopisuje notatkę. Admin odkrywa miejsce i budynek, potem je zasłania. Gracz widzi każdą zmianę na żywo.
-5. Admin zmienia kolor mapy na zielony i z powrotem.
-6. Powtórzyć krok 4 na telefonie.
+5. Admin zmienia kolor mapy na zielony i z powrotem — obrazek się nie zmienia, zmienia się ekran wokół.
+6. Powtórzyć krok 4 na telefonie i na tablecie użytkownika (model poda po wgraniu mapy): przybliżanie dwoma palcami, przesuwanie przez minutę, trafianie w małe miejsca.
 7. Porównać mapę z oryginalnym obrazkiem i sprawdzić, że nie ma na niej nic niepożądanego.
 
 Test na prawdziwej stronie przeprowadza użytkownik na kampanii testowej.
@@ -751,18 +814,18 @@ Każdy krok kończy się przechodzącymi testami, więc można przerwać po dowo
 
 | Krok | Zakres | Gotowe, gdy |
 |---|---|---|
-| 0 | Odpowiedzi z rozdz. 18 i polecenie wdrożenia | użytkownik odpowiedział |
+| 0 | Odpowiedzi z rozdz. 18 — **są**; polecenie wdrożenia — **brak** | użytkownik zlecił prace |
 | 1 | Poprawka C1 (osobne zadanie) ze zgłoszeniem i testem | ukryte miejsce nie miga przy wolnej sieci |
 | 2 | Skrypt map: obrazy i strefy, testy P01–P24 | obecne mapy bez różnic, testy przechodzą |
-| 3 | Narzędzie do zdjęć, podgląd `--strefy` i błąd uszkodzonego obrazu | zdjęcie z GPS wychodzi czyste |
+| 3 | Narzędzie do obrazków, podgląd `--strefy` i błąd uszkodzonego obrazu | zdjęcie z GPS wychodzi czyste |
 | 4 | Aplikacja: wczytanie, strefy, style, ponowienie po błędzie | działają E01–E07, E15–E17, E19–E20 |
 | 5 | Odkrywanie i kolory | działają E08–E14, E18 |
-| 6 | Mapa „Wioska” w kampanii Wzór, dostosowanie obecnych testów | cały zestaw e2e przechodzi |
-| 7 | Specyfikacja i dokumentacja (rozdz. 13) | żadne miejsce w dokumentacji nie zabrania już obrazów |
-| 8 | Test użytkownika na telefonie i tablecie | decyzja 2a albo 2b potwierdzona |
-| 9 | Pierwsza prawdziwa mapa (osobne polecenie), nota „Wdrożone” w tej analizie | użytkownik zaakceptował podgląd |
+| 6 | Specyfikacja i dokumentacja (rozdz. 13), w tym tabela formatów | żadne miejsce w dokumentacji nie zabrania już obrazów |
+| 7 | Mapa „Wioska” w kampanii Wzór — **po wgraniu obrazka i kopii z numerami** | użytkownik zaakceptował podgląd `--strefy`, cały zestaw e2e przechodzi |
+| 8 | Test użytkownika na tablecie i telefonie | brak zacinania, miejsca dają się trafić |
+| 9 | Nota „Wdrożone” w tej analizie | wymienione także niewykonane testy |
 
-Specyfikację zmienia się w tym samym wypchnięciu co kod map (wymaga tego AGENTS.md), więc kroki 2–7 trafiają na `main` razem.
+Specyfikację zmienia się w tym samym wypchnięciu co kod map (wymaga tego AGENTS.md), więc kroki 2–6 trafiają na `main` razem. Krok 7 może nastąpić później, gdy pojawi się obrazek.
 
 Polecenia (z katalogu głównego repozytorium, dopiero w zadaniu wdrożeniowym):
 
@@ -787,7 +850,9 @@ Opcja `--strefy` i mapa „Wioska” powstaną dopiero przy wdrożeniu.
 - [ ] Działają różne kształty, kilka stref jednego miejsca i nakładające się miejsca.
 - [ ] Karta, indeks, notatki, wyszukiwanie, mapa szczegółowa i role działają jak na obecnych mapach.
 - [ ] Odkrywanie i zasłanianie stref oraz osobnych obrazków działa na żywo, bez mignięcia.
-- [ ] Domyślnie obraz ma oryginalne kolory; pozostałe kolory działają zgodnie z odpowiedzią na pytanie 2.
+- [ ] Obrazek i rysunek na nim mają oryginalne kolory przy każdym ustawieniu; kolor zmienia tylko interfejs.
+- [ ] Obsługiwane formaty obrazów są opisane w dokumentacji i zgodne ze skryptem.
+- [ ] Źródło obrazka mapy przykładowej jest znane, wolno go publikować i jest zapisane w README kampanii.
 - [ ] Skrypt odrzuca niedozwolone i uszkodzone obrazy; aplikacja nie wysyła żądań do obcych adresów.
 - [ ] W mapach dla graczy nie ma metadanych zdjęć ani materiału MG; człowiek obejrzał każdy obraz.
 - [ ] Uszkodzony obraz daje komunikat po polsku, a ponowne wejście na zakładkę próbuje jeszcze raz.
@@ -796,76 +861,111 @@ Opcja `--strefy` i mapa „Wioska” powstaną dopiero przy wdrożeniu.
 - [ ] Wszystkie stare i nowe testy przechodzą, a niewykonane są wymienione.
 - [ ] Specyfikacja, przykłady, README i dziennik zmian są zgodne z kodem; AGENTS.md bez zmian.
 
-## 18. Decyzje do podjęcia (z proponowaną odpowiedzią)
+## 18. Decyzje użytkownika i co z nich wynika
 
-Możesz odpisać krótko: „**wszystko domyślnie**” albo podać tylko numery, które chcesz zmienić, np. „2b, 5 nie”. Na pytania 8–12 potrzebna jest Twoja odpowiedź, bo tylko Ty ją znasz. Propozycje nie są jeszcze udzieloną zgodą na wdrożenie.
+Użytkownik odpowiedział 2026-12-22. Odpowiedzi są przytoczone dosłownie. Pytania 1–10 są zamknięte. Do rozpoczęcia prac brakuje tylko polecenia wdrożenia, a do pierwszej mapy — obrazka (pytania 8, 11 i 12).
 
 ### 18.1. Pytania o działanie
 
 **1. Jak chcesz wskazywać miejsca na obrazku?**
-Przykład: na kopii mapy rysujesz w telefonie kółko wokół karczmy z cyfrą 1 i piszesz „1 – Karczma”.
-* **a) obrysy z numerami na kopii, resztę robi agent AI — proponowane**
-* b) samodzielnie w programie Inkscape
-* c) agent sam szuka miejsc na obrazku, a Ty poprawiasz
-* d) osobna prosta strona do klikania obrysów — wygodna przy wielu mapach, ale to dodatkowe zadanie; można ją dodać później
+> a) obrysy z numerami na kopii, resztę robi agent AI — proponowane
+
+*Wynika z tego:* instrukcja z rozdz. 12.2 a; potrzebny podgląd `--strefy`. Osobna strona do zaznaczania stref nie powstaje.
 
 **2. Co ma się stać z obrazkiem, gdy admin wybierze kolor mapy zielony, bursztynowy albo czerwony?**
-Domyślnie mapa i tak pokazuje się w kolorach oryginału. Pytanie dotyczy tylko sytuacji, gdy admin to zmieni.
-* **a) cały obrazek zmienia się w „ekran” w tym kolorze — proponowane**, o ile nie spowolni Twojego tabletu
-* b) obrazek zawsze w oryginalnych kolorach; dla takich map wybór koloru znika
+> zmienia się tylko interface.
+
+*Wynika z tego:* obrazek i wszystko, co na nim narysowano, mają zawsze oryginalne kolory. Kolor zmienia ekran wokół mapy: pasek, przyciski, indeks i kartę miejsca. Sprawdzone w próbie — obraz mapy jest identyczny przy każdym z czterech ustawień. To rozwiązanie prostsze i bezpieczniejsze niż wcześniejsza propozycja (przemalowanie filtrem): nie grozi spowolnieniem tabletu. Szczegóły: rozdz. 9.3.
 
 **3. Jak oznaczać miejsca, które można kliknąć?**
-* **a) małe narożniki stale, a pełny obrys po najechaniu albo wybraniu — proponowane** (tak wyglądają obecne mapy)
-* b) pełny obrys cały czas — czytelniej, ale zmienia wygląd rysunku
-* c) nic, dopóki gracz nie najedzie — na telefonie trzeba by zgadywać
+> a) małe narożniki stale, a pełny obrys po najechaniu albo wybraniu — proponowane
 
-**4. Odkrywasz miejsce, które jest już narysowane na obrazku (np. studnię, o której karcie gracze jeszcze nie wiedzieli). Czy od razu ma być klikalne?**
-Sam obrazek się nie zmieni, bo studnia była na nim od początku.
-* **a) tak, od razu klikalne, a jego obrys przez kilka sekund świeci — proponowane.** Uwaga: gdy miejsce ponownie zasłonisz, a potem znów odkryjesz, trzeba zaznaczyć także ◈ — tak działa to już dziś
-* b) nie, najpierw tylko widoczne; klikalność włączasz osobno
+*Wynika z tego:* rozdz. 9.1, wariant a.
+
+**4. Odkrywasz miejsce, które jest już narysowane na obrazku. Czy od razu ma być klikalne?**
+> a) tak, od razu klikalne, a jego obrys przez kilka sekund świeci — proponowane.
+
+*Wynika z tego:* takie miejsca mają w manifeście `"widocznyDomyslnie": false` i `"dostepnyDomyslnie": true` (rozdz. 8.1). Po ponownym zasłonięciu i odkryciu trzeba zaznaczyć także ◈, jak dziś.
 
 **5. Czy dodać przykładową mapę „Wioska” do kampanii „Wzór”?**
-Byłaby czwartą zakładką, z wymyśloną ilustracją. Służyłaby jako wzór do kopiowania i do testów.
-* **Tak — proponowane.** Bez niej nowa funkcja nie miałaby stałego testu.
+> Sam potem dodam obrazek (wrzucę do repo do lokalizacji, którą podasz)
+
+*Wynika z tego:* przykładowa mapa powstanie z obrazka użytkownika. Obrazek trafia do folderu **`kampanie/Template/`** pod nazwą **`Obraz_wioska.jpg`** (albo inną zaczynającą się od `Obraz_`, bez spacji i polskich znaków) — instrukcja w rozdz. 12.1. Wdrożenie nie czeka na obrazek: testy używają własnego, małego obrazu testowego (rozdz. 14). Nazwa zakładki i identyfikator mapy zostaną ustalone, gdy będzie wiadomo, co obrazek przedstawia; „Wioska” to nazwa robocza.
 
 **6. Czy dodać małe narzędzie, które czyści zdjęcia (usuwa położenie GPS, zmniejsza, prostuje obrót)?**
-Używałby go głównie agent AI, gdy przekażesz mu zdjęcie.
-* **Tak — proponowane.**
+> Tak — proponowane.
+
+*Wynika z tego:* rozdz. 10.7. Narzędzie zamieni na JPG także obrazki WebP, AVIF, GIF i BMP, bo w takich formatach często zapisują się ilustracje z Internetu.
 
 **7. Czy najpierw naprawić znalezioną przy okazji usterkę obecnej aplikacji?**
-Przy wolnym łączu gracz może przez chwilę zobaczyć miejsce albo zakładkę, które admin ukrył (szczegóły: dodatek C). Nie ma to związku z obrazkami.
-* **Tak, jako osobne, wcześniejsze małe zadanie — proponowane.**
+> Tak, jako osobne, wcześniejsze małe zadanie — proponowane.
+
+*Wynika z tego:* krok 1 w rozdz. 16, opis w dodatku C (C1).
 
 ### 18.2. Pytania o pierwszą mapę
 
-**8. Czy masz już obrazek pierwszej mapy?** Skan czy zdjęcie? JPG, PNG czy inny format?
-*Bez odpowiedzi:* wdrożenie obejmie tylko przykładową „Wioskę”, a prawdziwą mapę dodamy później.
+**8. Czy masz już obrazek pierwszej mapy?**
+> Jeszcze nie mam. Możliwe, że będzie to np. screen z Google Maps albo jakaś ilustracja ze znanego świata fantasy (np. z Gry o Tron).
 
-**9. W której kampanii ma się znaleźć** — w istniejącej (której) czy w nowej? Czy zastępuje obecną mapę, czy jest dodatkową zakładką?
-*Bez odpowiedzi:* dodatkowa zakładka; żadnej obecnej mapy nie zastępujemy.
+*Wynika z tego:* przed wrzuceniem trzeba ustalić, czy wolno ten obrazek publikować. Oba pomysły mają ograniczenia — porównanie i łatwiejsze źródła są w rozdz. 11.3.
 
-**10. Ile mniej więcej miejsc ma być klikalnych i czy któreś mają być do odkrycia później?** Wystarczą liczby, bez opisywania tajemnic.
-*Bez odpowiedzi:* wszystkie wskazane miejsca widoczne i klikalne od początku.
+**9. W której kampanii ma się znaleźć?**
+> we wzorze.
 
-**11. Czy na obrazku są rzeczy, których gracze nie powinni widzieć, i czy wolno go opublikować?** Wystarczy „tak” albo „nie”. Repozytorium jest publiczne, więc obrazek będzie mógł pobrać każdy.
-*Bez odpowiedzi:* obrazek nie trafi do repozytorium.
+*Wynika z tego:* pierwsza mapa i mapa przykładowa to ta sama mapa — czwarta zakładka kampanii „Wzór”. Kampania Iliac się nie zmienia.
 
-**12. Na jakim telefonie lub tablecie możesz sprawdzić mapę po wdrożeniu?** Agent nie ma prawdziwych urządzeń. Od tego testu zależy, czy zostaje odpowiedź 2a.
-*Bez odpowiedzi:* kolorowe wersje obrazka pozostaną oznaczone jako niesprawdzone na urządzeniu.
+**10. Ile mniej więcej miejsc ma być klikalnych i czy któreś mają być do odkrycia później?**
+> Kilka. Tak, żeby zaprezentować możliwości.
 
-### 18.3. Ustalenia techniczne (nie wymagają odpowiedzi)
+*Wynika z tego:* proponowany skład, ok. 7 miejsc:
 
-Obowiązują, jeśli użytkownik nie zdecyduje inaczej. Zawierają też decyzje z pierwszej wersji analizy.
+| Liczba | Rodzaj | Co pokazuje |
+|---|---|---|
+| 3 | widoczne i klikalne, różne kształty stref | zwykłe działanie |
+| 1 | klikalne z dwiema strefami (obiekt i jego podpis) | kilka stref jednego miejsca |
+| 1 | widoczne, ale nieklikalne | admin włącza je polem ◈ |
+| 1 | do odkrycia, już narysowane na obrazku | obrys świeci po odkryciu (odpowiedź 4) |
+| 1 | do odkrycia, z własnym małym rysunkiem dodanym przez agenta | nowy element pojawia się na mapie |
+
+Które obiekty to będą, wskazuje użytkownik obrysami. Agent nie dopisuje miejsc sam.
+
+**11. Czy na obrazku są rzeczy, których gracze nie powinni widzieć, i czy wolno go opublikować?**
+> nie będzie żadnych tajnych informacji.
+
+*Wynika z tego:* warstwa `tylko-mg` nie jest potrzebna. **Druga część pytania — prawo do publikacji — pozostaje otwarta** do czasu wyboru obrazka (rozdz. 11.3).
+
+**12. Na jakim telefonie lub tablecie możesz sprawdzić mapę po wdrożeniu?**
+> Podam Ci model tabletu jak wgram mapę.
+
+*Wynika z tego:* test na tablecie jest krokiem 8 w rozdz. 16. Do tego czasu działanie na prawdziwym urządzeniu jest oznaczone jako niesprawdzone.
+
+**Dodatkowe pytanie użytkownika:**
+> Co do formatu mapy to jaki proponujesz? Trzeba będzie gdzieś w dokumentacji też zapisać jakie są obsługiwane (po wdrożeniu).
+
+*Odpowiedź:* **JPG, dłuższy bok ok. 2400 pikseli, plik do 2 MB.** PNG też jest obsługiwany i dobry dla zrzutów ekranu. Pełna tabela jest w rozdz. 7.2, a miejsca, w których trafi do dokumentacji po wdrożeniu — w rozdz. 13.
+
+### 18.3. Co jeszcze jest potrzebne od użytkownika
+
+| Kiedy | Co |
+|---|---|
+| teraz | polecenie rozpoczęcia prac: najpierw poprawka C1, potem mapy z obrazkiem |
+| przed mapą „Wioska” | obrazek w `kampanie/Template/` i informacja, skąd pochodzi |
+| razem z obrazkiem | kopia z obrysami i numerami oraz lista nazw (w rozmowie, nie w repozytorium) |
+| po wdrożeniu | model tabletu i krótki test (rozdz. 15.3) |
+
+### 18.4. Ustalenia techniczne
+
+Zawierają też decyzje z pierwszej wersji analizy.
 
 | Nr | Sprawa | Ustalenie |
 |---|---|---|
 | T1 | Gdzie jest obraz | Osobny plik obok rysunku źródłowego; w mapie dla graczy zawsze osadzony. |
-| T2 | Formaty | PNG i JPEG, nieruchome. Bez WebP, GIF, SVG. |
+| T2 | Formaty | JPG i PNG, nieruchome. Inne zamienia na JPG narzędzie z rozdz. 10.7. |
 | T3 | Podpis klikalny razem z budynkiem | Tak, jako druga strefa tego samego miejsca. |
 | T4 | Zasłanianie fragmentu wspólnego obrazka | Nie. Bez masek i „mgły wojny”; grafika do odkrycia to osobny obrazek. |
 | T5 | Kilka map z jednego wielkiego obrazka | Nie w pierwszej wersji. Jeden rysunek na zakładkę. |
 | T6 | Przesunięcia i skalowanie warstw | Obsługiwane (zmiana względem pierwszej wersji analizy). |
-| T7 | Limity | Wartości z rozdz. 11.3. |
+| T7 | Limity | Wartości z rozdz. 11.4. |
 | T8 | Kontrola obrazów w aplikacji | Prosta: dozwolony adres, limit, udane odczytanie. Pełna kontrola w skrypcie. |
 | T9 | Edytor map w aplikacji | Nie. |
 | T10 | Baza danych, reguły, logowanie | Bez zmian. |
@@ -873,16 +973,16 @@ Obowiązują, jeśli użytkownik nie zdecyduje inaczej. Zawierają też decyzje 
 
 ## 19. Nakład pracy, niepewności i rekomendacja końcowa
 
-**Nakład.** To średnie rozszerzenie istniejącego mechanizmu, nie przebudowa. Kod próbnej wersji to ok. 340 wierszy i działa. Większą częścią pracy będą testy, przykładowa mapa „Wioska”, specyfikacja i dokumentacja.
+**Nakład.** To średnie rozszerzenie istniejącego mechanizmu, nie przebudowa. Kod próbnej wersji to ok. 340 wierszy i działa. Większą częścią pracy będą testy, specyfikacja, dokumentacja i mapa przykładowa.
 
 | Część | Wielkość | Ryzyko |
 |---|---|---|
 | Poprawka z dodatku C | mała | małe |
 | Skrypt map (obrazy, strefy) | średnia, w większości sprawdzona | małe |
-| Aplikacja (wczytanie, strefy, style, filtr) | mała, w większości sprawdzona | średnie — filtr na tablecie |
-| Podgląd `--strefy` i narzędzie do zdjęć | mała | małe |
-| Przykład „Wioska”, testy, dokumentacja | największa | małe |
-| Strona do zaznaczania stref (tylko przy odpowiedzi 1d) | średnia, osobne zadanie | średnie |
+| Aplikacja (wczytanie, strefy, kolory) | mała, w większości sprawdzona | małe |
+| Podgląd `--strefy` i narzędzie do obrazków | mała | małe |
+| Testy i dokumentacja | największa | małe |
+| Mapa przykładowa z obrazka użytkownika | mała | średnie — zależy od prawa do obrazka |
 
 **Pytania z pierwszej wersji, które próby zamknęły:** sposób zapisu obrazów przez Inkscape, sprawdzanie JPEG bez dodatkowych bibliotek, wykrywanie uszkodzonych obrazów w trzech silnikach, narożniki przy przesuniętych warstwach.
 
@@ -890,18 +990,18 @@ Obowiązują, jeśli użytkownik nie zdecyduje inaczej. Zawierają też decyzje 
 
 | Niepewność | Jak sprawdzić |
 |---|---|
-| Prawdziwy telefon i tablet (gesty, płynność, pamięć), zwłaszcza filtr kolorów | Po wdrożeniu otworzyć „Wioskę” na urządzeniu, przybliżać i przesuwać przez minutę w kolorach oryginału i w zielonym. Jeśli zielony wyraźnie się zacina — wariant 2b. |
+| Prawdziwy telefon i tablet (gesty, płynność, pamięć) | Po dodaniu „Wioski” otworzyć ją na tablecie, przybliżać i przesuwać przez minutę. Jeśli się zacina — zmniejszyć obrazek (np. do 1600 px) i powtórzyć. |
 | Szczypanie dwoma palcami na mapie z obrazem | Test e2e E16 i ręcznie na urządzeniu. Kod gestów się nie zmienia. |
 | Dokładność stref nakładanych przez agenta AI | Pierwsza mapa: porównać podgląd `--strefy` z obrazkiem, policzyć poprawki. |
 | Nowsze wersje Inkscape | Zapisać próbny rysunek i uruchomić skrypt z `--sprawdz`. |
-| Prawdziwy skan użytkownika, pliki HEIC | Przepuścić przez narzędzie z rozdz. 10.7 (HEIC najpierw zapisać jako JPG). |
+| Prawdziwy obrazek użytkownika i prawo do jego publikacji | Po wyborze obrazka: rozdz. 11.3, potem narzędzie z rozdz. 10.7. |
 | Prawdziwa baza | Po publikacji: na kampanii testowej odkryć i zasłonić miejsce, patrząc z drugiego urządzenia jako gracz. |
 
 Dokument nie jest audytem bezpieczeństwa całej aplikacji.
 
 **Rekomendacja końcowa:** wdrożyć wariant A w kolejności z rozdz. 16, zaczynając od poprawki z dodatku C. Użytkownik będzie mógł w jednej kampanii mieszać obecne mapy i zeskanowane ilustracje z klikalnymi miejscami, a dla graczy sposób korzystania się nie zmieni.
 
-**Status końcowy:** niewdrożone. Do rozpoczęcia prac potrzebne są odpowiedzi z rozdz. 18 i osobne polecenie wdrożenia.
+**Status końcowy:** niewdrożone. Decyzje są podjęte (rozdz. 18). Do rozpoczęcia prac potrzebne jest osobne polecenie wdrożenia, a do mapy przykładowej — obrazek.
 
 ## Dodatek A. Wyniki prób (2026-12-22)
 
@@ -918,7 +1018,10 @@ Wszystkie próby wykonano na kopii poza repozytorium, na wymyślonych rysunkach 
 | Aplikacja: klikanie, 13 kroków (prostokąt, dwie strefy, koło, róg poza kołem, miejsce zasłonięte, tło, przeciąganie od strefy, uszkodzony obraz, obcy adres) | wszystkie poprawne, bez błędów w konsoli |
 | Odkrywanie na żywo z osobnym obrazkiem budynku, 6 kroków | wszystkie poprawne; kliknięcie w przezroczysty róg przechodzi do miejsca pod spodem |
 | Próbny `mapa.js` w Firefox 162 i WebKitGTK 2.52 | trafienia, środki, wybór i komunikat o uszkodzonym obrazie takie same jak w Chromium |
-| Filtr kolorów | działa w Chromium, Firefox i WebKitGTK |
+| Kolor mapy zmienia tylko interfejs (decyzja 2) | wycinek ekranu z mapą identyczny co do piksela przy czterech ustawieniach; kolor interfejsu się zmienia; po tej zmianie ponownie 29/29, 18/18 i 89/89, a mapy Wzór i Iliac bez różnic |
+| Obrazek dodany do `kampanie/Template/` bez mapy | testy jednostkowe i skryptu map przechodzą |
+| Zamiana WebP, AVIF, GIF, BMP i PNG na JPG | wszystkie poprawne |
+| Filtr przemalowujący obrazek (wariant odrzucony) | działał w Chromium, Firefox i WebKitGTK |
 | Uszkodzone obrazy w przeglądarkach | ucięty JPEG i śmieci: błąd; **ucięty PNG: brak błędu** — wykrywa go tylko skrypt (suma kontrolna) |
 | Które wypełnienia są klikalne | `transparent`, `fill-opacity:0`, `opacity:0` — tak; `fill="none"` — nie |
 | Inkscape 1.2.2 | zapisuje `xlink:href`, dane łamane co 76 znaków, warstwę z `transform`, dokument w mm; „Obiekt w ścieżkę” gubi `data-strefa` |
@@ -932,7 +1035,7 @@ Płynność i pamięć (Chromium bez okna, procesor spowolniony czterokrotnie; m
 |---|---|---|---|
 | obecna wektorowa „Kraina” | 17 / 33 ms | 630 ms | 196 MB |
 | skan 2400 × 1600 JPG | 17 / 17 ms | 338 ms | 169 MB |
-| skan 2400 × 1600 JPG z filtrem | 17 / 17–18 ms | 348 ms | 180 MB |
+| skan 2400 × 1600 JPG z filtrem (wariant odrzucony) | 17 / 17–18 ms | 348 ms | 180 MB |
 | skan 4200 × 2800 JPG | 17 / 17 ms | 457 ms | 228 MB |
 | skan 4200 × 2800 PNG | 17 / 17 ms | 1822 ms | 261 MB |
 
@@ -1185,17 +1288,44 @@ Wywołanie w pętli `przygotujDekoracje()`, po usunięciu starych `el-dekor`: je
 }
 ~~~
 
-### B.5. Filtr kolorów
+### B.5. Kolory: mapa z obrazem zawsze w oryginale
 
-Papier (jasny) zamienia się w tło ekranu, tusz (ciemny) w kolor fosforu. Dla każdego kanału koloru (R, G, B; wartości 0–1): `d = (fosfor − tlo) × 1,25`, a wiersz macierzy to `−0,2126·d  −0,7152·d  −0,0722·d  0  tlo + 0,93·d`. Kolory `tlo` i `fosfor` jak w `MOTYWY`.
+`przygotuj_mape.py` — mapa z obrazem nie dostaje klas `ds-…` ani reguł motywów:
 
-~~~html
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <filter id="fosfor-zielony" color-interpolation-filters="sRGB" x="0" y="0" width="1" height="1">
-    <feColorMatrix values="-0.1105 -0.3716 -0.0375 0 0.4911  -0.2439 -0.8204 -0.0828 0 1.1099  -0.1407 -0.4733 -0.0478 0 0.6350  0 0 0 1 0"/>
-  </filter>
-  <!-- tak samo fosfor-bursztynowy i fosfor-czerwony -->
-</svg>
+~~~python
+# w przygotuj_mape(), zamiast malarz = Przemalowanie():
+z_obrazem = any(lokalna(e.tag) == "image" for e in svg.iter())
+malarz = Przemalowanie(bez_motywow=z_obrazem)
+
+# Przemalowanie.__init__(self, bez_motywow=False) zapamiętuje self.bez_motywow
+# Przemalowanie.klasa(), na początku:
+#     if self.bez_motywow: return ""
+# dodaj_klase(), na początku:
+#     if not nazwa: return
+# Przemalowanie.arkusz(), po regule z czcionką:
+#     if self.bez_motywow:
+#         linie.append(f"{zakres} .h{{paint-order:stroke;stroke:{obwodka};stroke-width:3px;stroke-linejoin:round}}")
+#         return "\n".join(linie)
+~~~
+
+~~~js
+// mapa.js, wczytaj(), tuż przed this.kontener.append(svg):
+this.kontener.classList.toggle("z-obrazem", Boolean(svg.querySelector("image")));
+
+// kampania.js, przelacz(), po await przygotujMape(mapa) i pokazaniu właściwej planszy:
+obszarMap.classList.toggle("z-obrazem", plansze.get(mapa.id).classList.contains("z-obrazem"));
+~~~
+
+~~~css
+/* rozszerzenie dwóch istniejących reguł */
+.motyw-oryginalny .plansza,
+.plansza.z-obrazem {
+  --klik: #e6007e;
+}
+.motyw-oryginalny .obszar-map > .skan,
+.obszar-map.z-obrazem > .skan {
+  display: none;
+}
 ~~~
 
 ## Dodatek C. Znalezione przy okazji w obecnej aplikacji
