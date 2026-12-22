@@ -23,6 +23,13 @@ const ZOOM_MAX = 6; // największe przybliżenie względem całej mapy…
 const ZOOM_OD_DOMYSLNEGO = 3; // …ale co najmniej 3× od widoku startowego
 const PROG = 5; // px — od tylu zaczyna się przeciąganie (mniej = stuknięcie)
 const MIN_STREFA = 30; // jednostki mapy — minimalny rozmiar strefy kliknięcia
+// Mapy z obrazkiem: tylko JPG i PNG osadzone w pliku mapy. Limity jak w narzedzia/przygotuj_mape.py
+// (5 MB obrazka to ok. 6,7 MB zapisu Base64) — większy obrazek mógłby zawiesić telefon.
+export const OBRAZ_OSADZONY = /^data:image\/(png|jpeg);base64,[A-Za-z0-9+/]/;
+export const MAX_ADRES_OBRAZU = 7 * 2 ** 20;
+export const MAX_PIKSELI = 4096 * 4096;
+const CZAS_OBRAZU = 20000; // ms — tyle najwyżej czekamy na odczytanie obrazka
+const ATRYBUTY_KSZTALTU = ["x", "y", "width", "height", "rx", "ry", "cx", "cy", "r", "points", "d"];
 
 export class PrzegladarkaMapy {
   /**
@@ -52,8 +59,9 @@ export class PrzegladarkaMapy {
 
   /**
    * @param {string} adres plik mapy
-   * @param {Map|null} stany stan elementów (jak w ustawStany) — nadany PRZED wstawieniem
-   *   mapy na stronę, żeby miejsce zasłonięte przed graczem nie mignęło ani na chwilę
+   * @param {Map|function|null} stany stan elementów (jak w ustawStany) albo funkcja, która go
+   *   zwraca — nadany PRZED wstawieniem mapy na stronę, żeby miejsce zasłonięte przed graczem
+   *   nie mignęło ani na chwilę
    */
   async wczytaj(adres, stany = null) {
     const odp = await fetch(adres, { cache: "no-cache" });
@@ -65,6 +73,7 @@ export class PrzegladarkaMapy {
       throw new Error("Plik mapy jest uszkodzony.");
     }
     oczysc(korzen);
+    await sprawdzObrazy(korzen);
     const svg = document.importNode(korzen, true);
     svg.removeAttribute("width");
     svg.removeAttribute("height");
@@ -83,7 +92,9 @@ export class PrzegladarkaMapy {
       if (!this.czesci.has(id)) this.czesci.set(id, []);
       this.czesci.get(id).push(g);
     }
-    if (stany) this.ustawStany(stany);
+    // Stan liczony dopiero teraz (nie przed pobraniem) — w międzyczasie admin mógł coś zasłonić.
+    if (stany) this.ustawStany(typeof stany === "function" ? stany() : stany);
+    this.kontener.classList.toggle("z-obrazem", Boolean(svg.querySelector("image")));
     this.kontener.append(svg);
     this.svg = svg;
     this.podepnijZdarzenia();
@@ -113,6 +124,11 @@ export class PrzegladarkaMapy {
     if (!this.svg) return;
     for (const [id, g] of this.elementy) {
       g.querySelectorAll(".el-dekor").forEach((n) => n.remove());
+      const strefy = [...g.querySelectorAll("[data-strefa]")];
+      if (strefy.length) {
+        this.dekorujStrefy(id, g, strefy);
+        continue;
+      }
       const warstwaStref = document.createElementNS(NS, "g");
       warstwaStref.setAttribute("class", "el-dekor el-strefy");
       const warstwaNaroznikow = document.createElementNS(NS, "g");
@@ -181,6 +197,45 @@ export class PrzegladarkaMapy {
       g.append(warstwaNaroznikow);
     }
     this.dekoracjeGotowe = true;
+  }
+
+  /** Miejsce z jawnymi strefami (mapa hybrydowa): narożniki i obrys każdej strefy, jedna kropka. */
+  dekorujStrefy(id, g, strefy) {
+    g.classList.add("el-ze-strefa");
+    const pola = document.createElementNS(NS, "g");
+    pola.setAttribute("class", "el-dekor el-strefy");
+    const ozdoby = document.createElementNS(NS, "g");
+    ozdoby.setAttribute("class", "el-dekor el-narozniki");
+    let pierwsza = true;
+    for (const s of strefy) {
+      // Obwiednia strefy w układzie grupy (strefa mogła mieć własne przekształcenia).
+      const b = prostokatPoPrzeksztalceniu(s.getBBox(), wzgledem(g, s));
+      if (!b) continue;
+      if (b.w < MIN_STREFA || b.h < MIN_STREFA) {
+        const w = Math.max(MIN_STREFA, b.w);
+        const h = Math.max(MIN_STREFA, b.h);
+        pola.append(prostokat(b.x + b.w / 2 - w / 2, b.y + b.h / 2 - h / 2, w, h, "el-strefa"));
+      }
+      const obrys = document.createElementNS(NS, s.localName);
+      for (const a of ATRYBUTY_KSZTALTU) if (s.hasAttribute(a)) obrys.setAttribute(a, s.getAttribute(a));
+      const m = wzgledem(g, s);
+      obrys.setAttribute("transform", `matrix(${m.a} ${m.b} ${m.c} ${m.d} ${m.e} ${m.f})`);
+      obrys.setAttribute("class", "el-obrys");
+      ozdoby.append(obrys);
+      const naroznik = document.createElementNS(NS, "path");
+      naroznik.setAttribute("d", sciezkaNaroznikow(b.x, b.y, b.w, b.h));
+      naroznik.setAttribute("class", "el-naroznik");
+      ozdoby.append(naroznik);
+      if (pierwsza) {
+        pierwsza = false;
+        const k = wzgledem(this.svg, g);
+        const p = new DOMPoint(b.x + b.w / 2, b.y + b.h / 2).matrixTransform(k);
+        this.srodki.set(id, { x: p.x, y: p.y });
+        ozdoby.append(kropka(b.x + b.w, b.y, null));
+      }
+    }
+    g.insertBefore(pola, g.firstChild);
+    g.append(ozdoby);
   }
 
   // ------------------------------------------------------------- stan elementów
@@ -663,9 +718,48 @@ function oczysc(korzen) {
       const nazwa = a.name.toLowerCase();
       const wartosc = a.value.trim().toLowerCase();
       if (nazwa.startsWith("on")) n.removeAttribute(a.name);
+      else if (nazwa === "href" && n.localName === "image" && n.namespaceURI === NS && OBRAZ_OSADZONY.test(a.value)) continue;
       else if ((nazwa === "href" || nazwa === "xlink:href") && !wartosc.startsWith("#")) n.removeAttribute(a.name);
     }
   }
+}
+
+/** Obrazy mapy hybrydowej: każdy musi być osadzony i dać się odczytać — inaczej mapa się nie otwiera. */
+async function sprawdzObrazy(korzen) {
+  await Promise.all(
+    [...korzen.querySelectorAll("image")].map(async (n) => {
+      const adres = n.getAttribute("href") || "";
+      if (!OBRAZ_OSADZONY.test(adres) || adres.length > MAX_ADRES_OBRAZU) throw new Error("mapa zawiera niedozwolony obraz.");
+      const obraz = new Image();
+      obraz.src = adres;
+      let zegar;
+      try {
+        await Promise.race([obraz.decode(), new Promise((_, nie) => (zegar = setTimeout(nie, CZAS_OBRAZU)))]);
+      } catch {
+        throw new Error("nie da się odczytać obrazu mapy.");
+      } finally {
+        clearTimeout(zegar);
+      }
+      if (obraz.naturalWidth * obraz.naturalHeight > MAX_PIKSELI) throw new Error("obraz mapy jest za duży.");
+      n.setAttribute("decoding", "sync");
+    })
+  );
+}
+
+/** Macierz: układ elementu „z” → układ elementu „do” (działa także z transform warstw). */
+function wzgledem(cel, z) {
+  return cel.getScreenCTM().inverse().multiply(z.getScreenCTM());
+}
+
+function prostokatPoPrzeksztalceniu(b, m) {
+  const p = [[b.x, b.y], [b.x + b.width, b.y], [b.x, b.y + b.height], [b.x + b.width, b.y + b.height]].map(([x, y]) => new DOMPoint(x, y).matrixTransform(m));
+  const xs = p.map((q) => q.x);
+  const ys = p.map((q) => q.y);
+  const x = Math.min(...xs);
+  const y = Math.min(...ys);
+  const w = Math.max(...xs) - x;
+  const h = Math.max(...ys) - y;
+  return [x, y, w, h].every(Number.isFinite) && w > 0 && h > 0 ? { x, y, w, h } : null;
 }
 
 function prostokat(x, y, w, h, klasa) {

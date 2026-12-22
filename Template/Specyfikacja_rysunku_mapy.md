@@ -13,6 +13,7 @@ przykładowe rysunki — dostęp do kodu aplikacji nie jest potrzebny.
 | przykład 1 — mapa krainy fantasy: `Rysunek_kraina.svg` | `Template/Przyklady/Rysunek_kraina.svg` |
 | przykład 2 — plan budynku, szkic grozy: `Rysunek_palac.svg` | `Template/Przyklady/Rysunek_palac.svg` |
 | przykład 3 — mapa taktyczna sci-fi: `Rysunek_pole_bitwy.svg` | `Template/Przyklady/Rysunek_pole_bitwy.svg` |
+| przykład 4 — mapa z obrazkiem: `Rysunek_wioska.svg` i `Obraz_wioska.jpg` | `Template/Przyklady/Rysunek_wioska.svg`, `Template/Przyklady/Obraz_wioska.jpg` |
 
 > Kolumnę „Gdzie jest” dostosowuje osoba, która przekazuje zadanie: w innym
 > repozytorium — właściwe ścieżki, w oknie rozmowy — „plik załączony w rozmowie”.
@@ -28,6 +29,8 @@ przykładowe rysunki — dostęp do kodu aplikacji nie jest potrzebny.
 > Miejsce, które admin ma **odkryć graczom w trakcie gry** (np. kryjówkę, ukryte
 > przejście), rysuje się jak zwykłe miejsce — z pełnym tłem pod spodem — i zgłasza
 > jako „do odkrycia” ([rozdział 5.7](#57-miejsca-do-odkrycia-na-start-zasłonięte)).
+> Mapą może być też **gotowy obrazek** (JPG albo PNG) z nałożonymi strefami kliknięcia —
+> [rozdział 18](#18-mapy-z-obrazkiem).
 > Oddajesz plik `.svg` i listę miejsc ([rozdział 11](#11-co-oddajesz-rysunek-i-dane-do-manifestu)).
 > Na koniec przejdź listę kontrolną ([rozdział 15](#15-lista-kontrolna)).
 
@@ -52,6 +55,7 @@ przykładowe rysunki — dostęp do kodu aplikacji nie jest potrzebny.
 15. [Lista kontrolna](#15-lista-kontrolna)
 16. [Pełny przykład](#16-pełny-przykład)
 17. [Praktyczne wskazówki (z rysowania przykładowych map)](#17-praktyczne-wskazówki-z-rysowania-przykładowych-map)
+18. [Mapy z obrazkiem](#18-mapy-z-obrazkiem) — formaty JPG i PNG, wielkość, strefy kliknięcia
 
 ---
 
@@ -75,7 +79,7 @@ ale **nie jest to strona HTML**:
 
 * **jeden rysunek z kilkoma panelami** — każda mapa (zakładka w aplikacji) to
   prostokątny fragment rysunku (`obszar`);
-* **osobny plik na każdą mapę** (tak są zrobione wszystkie trzy przykłady) — wtedy
+* **osobny plik na każdą mapę** (tak są zrobione wszystkie przykłady) — wtedy
   `obszar` mapy obejmuje cały rysunek (`"0 0 szerokość wysokość"` z `viewBox`).
   Prostsze: nie trzeba pilnować granic paneli (rozdział 4).
 
@@ -116,14 +120,18 @@ Rysunek nie trafia do graczy wprost. Osoba prowadząca aplikację przepuszcza go
 8. Dokleja nazwę mapy na początek każdego atrybutu `id` (np. `piasek` →
    `okolice-piasek`) i poprawia odwołania `url(#…)` oraz `href="#…"`.
 9. Przycina rysunek do obszaru (zaokrąglone rogi) i zapisuje plik mapy.
+   Na mapie z obrazkiem (rozdział 18) kroku 7 nie ma: obrazek i rysunek na nim zostają w
+   swoich kolorach. Zamiast tego sprawdza obrazki, usuwa z nich dane niewidoczne (np. GPS),
+   osadza je w pliku mapy i zamienia strefy kliknięcia w przezroczyste kształty.
 10. Porównuje miejsca z rysunku z manifestem kampanii (lista miejsc z nazwami i
     ustawieniami) i wypisuje raport — także listę miejsc do odkrycia.
 
 **Aplikacja** przy wczytaniu mapy:
 
 * usuwa `<script>`, `<foreignObject>`, `<iframe>`, `<object>`, `<embed>`, atrybuty
-  `on…` i każdy `href`, który nie zaczyna się od `#` (czyli wszystkie odnośniki
-  i obrazki z zewnątrz albo `data:`);
+  `on…` i każdy `href`, który nie zaczyna się od `#` (czyli wszystkie odnośniki i adresy
+  zewnętrzne). Jedyny wyjątek to obrazek PNG albo JPG osadzony w mapie przez narzędzie
+  przygotowania map (rozdział 18); mapa z innym obrazkiem się nie otworzy;
 * każdą grupę `data-element`, którą manifest i admin pozwalają kliknąć, zamienia w
   przycisk: dodaje **przezroczyste strefy kliknięcia** (pod napisami, grube pasy
   wzdłuż linii, co najmniej 30×30 jednostek dla małych miejsc), **złote narożniki**
@@ -250,7 +258,8 @@ zapisany jako `"x y szerokość wysokość"` w jednostkach `viewBox`.
 
 ### 5.4 Podpis i strefa kliknięcia
 
-* Każde miejsce powinno mieć **podpis `<text>`** w swojej grupie. Aplikacja rysuje
+* Każde miejsce powinno mieć **podpis `<text>`** w swojej grupie (nie dotyczy miejsc ze
+  strefami na mapie z obrazkiem — rozdział 18.4). Aplikacja rysuje
   złote narożniki wokół napisu (napisów) o **największym `font-size` w grupie** i
   stawia czerwoną kropkę w prawym górnym rogu pierwszego z nich. Główna nazwa
   miejsca musi więc mieć największą czcionkę w grupie; dopiski (np. „ruiny”) — mniejszą.
@@ -467,9 +476,10 @@ czytelny na liniach i deseniach. W rysunku zdefiniuj ją w `<defs>`:
 
 **Nazwy klas zarezerwowane** — nie nadawaj ich elementom rysunku: `el`, `el-…`
 (m.in. `el-dostepny`, `el-niewidoczny`, `el-zasloniety`, `el-odkryte`), `ds-…`,
-`wybrany`, `mapa-slate`, `motyw-…`, `plansza` (używa ich aplikacja) oraz `mg`, `mg-…`,
+`wybrany`, `mapa-slate`, `motyw-…`, `z-obrazem`, `plansza` (używa ich aplikacja) oraz `mg`, `mg-…`,
 `…-mg` (kontrola bezpieczeństwa). `tylko-mg` — wyłącznie dla treści MG.
 **Atrybuty zarezerwowane:** `data-element` (rozdział 5), `data-nalezy-do` (5.8),
+`data-strefa` (18.4),
 `data-mapa`, `data-wersja` (nadawane przy przygotowaniu map) — tylko w tych znaczeniach.
 
 ---
@@ -592,7 +602,7 @@ Dodatkowo duże powierzchnie są **przygaszane**, żeby nie oślepiały:
 | `style` (atrybut w elemencie) | ✅ | tylko proste właściwości (`fill`, `stroke`, …) |
 | `<style>` (arkusz) | ⚠️ | tylko reguła `.h`, najlepiej w `<defs>` (rozdział 7); brany jest z niej tylko kolor obwódki, a **każdy** arkusz jest usuwany (w dowolnym miejscu rysunku) — kolorów innych elementów w nim nie definiuj |
 | `use`, `symbol` | ❌ | `<use>` na najwyższym poziomie **znika** z map (sprawdzone); powiel kształty zamiast odwołań |
-| `image` | ❌ | aplikacja usuwa obrazki z zewnątrz i `data:` — mapa ma być w pełni wektorowa |
+| `image` | ⚠️ | tylko na mapie z obrazkiem, według zasad z rozdziału 18 (JPG albo PNG leżący obok rysunku); adresy internetowe i inne formaty są odrzucane |
 | `filter`, `mask` | ❌ | rozdział 8.5 |
 | `textPath` | ❌ | niepewne strefy kliknięcia i narożniki |
 | zagnieżdżony `svg`, `switch`, `foreignObject`, `iframe`, `object`, `embed` | ❌ | |
@@ -707,6 +717,9 @@ musi się zgadzać z rysunkiem.
 | przygotowanie map zatrzymuje się na „czerwonej linii przerywanej” | przerywana linia w czerwonym odcieniu poza `tylko-mg` | jeśli to MG — do `tylko-mg`; jeśli dla graczy — zmień kolor na nieczerwony |
 | po zasłonięciu miejsca na mapie gracza jest dziura albo podejrzanie pusty obszar | pod miejscem do odkrycia nie ma pełnego tła | dorysuj tło pod miejscem (rozdział 5.7, zasada 2) |
 | po zasłonięciu dalej widać część miejsca (ścieżkę, napis, otwór w ścianie) | ta część leży poza grupą `data-element` | przenieś ją do grupy albo do grupy `data-nalezy-do` (5.8) |
+| mapa z obrazkiem otwiera się za bardzo przybliżona, a przygotowanie map zgłasza zły „dłuższy bok mapy” | w `viewBox` wpisano piksele obrazka | dłuższy bok `viewBox` 1000–1600 jednostek (rozdział 18.3) |
+| kliknięcie w budynek na obrazku nic nie robi, a obok — otwiera kartę | strefa podana w pikselach obrazka albo obrazek podmieniony na inny kadr | przelicz współrzędne (rozdział 18.4) |
+| po zasłonięciu miejsca budynek dalej widać na obrazku | budynek jest częścią obrazka tła | dwa obrazki (rozdział 18.5) |
 | miejsce do odkrycia widać u graczy od początku | nie zostało zgłoszone jako „do odkrycia” (brak `"widocznyDomyslnie": false` w manifeście) albo admin już je odkrył | zgłoś je w liście miejsc (rozdział 11) |
 
 ---
@@ -732,7 +745,7 @@ Plik:
 
 - [ ] samodzielny plik `.svg` (nie HTML), korzeń `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 W H">`
 - [ ] poprawny XML: zamknięte znaczniki, brak `&nbsp;` i innych encji HTML, UTF-8
-- [ ] brak `<image>`, `<use>`, `<filter>`, `<mask>`, `<script>`, `<foreignObject>`, odnośników, animacji
+- [ ] brak `<use>`, `<filter>`, `<mask>`, `<script>`, `<foreignObject>`, odnośników, animacji; `<image>` tylko na mapie z obrazkiem (lista kontrolna w rozdziale 18.7)
 - [ ] `<style>` (jeśli jest) tylko z regułą `.h`, w `<defs>`; brak skrótu `style="font: …"`
 
 Układ:
@@ -1065,3 +1078,163 @@ Przy ich rysowaniu wyszło:
   samej mapie. Gdyby występowało tylko przy miejscu do odkrycia, zdradzałoby je.
 * Sprawdzaj oba stany: z odkrytymi miejscami (napisy nie nachodzą na inne) i bez nich
   (bez dziur, bez śladów).
+
+---
+
+## 18. Mapy z obrazkiem
+
+Mapą może być też **zwykły obrazek** — zdjęcie odręcznego rysunku, skan, ilustracja,
+mapa z generatora. Obrazek jest tłem, a na nim leżą niewidoczne **strefy kliknięcia**.
+Gracz widzi oryginalny obrazek i klika w narysowane na nim budynki.
+
+Plik, który oddajesz, to nadal **rysunek SVG** — tylko zamiast setek kształtów ma jeden
+element `<image>` i strefy. Obowiązują wszystkie zasady z poprzednich rozdziałów
+(identyfikatory, `tylko-mg`, miejsca do odkrycia, lista miejsc), chyba że ten rozdział
+mówi inaczej. Przykład: `Rysunek_wioska.svg` z obrazkiem `Obraz_wioska.jpg`.
+
+**Nie poprawiaj obrazka i niczego na nim nie dorysowuj**, jeśli użytkownik o to nie
+prosi. Zaznaczasz tylko miejsca, które już na nim są.
+
+### 18.1 Obsługiwane formaty obrazka
+
+| Format | Na mapie | Uwagi |
+|---|---|---|
+| **JPG** (`.jpg`, `.jpeg`) | **tak — zalecany** | zdjęcia, skany, ilustracje; najmniejszy plik i najszybsze otwieranie |
+| **PNG** (`.png`) | **tak** | zrzuty ekranu, rysunki kreskowe, obrazki z przezroczystym tłem; duże zdjęcie w PNG otwiera się kilka razy dłużej niż w JPG |
+| WebP, AVIF, GIF, BMP | nie wprost | trzeba je najpierw zamienić na JPG albo PNG |
+| HEIC (zdjęcia z iPhone'a) | nie | zapisać w telefonie jako JPG |
+| PDF, TIFF, pliki programów graficznych | nie | wyeksportować do JPG albo PNG |
+| animacje (GIF, APNG) | nie | mapa jest nieruchoma |
+| JPG w kolorach do druku (CMYK) | nie | zapisać jako zwykły JPG (RGB) |
+
+### 18.2 Wielkość obrazka
+
+| Co | Zalecane | Granica (powyżej — błąd) |
+|---|---|---|
+| Dłuższy bok obrazka | 1600–3000 px | 8192 px |
+| Liczba pikseli jednego obrazka (szerokość × wysokość) | 4–8 mln | 16,8 mln |
+| Wielkość jednego pliku | 0,3–2 MB | 5 MB |
+| Wszystkie obrazki jednej mapy razem — wielkość | do 3 MB | 8 MB |
+| Wszystkie obrazki jednej mapy razem — piksele | jak najmniej | 20 mln |
+| Liczba obrazków na jednej mapie | tło + potrzebne warstwy | 32 |
+
+* Większy obrazek działa, ale mapa otwiera się wolniej i zajmuje więcej pamięci telefonu
+  (16,8 mln pikseli to ok. 67 MB pamięci).
+* Obrazek mniejszy niż ok. 1500 pikseli będzie nieostry po przybliżeniu. Przygotowanie map
+  ostrzega, gdy na jednostkę mapy przypada mniej niż 1,3 piksela.
+* Przygotowanie map **samo niczego nie zmniejsza** — obrazek na mapie jest dokładnie taki
+  jak w pliku. Usuwane są tylko dane niewidoczne: miejsce wykonania zdjęcia (GPS), data,
+  model telefonu, miniaturka, komentarze i wszystko, co dopisano po końcu obrazu.
+
+### 18.3 Wymiary rysunku i wstawienie obrazka
+
+```xml
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <image x="0" y="0" width="1200" height="800" href="Obraz_osada.jpg"/>
+  <!-- … strefy … -->
+</svg>
+```
+
+* **Dłuższy bok `viewBox` to 1000–1600 jednostek — niezależnie od liczby pikseli obrazka**
+  (dozwolone 800–2000, poza tym zakresem przygotowanie map się zatrzyma). Obrazek
+  2400 × 1600 px wstawia się jako 1200 × 800 jednostek. Wpisanie pikseli (`0 0 2400 1600`)
+  to najczęstszy błąd: mapa otwierałaby się za bardzo przybliżona.
+* **Drugi bok liczy się z proporcji obrazka:** wysokość = szerokość mapy × wysokość obrazka
+  ÷ szerokość obrazka. Przykład (Wioska): 1600 × 2706 ÷ 6198 = 698,5. Obrazek rozciągnięty
+  o więcej niż 1% jest odrzucany.
+* **Jeden rysunek na mapę**, `obszar` w manifeście = cały `viewBox`.
+* **`href` to sama nazwa pliku leżącego obok rysunku**: litery bez polskich znaków, cyfry,
+  `_`, `-` i końcówka. Bez folderów, bez adresów internetowych. Dozwolony jest też obrazek
+  osadzony w rysunku (`data:image/png;base64,…` albo `data:image/jpeg;base64,…`).
+* **Obrazek nie może wystawać poza mapę** (tolerancja 1 jednostka) ani być ukryty lub
+  przycięty (`display`, `visibility`, `clip-path`, `mask`). Schowany kawałek i tak
+  trafiłby do publicznego pliku — przytnij sam obrazek w programie graficznym.
+* Obrazek nie może leżeć w `<defs>`, deseniu, masce ani symbolu.
+* Zdjęcie obrócone tylko znacznikiem aparatu jest odrzucane — zapisz je ponownie po obróceniu.
+
+### 18.4 Strefa kliknięcia: `data-strefa="true"`
+
+Strefa to kształt obrysowujący miejsce na obrazku. Leży w grupie miejsca `data-element`:
+
+```xml
+<g data-element="osada-karczma">
+  <title>Karczma</title>
+  <rect data-strefa="true" x="210" y="290" width="95" height="60" fill="#00c8ff" fill-opacity="0.35"/>
+</g>
+```
+
+* **Kształty:** `rect` (prostokąt), `circle` (koło), `ellipse` (elipsa), `polygon`
+  (wielokąt), `path` (dowolny kształt). Na innych elementach `data-strefa` to błąd.
+* **Kolor strefy jest tylko dla Ciebie** — pomaga przy rysowaniu. W mapie dla graczy
+  zostaje sam kształt, całkiem przezroczysty. Wyjątek: czerwona linia przerywana dalej
+  oznacza materiał MG i zatrzymuje pracę (rozdział 6.3).
+* **Współrzędne w jednostkach mapy, nie w pikselach obrazka.** Przelicznik: jednostki =
+  piksele × szerokość mapy ÷ szerokość obrazka. Przykład (Wioska): punkt 3000, 1500 px →
+  3000 × 1600 ÷ 6198 = 774,4 oraz 1500 × 1600 ÷ 6198 = 387,2.
+* **Gdy miejsce ma strefy, klikalne są tylko one.** Reszta obrazka nie reaguje.
+* **Kilka stref jednego miejsca** (np. budynek i podpis pod nim albo pole przecięte drogą)
+  to kilka kształtów w **jednej** grupie — wszystkie otwierają tę samą kartę. **Pierwsza
+  strefa jest główna**: na nią ustawia się mapa po wybraniu miejsca z indeksu i przy niej
+  stoi czerwona kropka „są notatki”.
+* **Kolejność:** duży obszar (las, jezioro) wcześniej w pliku, małe miejsce leżące na nim —
+  później. Inaczej duży zasłoni mały.
+* **Wielkość:** strefę mniejszą niż 30 × 30 jednostek aplikacja sama poszerza do 30, żeby
+  dało się w nią trafić palcem. Między małymi budynkami zostaw więc odstęp. Strefa mniejsza
+  niż 2 × 2 jednostki, ze środkiem poza mapą albo z błędnymi liczbami to błąd.
+* **Podpis `<text>` nie jest potrzebny** — nazwę podaje manifest, a narożniki aplikacja
+  rysuje wokół strefy. `<title>` w grupie wpisz jak zawsze (rozdział 5.3).
+* Przekształcenia (`transform`) stref i warstw są uwzględniane.
+
+**Co widzi gracz:** przy klikalnym miejscu małe narożniki wokół każdej strefy; po
+najechaniu, wybraniu albo dojściu klawiszem Tab — pełny obrys kształtu.
+
+### 18.5 Ukrywanie miejsc na mapie z obrazkiem
+
+**Zasłonięcie strefy nie usuwa tego, co jest narysowane na obrazku.** Są dwa przypadki:
+
+| Czego chcesz | Jak to zrobić | Co widzi gracz przed odkryciem |
+|---|---|---|
+| obiekt **jest na obrazku**, a gracze mają nie wiedzieć, że jest ważny | zwykła grupa ze strefą i `"widocznyDomyslnie": false` | sam obrazek — bez narożników, obrysu i wpisu w indeksie. Budynek widać jak każdy inny |
+| obiekt ma się **pojawić dopiero po odkryciu** | dwa obrazki: tło **bez** obiektu i sam obiekt jako PNG z przezroczystym tłem, w grupie miejsca razem ze strefą | tło bez obiektu |
+
+Drugi przypadek:
+
+```xml
+<g data-element="osada-wieza">
+  <title>Wieża</title>
+  <image x="960" y="120" width="120" height="160" href="Obraz_wieza.png"/>
+  <polygon data-strefa="true" points="1020,125 1070,275 970,275" fill="#00c8ff"/>
+</g>
+```
+
+Jeśli jest tylko obrazek z budynkiem, trzeba go najpierw zamalować na kopii — decyduje o
+tym użytkownik. Przy miejscu ze strefą zwykle warto dać `"dostepnyDomyslnie": true`: po
+odkryciu od razu da się je kliknąć, a jego obrys świeci przez kilka sekund (inaczej na
+obrazku nic by się nie zmieniło).
+
+### 18.6 Kolory
+
+Mapa z obrazkiem jest **zawsze w swoich kolorach**. Wybór koloru mapy przez admina
+(zielony, bursztynowy, czerwony) zmienia tylko ekran wokół niej. Rozdział 8.2 (motywy
+fosforu) nie dotyczy więc takiej mapy, także kształtów i napisów narysowanych na obrazku.
+Zwykłe miejsca wektorowe (bez `data-strefa`, z podpisem) mogą leżeć na obrazku obok miejsc
+ze strefami.
+
+### 18.7 Zanim oddasz mapę z obrazkiem
+
+**Przygotowanie map nie widzi, co jest na obrazku.** Kontrola materiału MG (rozdział 6.3)
+sprawdza napisy i linie rysunku, ale nie piksele. Obejrzyj obrazek w pełnej wielkości:
+
+- [ ] na obrazku nie ma dopisków dla MG ani niczego, czego gracze nie mogą zobaczyć
+- [ ] obrazek wolno publikować (własny, z generatora, który na to pozwala, albo za zgodą
+      autora); zapisane jest, skąd pochodzi
+- [ ] zdjęcie nie zawiera miejsca wykonania — **plik obrazka też leży w publicznym
+      repozytorium**, a czyszczenie dotyczy tylko mapy dla graczy
+- [ ] format JPG albo PNG, wielkość w granicach z tabeli 18.2
+- [ ] dłuższy bok `viewBox` 1000–1600, proporcje jak w obrazku
+- [ ] każda strefa leży na swoim obiekcie (obejrzyj rysunek z kolorowymi strefami)
+- [ ] duże strefy zapisane przed małymi; małe nie nachodzą na siebie po poszerzeniu do 30 × 30
+- [ ] obrazek bez poprawek i dorysowanych elementów, o które użytkownik nie prosił
+
+Przy wymianie obrazka: **ten sam kadr i proporcje** — strefy zostają bez zmian; **inny
+kadr** — trzeba przesunąć strefy i sprawdzić je od nowa.

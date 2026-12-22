@@ -249,6 +249,8 @@ class TestPrzygotujMape(unittest.TestCase):
                     shutil.copy(folder / "kampania.json", kopia)
                     for m in mapy:
                         shutil.copy(folder / m["zrodlo"]["plik"], kopia)
+                    for obrazek in folder.glob("Obraz_*"):  # tła map z obrazkiem leżą obok rysunku
+                        shutil.copy(obrazek, kopia)
                     kod, wyjscie = uruchom(str(kopia))
                     self.assertEqual(kod, 0, wyjscie)
                     for m in mapy:
@@ -266,8 +268,12 @@ class TestMapGraczy(unittest.TestCase):
     def test_przyklady_w_template_takie_same_jak_rysunki_kampanii_wzor(self):
         # Template/Przyklady/ — kopie rysunków kampanii Wzór dla agentów rysujących mapy.
         # Generatory (kampanie/Template/generator/) zapisują oba miejsca naraz.
-        przyklady = sorted((KORZEN / "Template" / "Przyklady").glob("Rysunek_*.svg"))
-        oryginaly = sorted((KORZEN / "kampanie" / "Template").glob("Rysunek_*.svg"))
+        # Obraz_* — tła map z obrazkiem (bez nich rysunek jest bezużyteczny).
+        def pliki(folder):
+            return sorted(p for wzor in ("Rysunek_*.svg", "Obraz_*") for p in folder.glob(wzor))
+
+        przyklady = pliki(KORZEN / "Template" / "Przyklady")
+        oryginaly = pliki(KORZEN / "kampanie" / "Template")
         self.assertEqual([p.name for p in przyklady], [p.name for p in oryginaly], "inny zestaw rysunków w Template/Przyklady/")
         for kopia in przyklady:
             with self.subTest(rysunek=kopia.name):

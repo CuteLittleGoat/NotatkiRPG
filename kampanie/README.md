@@ -1,13 +1,18 @@
 # Kampanie — mapy i manifesty
 
-Każda kampania ma tu własny folder, np. `kampanie/Iliac/`, i
-wpis w rejestrze [`kampanie.json`](../kampanie.json) w katalogu głównym. **Kolejność
-wpisów w rejestrze = kolejność kampanii na liście „WYBIERZ KAMPANIĘ”** (dlatego
-kampania przykładowa „Wzór” jest wpisana jako pierwsza).
+Każda kampania ma tu własny folder, np. `kampanie/Iliac/`, i wpis w rejestrze [`kampanie.json`](../kampanie.json) w katalogu głównym.
+
+> **Zaczynasz?** Dodanie mapy (z obrazka albo narysowanej), miejsc klikalnych i miejsc do
+> odkrycia krok po kroku, z gotowymi wpisami i poleceniami dla agenta AI:
+> [`dokumentacja/Dodawanie_map_i_miejsc.md`](../dokumentacja/Dodawanie_map_i_miejsc.md).
+> Ten plik to skrócony opis i spis pól manifestu.
+
+**Kolejność wpisów w rejestrze = kolejność kampanii na liście „WYBIERZ KAMPANIĘ”**
+(dlatego kampania przykładowa „Wzór” jest wpisana jako pierwsza).
 
 | Folder | Kampania |
 |---|---|
-| [`Template/`](Template/README.md) | **Wzór** — kampania przykładowa: prezentacja aplikacji i wzór do kopiowania (3 mapy w różnych stylach, generatory rysunków) |
+| [`Template/`](Template/README.md) | **Wzór** — kampania przykładowa: prezentacja aplikacji i wzór do kopiowania (4 mapy: trzy narysowane i jedna z obrazka; generatory rysunków) |
 | [`Iliac/`](Iliac/README.md) | **Kopiec Iliac** (Warhammer 40,000 / Wrath & Glory) |
 
 ## Co jest w folderze kampanii
@@ -17,7 +22,8 @@ kampania przykładowa „Wzór” jest wpisana jako pierwsza).
 | `kampania.json` | **manifest** — mapy (zakładki), miejsca, nazwy, opisy, ustawienia domyślne |
 | `mapa_*.svg` | mapy dla graczy w stylu Data-Slate — **robi je skrypt**, nie edytuj ręcznie |
 | rysunek od MG, np. `Rysunki_*.svg` | wzór od Mistrza Gry, **zawiera spoilery** — aplikacja go nie wczytuje (jeden rysunek z panelami albo osobny plik na każdą mapę) |
-| `README.md` | opis kampanii |
+| `Obraz_*.jpg`, `Obraz_*.png` (nieobowiązkowe) | obrazki, z których zrobiono mapy — leżą obok rysunku, który ich używa. Aplikacja ich nie wczytuje: skrypt wkłada obrazek do pliku `mapa_*.svg` |
+| `README.md` | opis kampanii (także źródło obrazków) |
 | `generator/` (nieobowiązkowy) | skrypty, które rysują rysunek od MG (tak jest w kampanii Wzór) |
 
 Aplikacja wczytuje tylko manifest i pliki map wskazane w manifeście. Rysunki od MG
@@ -29,6 +35,11 @@ Pełna specyfikacja rysunku (format pliku, znaczniki, kolory, zakazy, miejsca do
 odkrycia, lista kontrolna, przykład):
 [`Template/Specyfikacja_rysunku_mapy.md`](../Template/Specyfikacja_rysunku_mapy.md);
 przykładowe rysunki i polecenie dla innego agenta AI: folder [`Template/`](../Template/README.md).
+
+**Mapą może być też gotowy obrazek** (JPG albo PNG) z nałożonymi strefami kliknięcia
+`data-strefa="true"` — zasady, formaty i limity: specyfikacja,
+[rozdział 18](../Template/Specyfikacja_rysunku_mapy.md#18-mapy-z-obrazkiem); przykład:
+mapa Wioska w kampanii „Wzór”.
 
 Żeby skrypt sam zrobił z rysunku mapę dla graczy, rysunek SVG musi mieć znaczniki:
 
@@ -108,6 +119,13 @@ polecenie dla agenta AI, typowe sytuacje, widoczność nowych miejsc, lista kont
    node narzedzia/podglad_mapy.cjs kampanie/Iliac/mapa_okolice.svg --na-start
    ```
 
+   Na mapie z obrazkiem obejrzyj też strefy kliknięcia — skrypt nie wykryje, że strefa
+   leży obok budynku:
+
+   ```bash
+   node narzedzia/podglad_mapy.cjs kampanie/Template/mapa_wioska.svg --strefy
+   ```
+
 6. Zapisz zmiany i wypchnij je na `main` — strona opublikuje się sama.
 
 **Zmiana nazwy miejsca:** zmień `nazwa` w manifeście, a starą nazwę dopisz do
@@ -137,7 +155,7 @@ polecenie dla agenta AI, typowe sytuacje, widoczność nowych miejsc, lista kont
 1. Utwórz folder `kampanie/NazwaKampanii/`.
 2. Skopiuj do niego szablon [`narzedzia/szablon_kampanii/kampania.json`](../narzedzia/szablon_kampanii/kampania.json)
    i uzupełnij (opis pól niżej). Wgraj rysunek od MG ze znacznikami. Pełny, działający
-   przykład (manifest z trzema mapami i 45 miejscami — w tym 8 do odkrycia — rysunki,
+   przykład (manifest z czterema mapami i 56 miejscami — w tym 9 do odkrycia — rysunki,
    opis) jest w
    [`Template/`](Template/README.md) — można też skopiować cały ten folder i go przerobić.
 3. Dopisz kampanię do [`kampanie.json`](../kampanie.json) — w miejscu, w którym ma
@@ -161,7 +179,7 @@ polecenie dla agenta AI, typowe sytuacje, widoczność nowych miejsc, lista kont
 | `kolor` | kolor interface (ekranu poza mapami): `zielony`, `bursztynowy` albo `czerwony`; brak pola = `zielony` (admin może zmienić w aplikacji) |
 | `mapy[]` | zakładki z mapami, w kolejności wyświetlania |
 | `mapy[].id`, `nazwa`, `plik` | identyfikator mapy, nazwa zakładki, plik mapy dla graczy |
-| `mapy[].kolor` | kolor ekranu na tej mapie: `oryginalny` (mapa w kolorach rysunku, interfejs zielony), `zielony`, `bursztynowy` albo `czerwony`; brak pola = `oryginalny` (admin może zmienić w aplikacji) |
+| `mapy[].kolor` | kolor tej mapy i ekranu wokół niej (na mapie z obrazkiem — tylko ekranu wokół): `oryginalny` (mapa w kolorach rysunku, interfejs zielony), `zielony`, `bursztynowy` albo `czerwony`; brak pola = `oryginalny` (admin może zmienić w aplikacji) |
 | `mapy[].widocznaDomyslnie` | czy gracze widzą zakładkę, dopóki admin tego nie zmieni |
 | `mapy[].start` | punkt `{x, y}` rysunku, na którym mapa otwiera się na małym ekranie |
 | `mapy[].zrodlo` | dla skryptu: `plik` (rysunek MG) i `obszar` (`"x y szerokość wysokość"` — fragment rysunku z tą mapą). Aplikacja z tego nie korzysta. |

@@ -35,6 +35,7 @@ import {
 } from "../aplikacja/js/sesja.js";
 import { MOTYWY, MOTYWY_EKRANU } from "../aplikacja/js/konfiguracja.js";
 import { Stan } from "../aplikacja/js/stan.js";
+import { OBRAZ_OSADZONY } from "../aplikacja/js/mapa.js";
 
 // Udawane klasy SDK (te same nazwy pól co w Firestore).
 class Timestamp {
@@ -410,6 +411,26 @@ test("miejsca: „widoczne” i „klikalne” — domyślne z manifestu, klikal
   stan.podgladGracza = true;
   assert.equal(stan.elementWidocznyDlaUzytkownika(e.zasloniete), false);
   assert.equal(stan.elementDlaUzytkownika(e.zasloniete), false);
+});
+
+test("mapa z obrazkiem: przechodzi tylko osadzony JPG i PNG", () => {
+  for (const dobry of ["data:image/png;base64,iVBORw0KGgo", "data:image/jpeg;base64,/9j/4AAQ"]) assert.ok(OBRAZ_OSADZONY.test(dobry), dobry);
+  for (const zly of [
+    "https://obcy.example/a.png",
+    "//obcy.example/a.png",
+    "Obraz_wioska.jpg",
+    "blob:https://obcy.example/1",
+    "javascript:alert(1)",
+    "data:text/html;base64,PGI+",
+    "data:image/svg+xml;base64,PHN2Zz4=",
+    "data:image/gif;base64,R0lGODlh",
+    "data:image/png,surowe",
+    "data:image/png;base64,",
+    " data:image/png;base64,iVBORw0KGgo",
+    ""
+  ]) {
+    assert.ok(!OBRAZ_OSADZONY.test(zly), zly);
+  }
 });
 
 console.log(`\nWynik: ${ok}/${ok + zle} testów OK.`);

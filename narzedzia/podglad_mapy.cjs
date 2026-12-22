@@ -15,6 +15,11 @@
 //                  kampania.json z folderu pliku: "widocznyDomyslnie": false) i bez ich grup
 //                  data-nalezy-do. Obrazki dostają w nazwie „_na-start”. Pozwala sprawdzić, czy pod
 //                  zasłoniętym miejscem jest pełne tło (Template/Specyfikacja_rysunku_mapy.md, 5.7).
+//   --strefy       mapy z obrazkiem: na mapie narysowane i ponumerowane strefy kliknięcia, a w
+//                  wierszu poleceń lista „numer — miejsce”. Bez --motywy tylko jeden obrazek
+//                  (kolory oryginału). Obrazek dostaje w nazwie „_strefy”.
+//
+// Uszkodzony albo brakujący obrazek na mapie = błąd (podgląd nie udaje, że wszystko jest dobrze).
 //
 // Mapa dla graczy zawiera kolory wszystkich motywów (skrypt przygotuj_mape.py), więc obrazki
 // pokazują, jak wygląda w aplikacji. Rysunek od MG pokazuje się zawsze w swoich kolorach.
@@ -35,6 +40,49 @@ function opcja(nazwa, domyslna) {
   return arg ? arg.slice(nazwa.length + 3) : domyslna;
 }
 
+/** (na stronie) Numer pierwszego obrazka, którego przeglądarka nie potrafi odczytać; 0 = wszystkie dobre. */
+async function sprawdzObrazki() {
+  const obrazki = [...document.querySelectorAll(".ramka svg image")];
+  for (const [i, n] of obrazki.entries()) {
+    const obraz = new Image();
+    obraz.src = n.getAttribute("href") || n.getAttribute("xlink:href") || "";
+    try {
+      await obraz.decode();
+    } catch {
+      return i + 1;
+    }
+  }
+  return 0;
+}
+
+/** (na stronie) Obrysowuje i numeruje strefy kliknięcia; zwraca identyfikatory miejsc w kolejności numerów. */
+function narysujStrefy() {
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.querySelector(".ramka svg");
+  const jednostka = svg.viewBox.baseVal.width / svg.getBoundingClientRect().width; // jednostek mapy na piksel
+  const napisy = document.createElementNS(NS, "g");
+  const lista = [];
+  for (const s of svg.querySelectorAll("[data-strefa]")) {
+    const miejsce = s.closest("[data-element]")?.getAttribute("data-element") || "(poza miejscem)";
+    if (!lista.includes(miejsce)) lista.push(miejsce);
+    s.setAttribute("style", "fill:rgba(230,0,126,.18);stroke:#e6007e;stroke-width:2px;vector-effect:non-scaling-stroke");
+    const b = s.getBBox();
+    const m = svg.getScreenCTM().inverse().multiply(s.getScreenCTM());
+    const p = new DOMPoint(b.x + b.width / 2, b.y + b.height / 2).matrixTransform(m);
+    const t = document.createElementNS(NS, "text");
+    t.textContent = String(lista.indexOf(miejsce) + 1);
+    t.setAttribute("x", p.x);
+    t.setAttribute("y", p.y + 5 * jednostka);
+    t.setAttribute(
+      "style",
+      `font:bold ${15 * jednostka}px sans-serif;text-anchor:middle;fill:#fff;stroke:#000;stroke-width:${4 * jednostka}px;paint-order:stroke;visibility:visible`
+    );
+    napisy.append(t);
+  }
+  svg.append(napisy);
+  return lista;
+}
+
 (async () => {
   const plik = process.argv.slice(2).find((a) => !a.startsWith("--"));
   if (!plik) {
@@ -48,7 +96,8 @@ function opcja(nazwa, domyslna) {
     console.error("Brak pakietu „playwright” (instrukcja: testy/README.md, rozdział o teście e2e).");
     process.exit(2);
   }
-  const motywy = opcja("motywy", MOTYWY.join(",")).split(",").filter(Boolean);
+  const strefy = process.argv.includes("--strefy");
+  const motywy = opcja("motywy", strefy ? "oryginalny" : MOTYWY.join(",")).split(",").filter(Boolean);
   const zle = motywy.filter((m) => !MOTYWY.includes(m));
   if (zle.length) {
     console.error(`Nieznany motyw: ${zle.join(", ")}. Dozwolone: ${MOTYWY.join(", ")}.`);
@@ -79,10 +128,19 @@ function opcja(nazwa, domyslna) {
   }
 
   // Komentarze z pliku nie są potrzebne do podglądu; reszta trafia na stronę tak jak w aplikacji.
-  const svg = fs.readFileSync(plik, "utf8").replace(/<!--[\s\S]*?-->/g, "");
+  // Rysunek od MG podaje obrazek jako nazwę pliku obok — strona podglądu nie ma adresu, więc
+  // wstawiamy jego zawartość (w mapie dla graczy obrazek jest już osadzony).
+  const svg = fs
+    .readFileSync(plik, "utf8")
+    .replace(/<!--[\s\S]*?-->/g, "")
+    .replace(/(<image\b[^>]*?\bhref=")([A-Za-z0-9_-]+\.(jpe?g|png))"/gi, (calosc, przed, nazwaObrazu, typ) => {
+      const obok = path.join(path.dirname(plik), nazwaObrazu);
+      if (!fs.existsSync(obok)) throw new Error(`Nie ma obrazka ${nazwaObrazu} obok rysunku.`);
+      return `${przed}data:image/${typ.toLowerCase() === "png" ? "png" : "jpeg"};base64,${fs.readFileSync(obok).toString("base64")}"`;
+    });
   const przegladarka = await chromium.launch();
   const strona = await przegladarka.newPage({ viewport: { width: szerokosc, height: 900 }, deviceScaleFactor: 1 });
-  const nazwa = path.basename(plik, ".svg") + (process.argv.includes("--na-start") ? "_na-start" : "");
+  const nazwa = path.basename(plik, ".svg") + (process.argv.includes("--na-start") ? "_na-start" : "") + (strefy ? "_strefy" : "");
   for (const motyw of motywy) {
     await strona.setContent(
       `<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#111}` +
@@ -92,6 +150,13 @@ function opcja(nazwa, domyslna) {
     await strona.waitForTimeout(150);
     const mapa = await strona.$(".ramka svg");
     if (!mapa) throw new Error("Plik nie zawiera elementu <svg>.");
+    const zepsuty = await strona.evaluate(sprawdzObrazki);
+    if (zepsuty) throw new Error(`Obrazka nr ${zepsuty} na mapie nie da się odczytać — jest uszkodzony albo ma zły adres.`);
+    if (strefy) {
+      const lista = await strona.evaluate(narysujStrefy);
+      if (!lista.length) throw new Error('Na mapie nie ma stref kliknięcia (data-strefa="true").');
+      if (motyw === motywy[0]) lista.forEach((id, i) => console.log(`  ${i + 1} — ${id}`));
+    }
     const wynik = path.join(folder, `${nazwa}_${motyw}.png`);
     if (wycinek) {
       const [x, y, w, h] = wycinek.split(",").map(Number);

@@ -9,8 +9,8 @@ przygotowuje się według tego wzoru.
 
 | Plik / folder | Co to jest |
 |---|---|
-| [`Specyfikacja_rysunku_mapy.md`](Specyfikacja_rysunku_mapy.md) | **instrukcja**: jaki plik SVG ma powstać, znaczniki (`data-element`, `tylko-mg`, `data-nalezy-do`, napisy `h`), kolory, miejsca do odkrycia, sprawdzanie, typowe błędy, lista kontrolna, praktyczne wskazówki |
-| [`Przyklady/`](Przyklady/) | **przykładowe rysunki** — trzy mapy kampanii „Wzór”: `Rysunek_kraina.svg` (mapa fantasy), `Rysunek_palac.svg` (plan budynku, szkic), `Rysunek_pole_bitwy.svg` (mapa taktyczna). Każdy ma przykładową grupę `tylko-mg` i 2–3 miejsca do odkrycia |
+| [`Specyfikacja_rysunku_mapy.md`](Specyfikacja_rysunku_mapy.md) | **instrukcja**: jaki plik SVG ma powstać, znaczniki (`data-element`, `tylko-mg`, `data-nalezy-do`, napisy `h`), kolory, miejsca do odkrycia, sprawdzanie, typowe błędy, lista kontrolna, praktyczne wskazówki, **mapy z obrazkiem** (rozdział 18: formaty JPG i PNG, limity, strefy `data-strefa`) |
+| [`Przyklady/`](Przyklady/) | **przykładowe rysunki** — mapy kampanii „Wzór”: `Rysunek_kraina.svg` (mapa fantasy), `Rysunek_palac.svg` (plan budynku, szkic), `Rysunek_pole_bitwy.svg` (mapa taktyczna) — każdy z przykładową grupą `tylko-mg` i 2–3 miejscami do odkrycia — oraz `Rysunek_wioska.svg` z `Obraz_wioska.jpg` (**mapa z obrazkiem**, sama warstwa stref) |
 | [`Problemy/`](Problemy/README.md) | zgłoszenia problemów z mechanizmem map (zasady niżej) |
 | [`Changelog.md`](Changelog.md) | dziennik zmian wzoru: co się zmieniło, dlaczego i skąd wiadomo, że działa |
 
@@ -25,7 +25,8 @@ Manifest pasujący do przykładów: `kampanie/Template/kampania.json`.
 1. Dołącz pliki: `Template/Specyfikacja_rysunku_mapy.md` i jeden z rysunków z
    `Template/Przyklady/` — najbliższy charakterem mapie, którą chcesz dostać (mapa
    krainy, plan budynku albo mapa taktyczna). Duże pliki (Kraina, Pole bitwy — ok.
-   300 KB) można zastąpić mniejszym planem pałacu (ok. 80 KB).
+   300 KB) można zastąpić mniejszym planem pałacu (ok. 80 KB). Do **mapy z obrazkiem**
+   dołącz `Rysunek_wioska.svg` (5 KB; `Obraz_wioska.jpg` nie jest potrzebny) i swój obrazek.
 2. Wklej polecenie z ramki niżej. Miejsca w nawiasach kwadratowych `[…]` uzupełnij
    przed wysłaniem.
 3. Gotowy plik wrzuć do folderu kampanii (`kampanie/NazwaKampanii/`) i poproś agenta
@@ -35,7 +36,7 @@ Manifest pasujący do przykładów: `kampanie/Template/kampania.json`.
 
 **Specyfikacja jest samodzielna** — nie odwołuje się do plików ani narzędzi tego
 repozytorium, więc działa też w innym repozytorium albo w oknie rozmowy. Na jej
-początku jest tabela **„Pliki”** ze ścieżkami do specyfikacji i trzech przykładów.
+początku jest tabela **„Pliki”** ze ścieżkami do specyfikacji i przykładów.
 Przed przekazaniem dostosuj kolumnę „Gdzie jest”: w innym repozytorium wpisz właściwe
 ścieżki, w rozmowie — „plik załączony w rozmowie”. Nazwy plików przykładów zostają
 takie jak w `Przyklady/`.
@@ -49,6 +50,18 @@ Miejsca do odkrycia (na start zasłonięte przed graczami): [lista nazw albo „
 Treść tylko dla MG (grupa tylko-mg): [co ma się w niej znaleźć albo „brak”]
 
 Oddaj jeden plik .svg oraz listę miejsc: identyfikator, nazwa, krótki jawny opis, czy jest klikalne od początku, czy jest do odkrycia. Przed oddaniem zrób sprawdzenie z rozdziału 12 specyfikacji i przejdź listę kontrolną z rozdziału 15. Nie dodawaj miejsc, nazw ani treści fabularnych, o które nie proszę.
+```
+
+Polecenie dla **mapy z obrazkiem**:
+
+```text
+Przygotuj plik SVG mapy z obrazkiem do aplikacji NotatkiRPG. Trzymaj się załączonej specyfikacji (Specyfikacja_rysunku_mapy.md), przede wszystkim rozdziału 18. Załączony Rysunek_wioska.svg to przykład budowy, nie treści. Tłem jest załączony obrazek [nazwa pliku, np. Obraz_port.jpg]. Nie poprawiaj obrazka i niczego na nim nie dorysowuj — dodaj tylko strefy kliknięcia.
+
+Miejsca klikalne: [lista nazw; możesz dopisać numery z kopii obrazka]
+Widoczne, ale nieklikalne: [lista albo „brak”]
+Miejsca do odkrycia: [lista albo „brak”]
+
+Oddaj jeden plik .svg oraz listę miejsc: identyfikator, nazwa, krótki jawny opis, czy jest klikalne od początku, czy jest do odkrycia. Przed oddaniem przejdź listę kontrolną z rozdziału 18.7. Nie dodawaj miejsc ani nazw, o które nie proszę.
 ```
 
 ## Sprawdzanie rysunku w tym repozytorium
@@ -84,6 +97,24 @@ Rozdziały w kolumnie „Co zrobić” to rozdziały specyfikacji.
 | `BŁĄD: … data-nalezy-do … leży wewnątrz miejsca` / `… zawiera miejsce` / `… tylko na <g>` | zła budowa grupy | rozdział 5.8 |
 | `UWAGA: „…”: pole widocznyDomyslnie (dostepnyDomyslnie) w manifeście musi mieć wartość true albo false` | np. `"nie"` zamiast `false` | popraw manifest |
 
+**Dodatkowe komunikaty przy mapie z obrazkiem** (rozdział 18 specyfikacji):
+
+| Komunikat | Znaczenie | Co zrobić |
+|---|---|---|
+| `obrazek nr 1 (…): JPG … px, … KB, usunięto … B metadanych, … px obrazka na jednostkę mapy` | obrazek przyjęty | nic; mniej niż 1,3 px na jednostkę = nieostry po przybliżeniu |
+| `Skrypt nie widzi, co jest na obrazku…` | przypomnienie | obejrzyj obrazek w pełnej wielkości |
+| `strefy kliknięcia: …` | miejsca ze strefami; w nawiasie liczba stref, gdy jest ich więcej | sprawdź listę, potem podgląd `--strefy` |
+| `UWAGA: … ma mało pikseli` | mapa będzie nieostra | większy obrazek, jeśli jest |
+| `BŁĄD … nie ma takiego pliku obok rysunku` | zła nazwa w `href` | plik obrazka w tym samym folderze, ta sama wielkość liter |
+| `BŁĄD … obsługiwane są JPG i PNG…` | inny format, adres internetowy, folder w nazwie | 18.1 i 18.3; zamiana: `narzedzia/przygotuj_obraz.cjs` |
+| `BŁĄD … za duży` / `obrazki są razem za duże` / `za dużo obrazków` | przekroczony limit | 18.2; zmniejszenie: `narzedzia/przygotuj_obraz.cjs` |
+| `BŁĄD … plik jest uszkodzony albo ucięty` / `CMYK` / `obrócone tylko „na papierze”` / `animowany` | plik nie nadaje się wprost | zapisz go ponownie jako zwykły JPG albo użyj `przygotuj_obraz.cjs` |
+| `BŁĄD … rozciągnięty` | proporcje na mapie inne niż w pliku | popraw `viewBox` i wymiary `<image>` (18.3) |
+| `BŁĄD … wystaje poza mapę` / `jest ukryty albo przycięty` | schowany kawałek trafiłby do publicznego pliku | przytnij sam obrazek |
+| `BŁĄD … dłuższy bok mapy z obrazkiem ma mieć 1000–1600 jednostek` | w `viewBox` wpisano piksele | 18.3 |
+| `BŁĄD … strefa miejsca „…”` | strefa pusta, za mała, poza mapą albo ze złymi liczbami | 18.4 |
+| `BŁĄD … strefa … leży poza grupą miejsca` / `data-strefa="true" wolno stawiać tylko na …` | zła budowa | 18.4 |
+
 Gdy raport jest czysty (bez `BŁĄD` i bez `UWAGA`), zapis map:
 
 ```bash
@@ -118,6 +149,13 @@ się w kadrze i nie nachodzą na siebie i czy nic nie zdradza tajemnic. Opcja
 początku): w zasłoniętym miejscu nie może być „dziury” ani niczego, co je zdradza.
 Bez tego narzędzia: otwórz `mapa_*.svg` w przeglądarce (motyw zielony).
 
+Na mapie z obrazkiem koniecznie obejrzyj **strefy kliknięcia** (ponumerowane obrysy na
+obrazku i lista miejsc w wierszu poleceń). Skrypt nie wykryje strefy leżącej obok budynku:
+
+```bash
+node narzedzia/podglad_mapy.cjs kampanie/Template/mapa_wioska.svg --strefy
+```
+
 ### 3. Testy
 
 Na koniec testy z `AGENTS.md` (rozdział 10, „Testy”). Test
@@ -136,7 +174,8 @@ krzywe, losowanie punktów w minimalnej odległości (`poisson()`), linie „odr
 `przygotuj_mape.py` → `podglad_mapy.cjs` → poprawki. Nowe elementy dorysowuj bez
 zmiany kolejności losowania (osobny obiekt `random.Random(…)` albo bez losowania) —
 inaczej przesunie się cała reszta mapy. Sekcje z miejscami do odkrycia są w
-generatorach opisane komentarzem „MIEJSCA DO ODKRYCIA”.
+generatorach opisane komentarzem „MIEJSCA DO ODKRYCIA”. Generator `wioska.py` jest inny: nie
+rysuje mapy, tylko strefy na gotowym obrazku, i kopiuje do `Przyklady/` także obrazek (bez zmian).
 
 ## Zgłaszanie problemów
 

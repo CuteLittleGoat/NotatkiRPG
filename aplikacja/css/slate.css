@@ -66,11 +66,20 @@
 /* Kolory oryginału: interfejs zielony (zmienne z :root), mapa w kolorach rysunku.
    Na mapie klikalność wyróżnia malinowy — widoczny i na jasnym papierze, i na
    ciemnym tle; bez linii skanowania, żeby nie zmieniały kolorów rysunku. */
-.motyw-oryginalny .plansza {
+.motyw-oryginalny .plansza,
+.plansza.z-obrazem {
   --klik: #e6007e;
 }
-.motyw-oryginalny .obszar-map > .skan {
+.motyw-oryginalny .obszar-map > .skan,
+.obszar-map.z-obrazem > .skan {
   display: none;
+}
+/* Mapa z obrazkiem wygląda tak samo przy każdym kolorze — także kropka „są notatki”. */
+.plansza.z-obrazem {
+  --kropka: #ff2d2d;
+}
+.plansza.z-obrazem svg .el-kropka {
+  stroke: #020b05;
 }
 
 /* ---------------------------------------------------------------- podstawy */
@@ -835,6 +844,40 @@ dialog.okno-male > .okno-przyciski {
   stroke: transparent;
   stroke-width: 16px;
   stroke-linecap: round;
+}
+/* Mapy z obrazkiem (Template/Specyfikacja_rysunku_mapy.md, rozdział 18): obraz nigdy nie
+   przejmuje kliknięć (przezroczysty PNG łapałby je całym prostokątem), a w miejscu ze
+   strefami klikalne są tylko strefy. */
+.plansza svg image {
+  pointer-events: none;
+}
+.plansza svg .el-ze-strefa.el-dostepny {
+  pointer-events: none;
+}
+.plansza svg .el-ze-strefa.el-dostepny [data-strefa],
+.plansza svg .el-ze-strefa.el-dostepny .el-strefa {
+  pointer-events: visibleFill;
+}
+.plansza svg [data-strefa] {
+  fill: transparent;
+  stroke: none;
+}
+.plansza svg .el-obrys {
+  fill: none;
+  stroke: var(--klik);
+  stroke-width: 2.6px;
+  vector-effect: non-scaling-stroke;
+  opacity: 0;
+}
+.plansza svg.mapa-slate .el-dostepny:hover .el-obrys,
+.plansza svg.mapa-slate .el-dostepny:focus-visible .el-obrys,
+.plansza svg.mapa-slate .el-dostepny.wybrany .el-obrys,
+.plansza svg .el-odkryte .el-obrys {
+  opacity: 1;
+}
+/* Odkryte miejsce bez własnej grafiki — obrys widać przez chwilę także, gdy nie jest klikalne. */
+.plansza svg .el-ze-strefa.el-odkryte .el-dekor {
+  display: inline;
 }
 .plansza svg .el-naroznik {
   fill: none;

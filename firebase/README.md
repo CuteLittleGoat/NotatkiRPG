@@ -14,6 +14,9 @@ odmówiła dostępu…” (nic się nie psuje; reszta aplikacji działa). Wklej 
 pierwszym odkrywaniem miejsc. Nie wracaj potem do wersji 4 — gdy pole raz trafi do
 bazy, stare reguły odrzucałyby każdą zmianę ustawień.
 
+Co dokładnie aplikacja zapisuje w bazie i kiedy:
+[`dokumentacja/Zapis_w_Firestore.md`](../dokumentacja/Zapis_w_Firestore.md).
+
 ## Reguły bazy — co robią (wyjaśnienie bez żargonu)
 
 Reguły to coś w rodzaju regulaminu wejścia do bazy. Ponieważ logowanie odbywa

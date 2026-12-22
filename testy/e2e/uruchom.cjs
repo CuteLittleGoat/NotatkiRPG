@@ -3,6 +3,7 @@
 //
 // Uruchomienie (z katalogu głównego repozytorium):
 //   node testy/e2e/uruchom.cjs
+// Szybciej — dwie części naraz, w osobnych oknach: --czesc=glowna i --czesc=obrazki.
 // Wymaga pakietu „playwright” z przeglądarką Chromium (npm i -D playwright && npx playwright install chromium).
 // Zrzuty ekranu trafiają do testy/e2e/wyniki/ (folder nie jest wersjonowany).
 // Zmienna CZCIONKI=1 pozwala pobrać czcionki z Google Fonts (ładniejsze zrzuty).
@@ -11,11 +12,19 @@ const { chromium, devices } = require("playwright");
 const fs = require("fs");
 const path = require("path");
 const { uruchomSerwer } = require("./serwer.cjs");
+const testyMapZObrazkiem = require("./mapy_z_obrazkiem.cjs");
 
 const KORZEN = path.join(__dirname, "..", "..");
 const FALSZYWY = path.join(__dirname, "falszywy-firebase");
 const WYNIKI = path.join(__dirname, "wyniki");
 fs.mkdirSync(WYNIKI, { recursive: true });
+// Bez opcji — wszystkie kroki. --czesc=glowna: wszystko oprócz map z obrazkiem, --czesc=obrazki:
+// tylko mapy z obrazkiem. Obie części można uruchomić równocześnie (szybciej).
+const CZESC = (process.argv.find((a) => a.startsWith("--czesc=")) || "").slice(8);
+if (!["", "glowna", "obrazki"].includes(CZESC)) {
+  console.error("Nieznana część testu — użyj --czesc=glowna albo --czesc=obrazki.");
+  process.exit(2);
+}
 
 // Konta TESTOWE — wymyślone na potrzeby testów, nie mają nic wspólnego z prawdziwymi.
 // Profile wynikają WYŁĄCZNIE z pola „rola” w admins: Admin („admin”), Edytor („edytor” —
@@ -150,6 +159,24 @@ async function bezPrzewijaniaWBok(strona) {
   const ADRES = `http://127.0.0.1:${serwer.address().port}`;
   const przegladarka = await chromium.launch();
   const bledy = [];
+  const mapyZObrazkiem = () =>
+    testyMapZObrazkiem({ krok, zalozenie, nowyKontekst, nowaStrona, zaloguj, bezPrzewijaniaWBok, przegladarka, devices, ADRES, WYNIKI, REJESTR });
+  const zakoncz = async () => {
+    await przegladarka.close();
+    serwer.close();
+    const nieudane = wyniki.filter((w) => !w.ok);
+    const bledyStrony = bledy.filter((b) => !b.includes("favicon"));
+    console.log(`\nWynik: ${wyniki.length - nieudane.length}/${wyniki.length} kroków OK.`);
+    if (bledyStrony.length) {
+      console.log("Błędy JavaScript na stronach:");
+      for (const b of [...new Set(bledyStrony)]) console.log(`  - ${b}`);
+    }
+    process.exit(nieudane.length || bledyStrony.length ? 1 : 0);
+  };
+  if (CZESC === "obrazki") {
+    await mapyZObrazkiem();
+    await zakoncz();
+  }
 
   // ===================================================================== komputer
   console.log("\n[komputer 1280×800]");
@@ -315,20 +342,21 @@ async function bezPrzewijaniaWBok(strona) {
     zalozenie(!/Brassyl/i.test(tekst), "nazwa ukrytego miejsca wyciekła do widoku notatek");
   });
 
-  await krok("gracz: kampania Wzór — trzy mapy w kolorach oryginału, interfejs zielony", async () => {
+  await krok("gracz: kampania Wzór — cztery mapy w kolorach oryginału, interfejs zielony", async () => {
     await s.goto(`${ADRES}/kampania.html?k=wzor`);
     await s.waitForSelector("#widok-notatki:not([hidden]) .lista-wpisow");
     zalozenie((await s.textContent("#tytul")).includes("WZÓR"), `nagłówek kampanii: ${await s.textContent("#tytul")}`);
     const zakladki = await s.$$eval("#zakladki .zakladka", (z) => z.map((x) => x.textContent.trim()));
     zalozenie(
-      JSON.stringify(zakladki) === JSON.stringify(["▤ NOTATKI", "◈ KRAINA", "◈ PAŁAC", "◈ POLE BITWY"]),
+      JSON.stringify(zakladki) === JSON.stringify(["▤ NOTATKI", "◈ KRAINA", "◈ PAŁAC", "◈ POLE BITWY", "◈ WIOSKA"]),
       `zakładki kampanii Wzór: ${JSON.stringify(zakladki)}`
     );
     zalozenie(await s.evaluate(() => document.body.classList.contains("motyw-zielony")), "interfejs (Notatki) nie jest zielony");
     for (const [zakladka, mapa, klikalne, tlo] of [
       ["KRAINA", "kraina", ["wysogrod", "trakt-krolewski", "puszcza-mglista", "palac-krukow"], ["kamieniec", "smocza-jama"]],
       ["PAŁAC", "palac", ["hol-wejsciowy", "biblioteka", "dziedziniec"], ["gabinet", "kaplica", "zejscie-do-piwnic"]],
-      ["POLE BITWY", "pole-bitwy", ["czolg", "okopy-obrony", "barykada-drogowa"], ["pole-minowe", "stanowisko-artylerii"]]
+      ["POLE BITWY", "pole-bitwy", ["czolg", "okopy-obrony", "barykada-drogowa"], ["pole-minowe", "stanowisko-artylerii"]],
+      ["WIOSKA", "wioska", ["wioska-jezioro", "wioska-pole", "wioska-szary-dach"], ["wioska-chata-za-jeziorem", "wioska-legowisko-wilkow"]]
     ]) {
       await s.click(`#zakladki .zakladka:has-text('${zakladka}')`);
       await s.waitForSelector(`.plansza:not([hidden]) svg[data-mapa="${mapa}"] .el`);
@@ -350,7 +378,8 @@ async function bezPrzewijaniaWBok(strona) {
     for (const [zakladka, naglowek, jest, niema] of [
       ["KRAINA", "◈ KRAINA", "Wysogród", "Czołg „Młot”"],
       ["PAŁAC", "◈ PAŁAC", "Biblioteka", "Wysogród"],
-      ["POLE BITWY", "◈ POLE BITWY", "Czołg „Młot”", "Biblioteka"]
+      ["POLE BITWY", "◈ POLE BITWY", "Czołg „Młot”", "Biblioteka"],
+      ["WIOSKA", "◈ WIOSKA", "Dom z szarym dachem", "Chata za jeziorem"]
     ]) {
       await s.click(`#zakladki .zakladka:has-text('${zakladka}')`);
       await s.waitForSelector(".plansza:not([hidden]) svg");
@@ -366,7 +395,7 @@ async function bezPrzewijaniaWBok(strona) {
     if (await s.$eval("#indeks", (x) => x.hidden)) await s.click("#widok-notatki button:has-text('INDEKS')");
     await s.waitForSelector("#indeks:not([hidden]) .indeks-pozycja");
     zalozenie(
-      JSON.stringify(await sekcje()) === JSON.stringify(["◈ KRAINA", "◈ PAŁAC", "◈ POLE BITWY"]),
+      JSON.stringify(await sekcje()) === JSON.stringify(["◈ KRAINA", "◈ PAŁAC", "◈ POLE BITWY", "◈ WIOSKA"]),
       `indeks na zakładce Notatki: ${await sekcje()}`
     );
     zalozenie((await s.textContent("#indeks .indeks-info")).includes("na wszystkich mapach"), "brak informacji o zakresie indeksu");
@@ -1095,7 +1124,7 @@ async function bezPrzewijaniaWBok(strona) {
       await w.waitForSelector("#panel:not([hidden]):has-text('Rybaki')");
       zalozenie(await w.$eval("#oczekiwanie", (x) => x.hidden), "napis o wczytywaniu nie zniknął");
       const zakladki = await w.$$eval("#zakladki .zakladka", (z) => z.map((x) => x.textContent.replace(/[▤◈⚙⊘]/g, "").trim()));
-      zalozenie(zakladki.join("|") === "NOTATKI|KRAINA|POLE BITWY", `zakładki: ${zakladki.join("|")}`);
+      zalozenie(zakladki.join("|") === "NOTATKI|KRAINA|POLE BITWY|WIOSKA", `zakładki: ${zakladki.join("|")}`);
       zalozenie(await w.$eval('.plansza svg [data-element="wysogrod"]', (e) => getComputedStyle(e).visibility === "hidden"), "Wysogród nie jest zasłonięty");
       zalozenie((await w.evaluate(() => location.hash)) === "#kraina/rybaki", "adres miejsca nie został zachowany");
       zalozenie((await w.locator(".komunikat").count()) === 0, "zbędny komunikat o odkryciu przy pierwszym wczytaniu");
@@ -1550,15 +1579,6 @@ async function bezPrzewijaniaWBok(strona) {
     await c.close();
   }
 
-  await przegladarka.close();
-  serwer.close();
-
-  const nieudane = wyniki.filter((w) => !w.ok);
-  const bledyStrony = bledy.filter((b) => !b.includes("favicon"));
-  console.log(`\nWynik: ${wyniki.length - nieudane.length}/${wyniki.length} kroków OK.`);
-  if (bledyStrony.length) {
-    console.log("Błędy JavaScript na stronach:");
-    for (const b of [...new Set(bledyStrony)]) console.log(`  - ${b}`);
-  }
-  process.exit(nieudane.length || bledyStrony.length ? 1 : 0);
+  if (CZESC !== "glowna") await mapyZObrazkiem();
+  await zakoncz();
 })();

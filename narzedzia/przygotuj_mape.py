@@ -12,6 +12,9 @@ Konwencja rysunku od MG (szczegóły: kampanie/README.md):
 * grafika miejsca poza jego grupą (zasłaniana i odkrywana razem z nim):
                          <g data-nalezy-do="id-miejsca"> ... </g>
 * treść tylko dla MG:    <g class="tylko-mg"> ... </g>
+* obrazek (skan, zdjęcie, ilustracja): <image href="Obraz_nazwa.jpg" .../> — plik JPG albo
+                         PNG leżący obok rysunku; skrypt osadza go w mapie
+* strefa kliknięcia na obrazku: kształt z data-strefa="true" w grupie miejsca
 
 Miejsca „do odkrycia” (w manifeście "widocznyDomyslnie": false) rysuje się jak każde
 inne miejsce — trafiają do mapy graczy, a zasłania je aplikacja, dopóki admin ich nie
@@ -24,15 +27,18 @@ Skrypt:
 2. sprawdza, czy nie zostało nic podejrzanego (dopisek „dla MG”, czerwone linie
    przerywane) — jeśli tak, przerywa pracę,
 3. wycina obszar każdej mapy z manifestu (mapy[].zrodlo.obszar),
+   sprawdza strefy kliknięcia i obrazki, usuwa z obrazków metadane (np. miejsce
+   wykonania zdjęcia) i osadza je w pliku mapy,
 4. dodaje kolory stylu Data-Slate (fosfor na ciemnym tle; osobne kolory dla
    każdego motywu — aplikacja przełącza je klasą „motyw-…”); oryginalne kolory
    rysunku zostają w atrybutach i widać je w trybie „oryginalny” (klasa
-   „motyw-oryginalny” — wtedy reguły fosforu nie działają),
+   „motyw-oryginalny” — wtedy reguły fosforu nie działają); mapa z obrazkiem ma
+   zawsze kolory rysunku,
 5. zapisuje pliki map (mapy[].plik) i porównuje elementy z manifestem.
 
 Skrypt NIGDY nie wypisuje treści usuniętych ani podejrzanych fragmentów —
 podaje tylko ich liczbę i położenie, żeby nie zdradzać spoilerów osobie,
-która go uruchamia.
+która go uruchamia. Nie wie też, co jest NA obrazku — to musi obejrzeć człowiek.
 
 Wymaga wyłącznie Pythona 3.9+ (biblioteka standardowa).
 """
@@ -40,11 +46,15 @@ Wymaga wyłącznie Pythona 3.9+ (biblioteka standardowa).
 from __future__ import annotations
 
 import argparse
+import base64
+import binascii
 import copy
 import json
 import math
 import re
+import struct
 import sys
+import zlib
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -99,6 +109,8 @@ def klasy(el) -> list[str]:
 
 
 def dodaj_klase(el, nazwa: str) -> None:
+    if not nazwa:
+        return
     obecne = klasy(el)
     if nazwa not in obecne:
         obecne.append(nazwa)
@@ -464,7 +476,7 @@ def kontrola_bezpieczenstwa(korzen) -> list[str]:
         tag = lokalna(el.tag)
         if not tag:
             continue
-        teksty = [el.text or "", el.tail or ""] + [v for k, v in el.attrib.items() if k not in ("d", "points", "transform")]
+        teksty = [el.text or "", el.tail or ""] + [v for k, v in el.attrib.items() if k not in ("d", "points", "transform") and not v.startswith("data:image/")]
         if any(WZOR_MG.search(t) for t in teksty):
             problemy.append(f"element nr {nr} <{tag}>: dopisek wskazujący na materiał MG")
         if any("mg" == k.lower() or k.lower().endswith("-mg") or k.lower().startswith("mg-") for k in klasy(el)):
@@ -608,16 +620,369 @@ def dodaj_przedrostek_id(korzen, przedrostek: str) -> None:
                 el.set(k, "#" + mapa[v[1:]])
 
 
+# ---------------------------------------------------------------------------
+# Obrazy (mapy hybrydowe) i strefy klikalne
+# ---------------------------------------------------------------------------
+# Te same dwie granice (bajty, piksele) sprawdza aplikacja/js/mapa.js — pilnuje tego test.
+# 16 777 216 pikseli = 4096 × 4096; po odczytaniu to ok. 67 MB pamięci telefonu.
+LIMITY_OBRAZOW = {"bok": 8192, "piksele": 4096 * 4096, "bajty": 5 * 2**20, "suma_bajtow": 8 * 2**20, "suma_pikseli": 20_000_000, "liczba": 32}
+# Formaty z tabeli w Template/Specyfikacja_rysunku_mapy.md, rozdział 18 (pilnuje tego test).
+FORMATY_OBRAZOW = ("JPG", "PNG")
+BOK_MAPY_Z_OBRAZEM = (800, 2000)  # jednostki mapy; zalecane 1000–1600
+MIN_PIKSELI_NA_JEDNOSTKE = 1.3  # mniej = mapa nieostra po przybliżeniu (tylko uwaga)
+TOLERANCJA_KADRU = 1.0  # jednostki — o tyle obrazek może wystawać poza mapę
+PLIK_OBRAZU = re.compile(r"[A-Za-z0-9_-]+\.(?:png|jpg|jpeg)", re.IGNORECASE)
+DANE_OBRAZU = re.compile(r"data:image/(png|jpeg|jpg);base64,", re.IGNORECASE)
+PNG_ZOSTAJE = {b"IHDR", b"PLTE", b"tRNS", b"IDAT", b"IEND", b"gAMA", b"cHRM", b"sRGB", b"iCCP"}
+
+
+def czysc_png(d: bytes):
+    """Sprawdza budowę PNG i zwraca (dane bez metadanych i bez „ogona” po IEND, szerokość, wysokość)."""
+    if d[:8] != b"\x89PNG\r\n\x1a\n":
+        raise ValueError("to nie jest plik PNG")
+    poz, wynik, wymiary, sa_piksele = 8, [d[:8]], None, False
+    while poz + 12 <= len(d):
+        dl, typ = struct.unpack(">I4s", d[poz : poz + 8])
+        koniec = poz + 12 + dl
+        if koniec > len(d) or zlib.crc32(d[poz + 4 : koniec - 4]) != struct.unpack(">I", d[koniec - 4 : koniec])[0]:
+            raise ValueError("plik jest uszkodzony albo ucięty")
+        if wymiary is None and typ != b"IHDR":
+            raise ValueError("plik jest uszkodzony (brak nagłówka)")
+        if typ == b"IHDR":
+            wymiary = struct.unpack(">II", d[poz + 8 : poz + 16])
+        if typ in (b"acTL", b"fcTL", b"fdAT"):
+            raise ValueError("obraz jest animowany")
+        sa_piksele = sa_piksele or typ == b"IDAT"
+        if typ in PNG_ZOSTAJE:
+            wynik.append(d[poz:koniec])
+        if typ == b"IEND" and sa_piksele:
+            return b"".join(wynik), *wymiary
+        poz = koniec
+    raise ValueError("plik jest uszkodzony albo ucięty")
+
+
+def obrot_exif(seg: bytes) -> int:
+    """Pole „orientacja” z EXIF (1 = bez obrotu)."""
+    if seg[:6] != b"Exif\0\0" or len(seg) < 14:
+        return 1
+    t = seg[6:]
+    k = "<" if t[:2] == b"II" else ">"
+    try:
+        ifd = struct.unpack(k + "I", t[4:8])[0]
+        for i in range(struct.unpack(k + "H", t[ifd : ifd + 2])[0]):
+            wpis = t[ifd + 2 + 12 * i : ifd + 14 + 12 * i]
+            if struct.unpack(k + "H", wpis[:2])[0] == 0x0112:
+                return struct.unpack(k + "H", wpis[8:10])[0]
+    except struct.error:
+        pass
+    return 1
+
+
+def czysc_jpeg(d: bytes):
+    """Jak czysc_png: usuwa EXIF (także położenie GPS), XMP, IPTC, komentarze i dane po końcu obrazu."""
+    if d[:2] != b"\xff\xd8":
+        raise ValueError("to nie jest plik JPEG")
+    poz, wynik, wymiary = 2, [d[:2]], None
+    while poz + 2 <= len(d):
+        if d[poz] != 0xFF:
+            raise ValueError("plik jest uszkodzony")
+        z = d[poz + 1]
+        if z == 0xFF:
+            poz += 1
+            continue
+        if z == 0xD9:
+            break
+        dl = struct.unpack(">H", d[poz + 2 : poz + 4])[0]
+        koniec = poz + 2 + dl
+        if dl < 2 or koniec > len(d):
+            raise ValueError("plik jest uszkodzony albo ucięty")
+        seg = d[poz + 4 : koniec]
+        if z in (0xC0, 0xC1, 0xC2):
+            wys, szer, skladowe = struct.unpack(">HHB", seg[1:6])
+            if skladowe not in (1, 3):
+                raise ValueError("obraz ma kolory do druku (CMYK) — zapisz go jako zwykły RGB")
+            wymiary = (szer, wys)
+        elif 0xC3 <= z <= 0xCF and z not in (0xC4, 0xC8, 0xCC):
+            raise ValueError("nieobsługiwana odmiana JPEG — zapisz obraz ponownie w zwykłym programie")
+        if z == 0xE1 and obrot_exif(seg) not in (0, 1):
+            raise ValueError("zdjęcie jest obrócone tylko „na papierze” (znacznik aparatu) — zapisz je ponownie po obróceniu")
+        zostaje = not (0xE0 <= z <= 0xEF or z == 0xFE) or z == 0xEE or (z == 0xE2 and seg[:12] == b"ICC_PROFILE\0")
+        if z == 0xE0:
+            # Nagłówek JFIF bez miniaturki (mogłaby pokazywać obrazek sprzed poprawek); inne APP0 to same miniaturki.
+            if seg[:5] == b"JFIF\0" and len(seg) >= 14:
+                wynik.append(b"\xff\xe0\x00\x10" + seg[:12] + b"\0\0")
+        elif zostaje:
+            wynik.append(d[poz:koniec])
+        poz = koniec
+        if z == 0xDA:  # dane pikseli — do następnego prawdziwego znacznika
+            start = poz
+            while True:
+                poz = d.find(b"\xff", poz)
+                if poz < 0 or poz + 1 >= len(d):
+                    raise ValueError("plik jest uszkodzony albo ucięty")
+                if d[poz + 1] == 0 or 0xD0 <= d[poz + 1] <= 0xD7:
+                    poz += 2
+                    continue
+                break
+            wynik.append(d[start:poz])
+    else:
+        raise ValueError("plik jest uszkodzony albo ucięty")
+    if wymiary is None or 0 in wymiary:
+        raise ValueError("plik jest uszkodzony (brak wymiarów)")
+    return b"".join(wynik) + b"\xff\xd9", *wymiary
+
+
+LICZBA_SVG = re.compile(r"[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?(?:px)?")
+
+
+def liczba_scisla(el, nazwa: str, domyslna: float | None = None) -> float:
+    """Jak liczba(), ale zły zapis („nan”, „50%”, „3cm”) to błąd, a nie ciche zero."""
+    tekst = el.get(nazwa)
+    if tekst is None:
+        if domyslna is None:
+            raise ValueError(f"brak atrybutu {nazwa}")
+        return domyslna
+    if not LICZBA_SVG.fullmatch(tekst.strip()):
+        raise ValueError(f"atrybut {nazwa} nie jest zwykłą liczbą")
+    return float(tekst.strip().removesuffix("px"))
+
+
+def ukrycie(el) -> str | None:
+    """Czym element jest ukryty albo przycięty (nazwa właściwości) — razem z nim obrazek w środku."""
+    for nazwa in ("display", "visibility", "clip-path", "mask"):
+        wartosc = (wlasciwosc(el, nazwa) or "").strip().lower()
+        if nazwa in ("clip-path", "mask"):
+            schowany = wartosc not in ("", "none")
+        else:
+            schowany = wartosc in ("none", "hidden", "collapse")
+        if schowany:
+            return nazwa
+    return None
+
+
+def przygotuj_obrazy(korzen, obszar, folder: Path, id_mapy: str) -> list[str]:
+    """Każdy <image>: sprawdza, czyści metadane i osadza w mapie. Zwraca linie raportu (bez danych obrazu)."""
+    x0, y0, szer_mapy, wys_mapy = obszar
+    raport, suma_b, suma_p = [], 0, 0
+    obrazy = []
+
+    def zbierz(el, m, ukryty):
+        ukryty = ukryty or ukrycie(el)
+        m = mnoz(m, parsuj_transform(el.get("transform")))
+        if lokalna(el.tag) == "image":
+            obrazy.append((el, m, ukryty))
+        for d in el:
+            zbierz(d, m, ukryty)
+
+    zbierz(korzen, JEDNOSTKOWA, None)
+    if len(obrazy) > LIMITY_OBRAZOW["liczba"]:
+        raise BladPrzygotowania(f"Mapa „{id_mapy}”: za dużo obrazków ({len(obrazy)}, najwyżej {LIMITY_OBRAZOW['liczba']}).")
+    for nr, (el, m, ukryty) in enumerate(obrazy, 1):
+        nazwa = f"obrazek nr {nr}"
+
+        def blad(tekst):
+            return BladPrzygotowania(f"Mapa „{id_mapy}”, {nazwa}: {tekst}.")
+
+        if ukryty:
+            raise blad(
+                f"jest ukryty albo przycięty w programie graficznym ({ukryty}), a do publicznego pliku trafiłby cały — "
+                "usuń go z rysunku albo przytnij sam obrazek"
+            )
+        adresy = {el.attrib.pop(k).strip() for k in list(el.attrib) if lokalna(k) == "href"}
+        if len(adresy) != 1:
+            raise blad("brak adresu (href) albo dwa różne adresy")
+        adres = adresy.pop()
+        osadzony = DANE_OBRAZU.match(adres)
+        if osadzony:
+            try:
+                dane = base64.b64decode("".join(adres[osadzony.end() :].split()), validate=True)
+            except (binascii.Error, ValueError):
+                raise blad("uszkodzone dane osadzonego obrazka (Base64)") from None
+        elif PLIK_OBRAZU.fullmatch(adres):
+            nazwa = f"obrazek nr {nr} ({adres})"
+            plik = folder / adres
+            if not plik.is_file():
+                raise blad("nie ma takiego pliku obok rysunku")
+            dane = plik.read_bytes()
+        else:
+            raise blad(
+                f"obsługiwane są {' i '.join(FORMATY_OBRAZOW)}: sama nazwa pliku leżącego obok rysunku (litery bez polskich "
+                "znaków, cyfry, „_” i „-”) albo obrazek osadzony; adresy internetowe, foldery i inne formaty są zabronione "
+                "(WebP, AVIF, GIF i BMP zamienia na JPG narzedzia/przygotuj_obraz.cjs)"
+            )
+        try:
+            png = dane[:4] == b"\x89PNG"
+            czyste, szer, wys = (czysc_png if png else czysc_jpeg)(dane)
+        except struct.error:
+            raise blad("plik jest uszkodzony albo ucięty") from None
+        except ValueError as e:
+            raise blad(f"{e} (pomoże narzedzia/przygotuj_obraz.cjs)") from None
+        for przekroczony, opis in (
+            (max(szer, wys) > LIMITY_OBRAZOW["bok"], f"dłuższy bok najwyżej {LIMITY_OBRAZOW['bok']} px"),
+            (szer * wys > LIMITY_OBRAZOW["piksele"], f"najwyżej {LIMITY_OBRAZOW['piksele'] / 10**6:.1f} mln pikseli"),
+            (len(czyste) > LIMITY_OBRAZOW["bajty"], f"najwyżej {LIMITY_OBRAZOW['bajty'] // 2**20} MB"),
+        ):
+            if przekroczony:
+                raise blad(f"za duży: {szer}×{wys} px, {len(czyste) / 2**20:.1f} MB ({opis}) — zmniejsz go: narzedzia/przygotuj_obraz.cjs")
+        suma_b, suma_p = suma_b + len(czyste), suma_p + szer * wys
+        x, y, w, h = polozenie_obrazka(el)
+        # Wielkość na mapie razem z przekształceniami warstw (Inkscape dodaje je stale).
+        na_mapie = (w * math.hypot(m[0], m[1]), h * math.hypot(m[2], m[3]))
+        if min(na_mapie) <= 0:
+            raise blad("jest ściśnięty do zera przez przekształcenie (transform)")
+        if abs((na_mapie[0] / na_mapie[1]) / (szer / wys) - 1) > 0.01:
+            raise blad(f"rozciągnięty — plik ma {szer}×{wys} px, a na mapie zajmuje {na_mapie[0]:.0f}×{na_mapie[1]:.0f}")
+        p = prostokat_punktow([(x, y), (x + w, y), (x, y + h), (x + w, y + h)], m)
+        t = TOLERANCJA_KADRU
+        if p[0] < x0 - t or p[1] < y0 - t or p[2] > x0 + szer_mapy + t or p[3] > y0 + wys_mapy + t:
+            raise blad("wystaje poza mapę — to, co za krawędzią, i tak trafiłoby do publicznego pliku; przytnij sam obrazek")
+        przezroczystosc = wlasciwosc(el, "opacity")
+        if przezroczystosc is not None:
+            el.set("opacity", przezroczystosc)
+        for k in list(el.attrib):
+            if k not in ("x", "y", "width", "height", "transform", "opacity", "class"):
+                del el.attrib[k]
+        el.set("preserveAspectRatio", "none")
+        el.set("href", f"data:image/{'png' if png else 'jpeg'};base64,{base64.b64encode(czyste).decode()}")
+        gestosc = szer / na_mapie[0]
+        raport.append(
+            f"  {nazwa}: {'PNG' if png else 'JPG'} {szer}×{wys} px, {len(czyste) / 1024:.0f} KB, "
+            f"usunięto {len(dane) - len(czyste)} B metadanych, {gestosc:.1f} px obrazka na jednostkę mapy"
+        )
+        if gestosc < MIN_PIKSELI_NA_JEDNOSTKE:
+            raport.append(f"  UWAGA: {nazwa} ma mało pikseli — po przybliżeniu będzie nieostry.")
+    if suma_b > LIMITY_OBRAZOW["suma_bajtow"] or suma_p > LIMITY_OBRAZOW["suma_pikseli"]:
+        raise BladPrzygotowania(
+            f"Mapa „{id_mapy}”: obrazki są razem za duże ({suma_b / 2**20:.1f} MB, {suma_p / 10**6:.0f} mln pikseli; najwyżej "
+            f"{LIMITY_OBRAZOW['suma_bajtow'] // 2**20} MB i {LIMITY_OBRAZOW['suma_pikseli'] // 10**6} mln) — zmniejsz je: narzedzia/przygotuj_obraz.cjs."
+        )
+    if obrazy:
+        od, do = BOK_MAPY_Z_OBRAZEM
+        if not od <= max(szer_mapy, wys_mapy) <= do:
+            raise BladPrzygotowania(
+                f"Mapa „{id_mapy}”: dłuższy bok mapy z obrazkiem ma mieć 1000–1600 jednostek (jest {max(szer_mapy, wys_mapy):g}). "
+                "Zmień viewBox rysunku i obszar w manifeście — liczba pikseli obrazka nie ma tu znaczenia."
+            )
+        raport.append("  Skrypt nie widzi, co jest na obrazku — obejrzyj go w pełnej wielkości przed publikacją.")
+    return raport
+
+
+def polozenie_obrazka(el) -> tuple[float, float, float, float]:
+    x, y = liczba_scisla(el, "x", 0.0), liczba_scisla(el, "y", 0.0)
+    w, h = liczba_scisla(el, "width"), liczba_scisla(el, "height")
+    if w <= 0 or h <= 0:
+        raise ValueError("szerokość i wysokość muszą być większe od zera")
+    return x, y, w, h
+
+
+GEOMETRIA_STREF = {"rect": ("x", "y", "width", "height", "rx", "ry"), "circle": ("cx", "cy", "r"), "ellipse": ("cx", "cy", "rx", "ry"), "polygon": ("points",), "path": ("d",)}
+WYMAGANE_W_STREFIE = {"rect": ("width", "height"), "circle": ("r",), "ellipse": ("rx", "ry"), "polygon": ("points",), "path": ("d",)}
+MIN_BOK_STREFY = 2.0  # jednostki mapy
+
+
+def sprawdz_ksztalt_strefy(el) -> None:
+    """Zły zapis liczb, brak wymiarów albo wielokąt bez pola — ValueError z powodem."""
+    tag = lokalna(el.tag)
+    for nazwa in WYMAGANE_W_STREFIE[tag]:
+        if el.get(nazwa) is None:
+            raise ValueError(f"brak atrybutu {nazwa}")
+    if tag in ("rect", "circle", "ellipse"):
+        for nazwa in GEOMETRIA_STREF[tag]:
+            if el.get(nazwa) is not None and liczba_scisla(el, nazwa) < 0 and nazwa not in ("x", "y", "cx", "cy"):
+                raise ValueError(f"atrybut {nazwa} jest ujemny")
+        return
+    zapis = el.get("points" if tag == "polygon" else "d")
+    dozwolone = "" if tag == "polygon" else "MmLlHhVvCcSsQqTtAaZz"
+    if re.sub(r"[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?|[\s,]" + (f"|[{dozwolone}]" if dozwolone else ""), "", zapis):
+        raise ValueError("w zapisie kształtu jest coś innego niż liczby")
+    if tag == "path" and not punkty_sciezki(zapis):
+        raise ValueError("ścieżka jest pusta")
+    if tag == "polygon":
+        punkty = punkty_listy(zapis)
+        if not punkty:
+            raise ValueError("brak punktów")
+        pole = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(punkty, punkty[1:] + punkty[:1])) / 2
+        if len(set(punkty)) < 3 or abs(pole) < MIN_BOK_STREFY**2 / 2:
+            raise ValueError("wielokąt musi mieć co najmniej 3 różne punkty, które nie leżą na jednej linii")
+
+
+def sprawdz_obrazy_i_strefy(korzen, id_mapy: str) -> None:
+    """Zapis obrazków i stref w całym rysunku — PRZED wycięciem mapy. Element z błędnymi wymiarami nie
+    ma położenia, więc wycięcie usunęłoby go po cichu i mapa powstałaby bez tła albo bez strefy."""
+
+    def przejdz(el, miejsce, w_definicjach):
+        tag = lokalna(el.tag)
+        miejsce = el.get("data-element") or miejsce
+        w_definicjach = w_definicjach or tag in ("defs", "pattern", "clipPath", "mask", "marker", "symbol")
+        try:
+            if tag == "image":
+                if w_definicjach:
+                    raise ValueError("nie może leżeć w <defs>, deseniu, masce ani symbolu")
+                polozenie_obrazka(el)
+            elif el.get("data-strefa") == "true" and tag in GEOMETRIA_STREF:
+                sprawdz_ksztalt_strefy(el)
+        except ValueError as e:
+            opis = "obrazek" if tag == "image" else f"strefa miejsca „{miejsce}” (<{tag}>)"
+            raise BladPrzygotowania(f"Mapa „{id_mapy}”, {opis}: {e}.") from None
+        for d in el:
+            przejdz(d, miejsce, w_definicjach)
+
+    przejdz(korzen, None, False)
+
+
+def przygotuj_strefy(korzen, obszar, id_mapy: str) -> dict[str, int]:
+    """Strefy kliknięcia (data-strefa="true"): sprawdza położenie i kształt, zostawia samą
+    geometrię — przezroczystą, bez koloru pomocniczego. Zwraca liczbę stref każdego miejsca."""
+    x, y, w, h = obszar
+    licznik: dict[str, int] = {}
+
+    def przejdz(el, m, miejsce):
+        m = mnoz(m, parsuj_transform(el.get("transform")))
+        miejsce = el.get("data-element") or miejsce
+        if el.get("data-strefa") is not None:
+            tag = lokalna(el.tag)
+            if el.get("data-strefa") != "true" or tag not in GEOMETRIA_STREF:
+                raise BladPrzygotowania(
+                    f"Mapa „{id_mapy}”: data-strefa=\"true\" wolno stawiać tylko na {', '.join(GEOMETRIA_STREF)} (jest <{tag} data-strefa=\"{el.get('data-strefa')}\">)."
+                )
+            if not miejsce:
+                raise BladPrzygotowania(f"Mapa „{id_mapy}”: strefa <{tag}> leży poza grupą miejsca (<g data-element=\"…\">).")
+
+            def blad(tekst):
+                return BladPrzygotowania(f"Mapa „{id_mapy}”, strefa miejsca „{miejsce}” (<{tag}>): {tekst}.")
+
+            kopia = copy.copy(el)
+            kopia.attrib = {k: v for k, v in el.attrib.items() if k != "transform"}
+            p = prostokat_otaczajacy(kopia, m)
+            if p is None or not all(map(math.isfinite, p)) or min(p[2] - p[0], p[3] - p[1]) < MIN_BOK_STREFY:
+                raise blad(f"jest pusta albo mniejsza niż {MIN_BOK_STREFY:g} × {MIN_BOK_STREFY:g} jednostki")
+            sx, sy = (p[0] + p[2]) / 2, (p[1] + p[3]) / 2
+            if not (x <= sx <= x + w and y <= sy <= y + h):
+                raise blad("leży poza mapą")
+            zostaw = {k: el.get(k) for k in (*GEOMETRIA_STREF[tag], "transform") if el.get(k) is not None}
+            el.attrib.clear()
+            el.attrib.update({**zostaw, "data-strefa": "true", "fill": "transparent", "stroke": "none"})
+            licznik[miejsce] = licznik.get(miejsce, 0) + 1
+        for d in el:
+            przejdz(d, m, miejsce)
+
+    przejdz(korzen, JEDNOSTKOWA, None)
+    return licznik
+
+
 class Przemalowanie:
     """Dodaje do kształtów klasy Data-Slate (poziomy jasności fosforu) i zbiera użyte poziomy.
 
     Oryginalne kolory zostają w atrybutach fill/stroke/stop-color — reguły klas
     motywów mają pierwszeństwo, a w trybie oryginalnym (bez reguł) widać kolory rysunku."""
 
-    def __init__(self):
+    def __init__(self, bez_motywow: bool = False):
         self.poziomy = {"f": set(), "s": set(), "c": set()}
+        self.bez_motywow = bez_motywow  # mapa z obrazem: zawsze kolory rysunku
 
     def klasa(self, rodzaj: str, udzial: float) -> str:
+        if self.bez_motywow:
+            return ""
         poziom = max(0, min(100, int(round(udzial * 100))))
         self.poziomy[rodzaj].add(poziom)
         return f"ds-{rodzaj}{poziom}"
@@ -628,6 +993,8 @@ class Przemalowanie:
             return
         usun_wlasciwosc(el, "font-family")
         czcionka = rozmiar_czcionki(el, czcionka)
+        if tag == "image" or el.get("data-strefa"):
+            return  # obrazek nie ma kolorów do zmiany, a strefa zawsze zostaje przezroczysta
         if tag == "pattern":
             w_teksturze = True
 
@@ -703,6 +1070,9 @@ class Przemalowanie:
         nie działa żadna reguła ds-…, więc widać kolory z atrybutów rysunku."""
         zakres = f'svg.mapa-slate[data-mapa="{id_mapy}"]'
         linie = [f'{zakres}{{font-family:"Ubuntu Mono","DejaVu Sans Mono",Consolas,monospace}}']
+        if self.bez_motywow:
+            linie.append(f"{zakres} .h{{paint-order:stroke;stroke:{obwodka};stroke-width:3px;stroke-linejoin:round}}")
+            return "\n".join(linie)
         kolejnosc = [MOTYW_DOMYSLNY] + [n for n in MOTYWY if n != MOTYW_DOMYSLNY]
         for nazwa in kolejnosc:
             motyw = MOTYWY[nazwa]
@@ -741,10 +1111,11 @@ def kolor_obwodki(korzen) -> str:
     return OBWODKA_DOMYSLNA
 
 
-def przygotuj_mape(korzen_mg, mapa: dict, wersja: str) -> tuple[ET.Element, dict]:
+def przygotuj_mape(korzen_mg, mapa: dict, wersja: str, folder: Path) -> tuple[ET.Element, dict]:
     obszar = [float(v) for v in str(mapa["zrodlo"]["obszar"]).replace(",", " ").split()]
     if len(obszar) != 4 or obszar[2] <= 0 or obszar[3] <= 0:
         raise BladPrzygotowania(f"Mapa „{mapa['id']}”: obszar musi mieć postać \"x y szerokość wysokość\".")
+    sprawdz_obrazy_i_strefy(korzen_mg, mapa["id"])
     svg = wytnij_obszar(korzen_mg, obszar)
 
     # Kontrola przed przemalowaniem — sprawdza oryginalne kolory i podpisy.
@@ -755,8 +1126,15 @@ def przygotuj_mape(korzen_mg, mapa: dict, wersja: str) -> tuple[ET.Element, dict
             + "\n  - ".join(problemy)
             + "\nPopraw rysunek (owiń je w <g class=\"tylko-mg\">) i uruchom skrypt ponownie."
         )
+    # Dopiero po kontroli materiału MG: czyszczenie stref usuwa ich kolory, więc czerwona
+    # linia przerywana oznaczona jako strefa przeszłaby niezauważona.
+    strefy = przygotuj_strefy(svg, obszar, mapa["id"])
+    for linia in przygotuj_obrazy(svg, obszar, folder, mapa["id"]):
+        print(linia)
     elementy = odczytaj_elementy(svg)
     sprawdz_czesci(svg, elementy, mapa["id"])
+    if strefy:
+        print("  strefy kliknięcia: " + ", ".join(f"{m} ({n})" if n > 1 else m for m, n in sorted(strefy.items())))
     obwodka = kolor_obwodki(svg)
 
     # Tytuły elementów usuwamy: podpowiedź przeglądarki przy najechaniu
@@ -768,7 +1146,8 @@ def przygotuj_mape(korzen_mg, mapa: dict, wersja: str) -> tuple[ET.Element, dict
     usun_znaczniki(svg, ("title", "desc", "metadata", "style"))
 
     usun_nieuzywane_definicje(svg)
-    malarz = Przemalowanie()
+    z_obrazem = any(lokalna(e.tag) == "image" for e in svg.iter())
+    malarz = Przemalowanie(bez_motywow=z_obrazem)
     for dziecko in list(svg):
         malarz.przemaluj(dziecko)
     dodaj_przedrostek_id(svg, mapa["id"])
@@ -927,7 +1306,7 @@ def main(argv=None) -> int:
                 usuniete = usun_tylko_mg(korzen)
                 print(f"Rysunek {plik_zrodla}: usunięto {usuniete} grup(y) „tylko-mg”.")
                 rysunki[plik_zrodla] = korzen
-            svg, elementy = przygotuj_mape(rysunki[plik_zrodla], mapa, wersja)
+            svg, elementy = przygotuj_mape(rysunki[plik_zrodla], mapa, wersja, plik_zrodla.parent)
             znalezione[mapa["id"]] = elementy
             gotowe.append((svg, folder / mapa["plik"]))
             print(f"Mapa „{mapa['id']}”: {len(elementy)} element(ów) klikalnych: {', '.join(sorted(elementy))}")

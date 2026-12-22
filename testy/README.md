@@ -6,12 +6,46 @@ Polecenia uruchamiaj z katalogu głównego repozytorium.
 |---|---|---|
 | jednostkowe — format kopii CSV, kodowanie typów, wyszukiwanie, profile kont, sesja (zapamiętane logowanie), widoczność kampanii, domyślne kolory map i interfejsu, pola miejsc „widoczne” i „klikalne” | `node testy/jednostkowe.mjs` | Node 22+ |
 | skrypt map i mapy graczy wszystkich kampanii z rejestru (bez śladów materiału MG, zgodne z manifestem, aktualne względem rysunków), miejsca do odkrycia i `data-nalezy-do`, kopie przykładów w `Template/Przyklady/` | `python3 -m unittest discover -s testy -p "test_*.py" -v` | Python 3.9+ |
+| mapy z obrazkiem: formaty, uszkodzone pliki, limity, usuwanie metadanych, strefy (`test_obrazy.py`) | uruchamia się tym samym poleceniem co wyżej | Python 3.9+ |
+| **publikacja strony**: czy żaden dokument nie zatrzyma GitHub Pages (`test_publikacja.py`) | jw. | Python 3.9+, Git |
 | cała aplikacja w przeglądarce (komputer, telefony, tablet) | `node testy/e2e/uruchom.cjs` | pakiet `playwright` + Chromium |
 | reguły bazy (`firebase/firestore.rules`) w emulatorze Firestore | `cd testy/reguly && npm install && npm test` | Node 20+, Java 11+ (pakiety instaluje `npm install` w tym folderze) |
 
 Pierwsze dwa uruchamia też GitHub Actions po każdej zmianie na `main` (zakładka Actions → „Testy”).
 
+## Test publikacji (`test_publikacja.py`)
+
+GitHub Pages przed publikacją przepuszcza dokumenty `.md` przez program do szablonów. Dwie
+otwierające klamry obok siebie albo klamra ze znakiem procentu są dla niego poleceniem. Gdy go
+nie rozumie, **przerywa publikację całej strony** i gracze zostają przy starej wersji — tak
+stało się 2026-12-22 przez fragment kodu w analizie.
+
+Test przegląda wszystkie dokumenty (także jeszcze niezapisane w Git) i podaje plik oraz numer
+wiersza z takim zestawem znaków. Naprawa: rozdzielić znaki spacją albo opisać je słowami. Test
+jest celowo ostrzejszy od GitHuba. Nie sprawdza innych przyczyn (np. awarii GitHuba) — po
+wypchnięciu na `main` i tak warto zobaczyć zielony znaczek w zakładce Actions.
+
+## Testy map z obrazkiem
+
+* `test_obrazy.py` — próbne rysunki i obrazki PNG tworzy sam test. Cztery małe pliki JPG
+  (kolorowy gradient 30 × 20 pikseli: zwykły, progresywny, szary, CMYK) leżą w `obrazy/`.
+  Sprawdza też, czy tabela formatów i limitów w `Template/Specyfikacja_rysunku_mapy.md`
+  (rozdział 18) zgadza się z kodem — po zmianie limitu trzeba poprawić oba miejsca.
+* `e2e/mapy_z_obrazkiem.cjs` — 17 kroków testu całej aplikacji. Tworzy w `e2e/wyniki/` próbną
+  kampanię „Obrazkowa” (obrazki powstają w teście, mapy robi prawdziwy skrypt), sprawdza też
+  prawdziwą mapę Wioska oraz telefony iPhone 13, Pixel 7 i tablet iPad Mini.
+
 ## Test całej aplikacji (e2e)
+
+* Dwie części można uruchomić równocześnie, w dwóch oknach — razem dają pełny test:
+
+  ```bash
+  node testy/e2e/uruchom.cjs --czesc=glowna
+  ```
+
+  ```bash
+  node testy/e2e/uruchom.cjs --czesc=obrazki
+  ```
 
 * Działa na **udawanym Firebase** (`e2e/falszywy-firebase/`) — podstawianym w
   miejsce bibliotek z `gstatic`. Prawdziwa baza nie jest używana. Dane testowe
@@ -24,7 +58,7 @@ Pierwsze dwa uruchamia też GitHub Actions po każdej zmianie na `main` (zakład
 * Kampania Iliac: prawdziwy manifest, ale w teście zakładka „Miasto Iliac” jest ukryta na
   start (w prawdziwym manifeście wszystkie zakładki są widoczne) — na niej test sprawdza
   ukrywanie i odsłanianie zakładek.
-* Kampania Wzór: trzy mapy w kolorach oryginału, miejsca dostępne i ukryte, przejście do
+* Kampania Wzór: cztery mapy w kolorach oryginału, miejsca dostępne i ukryte, przejście do
   mapy szczegółowej, brak materiału MG; na telefonach i tablecie — pole bitwy bez
   przewijania w bok i stuknięcie w czołg.
 * Logowanie: pomocnik `zaloguj()` domyślnie **odznacza** „Zapamiętaj mnie” (sesja tylko w

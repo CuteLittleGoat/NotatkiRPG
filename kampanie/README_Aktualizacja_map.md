@@ -4,6 +4,8 @@ Ta instrukcja opisuje, co zrobić, gdy **poprawiłeś rysunek mapy** (np. doryso
 budynek, zmieniłeś napis, dopisałeś notatkę dla MG) i chcesz, żeby poprawiona mapa
 pojawiła się w aplikacji. Jest napisana dla osoby bez wiedzy technicznej.
 
+**Nowa mapa albo nowe miejsca od zera:**
+[`dokumentacja/Dodawanie_map_i_miejsc.md`](../dokumentacja/Dodawanie_map_i_miejsc.md).
 Krótsza wersja dla programisty i agenta AI: [`README.md`](README.md), rozdział
 „Nowa wersja rysunku — krok po kroku”. Jak **narysować** rysunek od nowa:
 [`Template/README.md`](../Template/README.md) i
@@ -51,6 +53,7 @@ Przykład dla kampanii Iliac (folder `kampanie/Iliac/`); w innych kampaniach jes
 |---|---|---|
 | `Rysunek_Iliac_okolice.svg`, `Rysunek_Iliac_przekroj_poziomy.svg`, `Herb_*.svg` | **rysunki od MG** (oryginały, mogą zawierać tajemnice) | Ty (albo agent, który rysuje mapy) |
 | `mapa_okolice.svg`, `mapa_miasto.svg`, `mapa_herb-….svg` | **mapy dla graczy** — to je widzi aplikacja | **tylko skrypt map** — nigdy ręcznie |
+| `Obraz_*.jpg`, `Obraz_*.png` (tylko mapy z obrazkiem, np. Wioska w kampanii „Wzór”) | **obrazek**, który jest tłem mapy | Ty |
 | `kampania.json` | **manifest** — spis map (zakładek) i miejsc: nazwy, opisy, co jest widoczne i klikalne na start, data wersji map | Ty albo agent |
 | `README.md` w folderze kampanii | opis kampanii: tabela map i miejsc | agent (przy okazji aktualizacji) |
 
@@ -249,6 +252,24 @@ Przykłady są wymyślone (kampania przykładowa „Wzór” ma podobne).
 | zmieniłeś **rozmiar** rysunku albo położenie mapy na nim | puste brzegi, ucięta mapa albo miejsca „na kilku mapach” | poprawić `zrodlo.obszar` (fragment rysunku: `"x y szerokość wysokość"`) i ewentualnie `start` (punkt, na którym mapa otwiera się na telefonie) |
 | skrypt zgłasza **BŁĄD: … podejrzane elementy** | ślad tajemnicy poza `tylko-mg` (np. czerwona przerywana linia albo dopisek „dla MG”); skrypt niczego nie zapisał | przenieść wskazane elementy do grupy `<g class="tylko-mg">` na rysunku i zacząć od sprawdzenia |
 
+**Mapy z obrazkiem** (JPG albo PNG, np. Wioska):
+
+| Sytuacja | Co zrobić |
+|---|---|
+| poprawiony obrazek, **ten sam kadr i proporcje** (np. żywsze kolory, usunięty napis) | wgrać pod tą samą nazwą i poprosić o uruchomienie skryptu map. Strefy zostają |
+| obrazek przycięty, przesunięty albo zrobiony od nowa | wgrać i napisać o tym agentowi — wszystkie strefy trzeba przesunąć. **Skrypt tego nie wykryje**, więc koniecznie obejrzyj podgląd stref |
+| nowe miejsce na tym samym obrazku | napisać, co i gdzie ma być; agent doda strefę i wpis w manifeście |
+| zmiana mapy narysowanej na obrazek (albo odwrotnie) | zachować `id` mapy i miejsc — notatki i ustawienia zostaną |
+
+Obrazek: JPG albo PNG, dłuższy bok 1600–3000 pikseli, do 2 MB (pełna tabela:
+[specyfikacja, rozdział 18](../Template/Specyfikacja_rysunku_mapy.md#18-mapy-z-obrazkiem)).
+Zdjęcia z telefonu nie wrzucaj samodzielnie — zwykle zawiera miejsce wykonania; dołącz je w
+rozmowie z agentem. Podgląd stref:
+
+```bash
+node narzedzia/podglad_mapy.cjs kampanie/Template/mapa_wioska.svg --strefy
+```
+
 Opis każdego pola manifestu: [`README.md`](README.md), rozdział „Manifest `kampania.json` — pola”.
 
 **Pamiętaj:** manifest i mapy dla graczy są publiczne (każdy, kto zna adres pliku, może
@@ -283,9 +304,9 @@ Co z tego wynika przy aktualizacji map:
 * Wszystko możesz potem zmienić w aplikacji (konto admina): przy miejscu w indeksie, w
   karcie miejsca albo w zakładce **ADMIN** — **👁 widoczne** i **◈ klikalne**; przy
   zakładce — pole „widoczna dla graczy”.
-* Przycisk **PRZYWRÓĆ DOMYŚLNE** w zakładce ADMIN usuwa **wszystkie** ustawienia admina
-  w kampanii i wraca do manifestu (także zasłania z powrotem odkryte miejsca) — używaj
-  ostrożnie.
+* Przycisk **PRZYWRÓĆ DOMYŚLNE** w zakładce ADMIN jest osobny przy każdej mapie. Usuwa
+  ustawienia admina **tej jednej mapy** (widoczność zakładki, kolor, 👁 i ◈ jej miejsc) i
+  wraca do manifestu — także zasłania z powrotem odkryte miejsca. Innych map i notatek nie rusza.
 
 ## 7. Jak sprawdzić, że nowa mapa jest w aplikacji
 
@@ -321,6 +342,7 @@ Co z tego wynika przy aktualizacji map:
 - [ ] `wersjaMapy` w manifeście = dzisiejsza data — zmieniona **przed** zapisem map.
 - [ ] Mapy zapisane skryptem (bez `--sprawdz`), po wszystkich zmianach manifestu.
 - [ ] Podgląd obejrzany: napisy w kadrze, nic nie zdradza tajemnic.
+- [ ] Mapa z obrazkiem: podgląd `--strefy` obejrzany, strefy leżą na swoich budynkach.
 - [ ] Tabela miejsc w `README.md` kampanii aktualna.
 - [ ] Testy przechodzą.
 - [ ] Zmiany na `main`; w zakładce Actions zielone ✓; w aplikacji nowa data „MAPA v…”.

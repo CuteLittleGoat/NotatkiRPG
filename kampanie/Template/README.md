@@ -13,7 +13,7 @@ Notatki i ustawienia admina zapisują się w Firebase tak jak w każdej kampanii
 Ogólne zasady (konwencja rysunku, nowa wersja mapy, pola manifestu):
 [`kampanie/README.md`](../README.md); wymagania wobec rysunku:
 [`Template/Specyfikacja_rysunku_mapy.md`](../../Template/Specyfikacja_rysunku_mapy.md)
-(rozdział 17 — praktyczne wskazówki z rysowania tych map). Kopie trzech rysunków leżą
+(rozdział 17 — praktyczne wskazówki z rysowania tych map). Kopie rysunków leżą
 też w [`Template/Przyklady/`](../../Template/README.md) — wzór dla agentów rysujących
 mapy (generatory zapisują oba miejsca naraz; test pilnuje, żeby kopie były identyczne).
 
@@ -21,12 +21,14 @@ mapy (generatory zapisują oba miejsca naraz; test pilnuje, żeby kopie były id
 
 | Plik | Co to jest |
 |---|---|
-| `kampania.json` | manifest: 3 mapy, 45 miejsc (w tym 8 do odkrycia), opisy, ustawienia domyślne |
+| `kampania.json` | manifest: 4 mapy, 56 miejsc (w tym 9 do odkrycia), opisy, ustawienia domyślne |
 | `Rysunek_kraina.svg`, `Rysunek_palac.svg`, `Rysunek_pole_bitwy.svg` | rysunki od MG ze znacznikami — **osobny plik na każdą mapę** (tak samo w kampanii Iliac); aplikacja ich nie wczytuje |
-| `mapa_kraina.svg`, `mapa_palac.svg`, `mapa_pole-bitwy.svg` | mapy dla graczy — **robi je skrypt**, nie edytuj ręcznie |
-| `generator/` | skrypty Pythona, którymi narysowano trzy rysunki (las z setek drzew, góry, okopy, linie „odręczne”) — pomoc i przykład dla kolejnych map, nieobowiązkowe |
+| `Rysunek_wioska.svg` | rysunek mapy z obrazkiem: wskazuje obrazek i ma 12 stref kliknięcia dla 11 miejsc |
+| `Obraz_wioska.jpg` | obrazek mapy Wioska (6198 × 2706 px, 1,9 MB) — **dokładnie taki, jaki wgrał użytkownik**; nie poprawiać i niczego na nim nie dorysowywać |
+| `mapa_kraina.svg`, `mapa_palac.svg`, `mapa_pole-bitwy.svg`, `mapa_wioska.svg` | mapy dla graczy — **robi je skrypt**, nie edytuj ręcznie |
+| `generator/` | skrypty Pythona, którymi narysowano rysunki (las z setek drzew, góry, okopy, linie „odręczne”; `wioska.py` — same strefy na obrazku) — pomoc i przykład dla kolejnych map, nieobowiązkowe |
 
-Każdy rysunek ma jedną przykładową grupę `tylko-mg` (ramka z napisem „Przykład:
+Każdy z trzech rysunków wektorowych ma jedną przykładową grupę `tylko-mg` (ramka z napisem „Przykład:
 notatka dla MG…”) — pokazuje, że skrypt usuwa materiał MG z map dla graczy. Nie ma w
 niej żadnych tajemnic.
 
@@ -51,9 +53,20 @@ python3 kampanie/Template/generator/kraina.py
 python3 narzedzia/przygotuj_mape.py kampanie/Template
 ```
 
+**Źródło obrazka Wioski:** [Village Generator](https://watabou.github.io/village-generator/)
+(autor: Watabou). Autor [pozwala](https://watabou.github.io/faq.html) kopiować, zmieniać i
+używać map z generatora dowolnie, bez obowiązku podania źródła (sprawdzone 2026-12-22). Napis
+na dole obrazka pochodzi z generatora i zostaje, bo obrazka nie zmieniamy.
+
+Podgląd stref kliknięcia Wioski (ponumerowane obrysy):
+
+```bash
+node narzedzia/podglad_mapy.cjs kampanie/Template/mapa_wioska.svg --strefy
+```
+
 ## Mapy (zakładki)
 
-Wszystkie trzy są od początku widoczne dla graczy i otwierają się w **kolorach
+Wszystkie cztery są od początku widoczne dla graczy i otwierają się w **kolorach
 oryginału** (admin może zmienić kolor osobno dla każdej mapy).
 
 | Zakładka | Styl | Rysunek (`obszar`) | Na start na telefonie |
@@ -61,6 +74,8 @@ oryginału** (admin może zmienić kolor osobno dla każdej mapy).
 | **Kraina** (`kraina`) | mapa fantasy: duże miasto, osady połączone traktami, puszcza, łańcuch górski, rzeka, jezioro | `Rysunek_kraina.svg` — `0 0 1600 1100` | miasto Wysogród |
 | **Pałac** (`palac`) | szkic planu parteru w klimacie horroru (pożółkły papier w kratkę, atrament, dopiski ołówkiem) | `Rysunek_palac.svg` — `0 0 1400 1000` | hol i dziedziniec |
 | **Pole bitwy** (`pole-bitwy`) | mapa taktyczna sci-fi: czołg, okopy, barykady, zasieki, leje, ruiny, lądowisko | `Rysunek_pole_bitwy.svg` — `0 0 1500 1000` | barykada drogowa |
+
+| **Wioska** (`wioska`) | **mapa z obrazkiem** JPG: chaty przy trakcie, las, jezioro, pole; miejsca to niewidoczne strefy na obrazku | `Rysunek_wioska.svg` — `0 0 1600 698.5` | środek wioski |
 
 Miejsce **Pałac Kruków** na mapie Kraina ma `mapaSzczegolowa: "palac"` — w jego karcie
 jest przycisk „Otwórz mapę: Pałac” (przykład połączenia map).
@@ -84,10 +99,16 @@ miejscu admin ma dwa pola: 👁 **widoczne** i ◈ **klikalne**.
 | Pałac | `hol-wejsciowy`, `sala-balowa`, `salon-muzyczny`, `jadalnia`, `kuchnia`, `biblioteka`, `galeria-portretow`, `oranzeria`, `dziedziniec` | `gabinet`, `kaplica`, `zejscie-do-piwnic` | `przejscie-w-galerii` (ukryte przejście), `skrytka-w-bibliotece` |
 | Pole bitwy | `okopy-obrony`, `okopy-wroga`, `barykada-drogowa`, `bunkier-dowodzenia`, `czolg`, `wrak-transportera`, `sklad-amunicji`, `ladowisko`, `ziemia-niczyja`, `ruiny-manufaktury` | `stanowisko-artylerii` | `pole-minowe`, `tunel-wschodni`, `stanowisko-w-ruinach` (gniazdo snajpera) |
 
-Miejsca do odkrycia są w generatorach w sekcjach „MIEJSCA DO ODKRYCIA” — pod każdym jest
+| Wioska | `wioska-jezioro`, `wioska-pole` (dwie strefy po obu stronach traktu), `wioska-chata-pod-lasem`, `wioska-chata-przy-sciezce`, `wioska-chata-przy-trakcie`, `wioska-szary-dach`, `wioska-chata-nad-jeziorem`, `wioska-chata-przy-rozstaju`, `wioska-samotna-chata` | `wioska-chata-za-jeziorem` | `wioska-legowisko-wilkow` (sama strefa — obrazek się nie zmienia; po odkryciu od razu klikalne) |
+
+Razem: 40 klikalnych od początku, 7 widocznych, ale nieklikalnych, i 9 do odkrycia.
+Chaty w Wiosce mają neutralne nazwy celowo: czyje są („chata wójta”, „chata zielarki”),
+edytor wpisuje w notatkach przy miejscu.
+
+Miejsca do odkrycia na mapach narysowanych są w generatorach w sekcjach „MIEJSCA DO ODKRYCIA” — pod każdym jest
 pełne tło (po zasłonięciu mapa wygląda naturalnie; sprawdzisz to opcją `--na-start`).
 
-Na mapach są też rzeczy celowo **nieklikalne** (zwykłe tło): np. osady Młynek, Zagórze
+Na mapach są też rzeczy celowo **nieklikalne** (zwykłe tło): np. las i trakt w Wiosce, osady Młynek, Zagórze
 i Dębowo, karczma, kamienny krąg, korytarze i spiżarnia pałacu, droga i wieża łączności
 na polu bitwy. Pokazują, że nie wszystko, co narysowane, musi być miejscem z notatkami.
 

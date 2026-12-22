@@ -3,7 +3,7 @@
   "nazwa": "Wzór",
   "naglowek": "WZÓR",
   "system": "dowolny — kampania przykładowa (szablon i prezentacja aplikacji)",
-  "wersjaMapy": "2026-11-16",
+  "wersjaMapy": "2026-12-22",
   "kolor": "zielony",
   "mapy": [
     {
@@ -49,6 +49,21 @@
       "zrodlo": {
         "plik": "Rysunek_pole_bitwy.svg",
         "obszar": "0 0 1500 1000"
+      }
+    },
+    {
+      "id": "wioska",
+      "nazwa": "Wioska",
+      "plik": "mapa_wioska.svg",
+      "kolor": "oryginalny",
+      "widocznaDomyslnie": true,
+      "start": {
+        "x": 790,
+        "y": 320
+      },
+      "zrodlo": {
+        "plik": "Rysunek_wioska.svg",
+        "obszar": "0 0 1600 698.5"
       }
     }
   ],
@@ -481,6 +496,106 @@
       "mapa": "pole-bitwy",
       "widocznyDomyslnie": false,
       "dostepnyDomyslnie": false
+    },
+    {
+      "id": "wioska-jezioro",
+      "nazwa": "Jezioro",
+      "aliasy": [],
+      "kategoria": "teren",
+      "opis": "Duże jezioro na wschód od wioski. Trakt biegnie wzdłuż jego zachodniego brzegu.",
+      "mapa": "wioska",
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "wioska-pole",
+      "nazwa": "Pole przy trakcie",
+      "aliasy": [],
+      "kategoria": "teren",
+      "opis": "Zaorane pole na południe od wioski. Trakt dzieli je na dwie części.",
+      "mapa": "wioska",
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "wioska-chata-pod-lasem",
+      "nazwa": "Chata pod lasem",
+      "aliasy": [],
+      "kategoria": "budowla",
+      "opis": "Duża chata na zachodnim skraju wioski, tuż przy ścianie lasu.",
+      "mapa": "wioska",
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "wioska-chata-przy-sciezce",
+      "nazwa": "Chata przy ścieżce",
+      "aliasy": [],
+      "kategoria": "budowla",
+      "opis": "Chata na północy wioski, między ścieżką a traktem.",
+      "mapa": "wioska",
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "wioska-chata-przy-trakcie",
+      "nazwa": "Chata przy trakcie",
+      "aliasy": [],
+      "kategoria": "budowla",
+      "opis": "Chata pośrodku wioski, naprzeciwko jeziora.",
+      "mapa": "wioska",
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "wioska-szary-dach",
+      "nazwa": "Dom z szarym dachem",
+      "aliasy": [],
+      "kategoria": "budowla",
+      "opis": "Jedyny dom w wiosce z szarym dachem. Stoi przy rozstaju dróg.",
+      "mapa": "wioska",
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "wioska-chata-nad-jeziorem",
+      "nazwa": "Chata nad jeziorem",
+      "aliasy": [],
+      "kategoria": "budowla",
+      "opis": "Chata między rozstajem a brzegiem jeziora.",
+      "mapa": "wioska",
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "wioska-chata-przy-rozstaju",
+      "nazwa": "Chata przy rozstaju",
+      "aliasy": [],
+      "kategoria": "budowla",
+      "opis": "Chata na południe od rozstaju dróg.",
+      "mapa": "wioska",
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "wioska-samotna-chata",
+      "nazwa": "Samotna chata",
+      "aliasy": [],
+      "kategoria": "budowla",
+      "opis": "Chata stojąca samotnie przy trakcie, na południe od wioski.",
+      "mapa": "wioska",
+      "dostepnyDomyslnie": true
+    },
+    {
+      "id": "wioska-chata-za-jeziorem",
+      "nazwa": "Chata za jeziorem",
+      "aliasy": [],
+      "kategoria": "budowla",
+      "opis": "Chata na wschodnim brzegu jeziora, na małej polanie.",
+      "mapa": "wioska",
+      "dostepnyDomyslnie": false
+    },
+    {
+      "id": "wioska-legowisko-wilkow",
+      "nazwa": "Legowisko wilków",
+      "aliasy": [],
+      "kategoria": "teren",
+      "opis": "Legowisko w gęstwinie wschodniego lasu, za jeziorem.",
+      "mapa": "wioska",
+      "widocznyDomyslnie": false,
+      "dostepnyDomyslnie": true
     }
   ]
 }

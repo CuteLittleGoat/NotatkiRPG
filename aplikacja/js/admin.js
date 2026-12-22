@@ -112,6 +112,7 @@ export class WidokAdmina {
       this.zapisz({ kolor: this.kolorKampanii.value }, `Kolor interface: ${NAZWY_KOLOROW[this.kolorKampanii.value] || this.kolorKampanii.value}.`)
     );
     sekcjaMap.append(el("label.etykieta.etykieta-pozioma", [el("span", { tekst: "Kolor interface:" }), this.kolorKampanii]));
+    sekcjaMap.append(el("p.przygaszony", { tekst: "Na mapach z obrazkiem „Kolor map” zmienia tylko ekran wokół mapy — sam obrazek ma zawsze swoje kolory." }));
 
     for (const mapa of stan.manifest.mapy || []) {
       const kolor = this.listaKolorow(stan.kolorMapy(mapa));

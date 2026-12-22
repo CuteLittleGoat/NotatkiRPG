@@ -1,9 +1,28 @@
 # Rozbudowa NotatkiRPG o mapy hybrydowe (rastrowo-wektorowe)
 
+> **Wdrożone 2026-12-22:** mapy z obrazkiem JPG albo PNG i strefami kliknięcia, według
+> rekomendacji i decyzji z rozdz. 18. Przykład: mapa „Wioska” w kampanii „Wzór”.
+>
+> * **Opis dla użytkownika:** [`dokumentacja/Dodawanie_map_i_miejsc.md`](../dokumentacja/Dodawanie_map_i_miejsc.md);
+>   zasady, formaty i limity: [specyfikacja, rozdział 18](../Template/Specyfikacja_rysunku_mapy.md#18-mapy-z-obrazkiem).
+> * **Kod:** `narzedzia/przygotuj_mape.py`, `podglad_mapy.cjs`, `przygotuj_obraz.cjs`;
+>   `aplikacja/js/mapa.js`, `kampania.js`, `aplikacja/css/slate.css`; testy: `testy/test_obrazy.py`,
+>   `testy/e2e/mapy_z_obrazkiem.cjs`.
+> * **Zmiany względem projektu:** użytkownik zdecydował „nie poprawiaj samego obrazka. nie
+>   dorysowuj tam elementów”, więc jego obrazek (6198 × 2706 px) użyto bez zmian. Dlatego
+>   granice są wyższe niż w rozdz. 11.4: dłuższy bok 8192 px (było 4096), 16,8 mln pikseli
+>   (było 12 mln). Miejsca wskazał opisem, a nie numerami na kopii, i zlecił ich zaznaczenie
+>   agentowi. Miejsce do odkrycia na Wiosce to sama strefa, bez osobnego obrazka.
+> * **Naprawiono też** C2 z dodatku C. C3 zostaje bez zmian.
+> * **Niesprawdzone:** prawdziwe telefony i tablety (test użytkownika, krok 8 z rozdz. 16) i
+>   prawdziwa baza. Przeglądarka testowa to tylko Chromium.
+>
+> Dalsza część opisuje stan i plan **sprzed wdrożenia**.
+
 **Data analizy:** 2026-12-16; sprawdzenie, uzupełnienie i decyzje użytkownika: 2026-12-22  
-**Status:** decyzje podjęte, projekt gotowy do wdrożenia — **niewdrożone**. Dokument nie stanowi polecenia automatycznego wdrożenia.  
+**Status:** wdrożone 2026-12-22 (notka wyżej).  
 **Stan odniesienia:** commit [d7105d2](https://github.com/CuteLittleGoat/NotatkiRPG/commit/d7105d2) (kod aplikacji i skryptów bez zmian od [0ad19ae](https://github.com/CuteLittleGoat/NotatkiRPG/commit/0ad19ae7cda9bcfbdf3ff345d283f538271ee972)). Później, 2026-12-22, naprawiono usterkę C1 (dodatek C) — zmienił się `aplikacja/js/kampania.js`.  
-**Zakres bieżącej zgody:** zmiana wyłącznie niniejszego pliku. Zmiany kodu, map, manifestów, testów, reguł bazy i innych dokumentów wymagają odrębnego polecenia.
+**Zakres zgody w czasie pisania analizy:** zmiana wyłącznie niniejszego pliku. Wdrożenie nastąpiło na osobne polecenie użytkownika.
 
 **Jak czytać:**
 
@@ -1330,7 +1349,7 @@ obszarMap.classList.toggle("z-obrazem", plansze.get(mapa.id).classList.contains(
 
 ## Dodatek C. Znalezione przy okazji w obecnej aplikacji
 
-Te sprawy nie zależą od map hybrydowych. C1 naprawiono 2026-12-22 na osobne polecenie; C2 i C3 czekają. Zgodnie z zasadami repozytorium przy naprawie trzeba je też zgłosić w `Template/Problemy/`.
+Te sprawy nie zależą od map hybrydowych. C1 naprawiono 2026-12-22 na osobne polecenie, C2 — 2026-12-22 razem z mapami z obrazkiem; C3 zostaje. Zgodnie z zasadami repozytorium przy naprawie trzeba je też zgłosić w `Template/Problemy/`.
 
 **C1. Ukryte miejsce może na chwilę pokazać się graczowi (ważne).**
 

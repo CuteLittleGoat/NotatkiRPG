@@ -301,6 +301,7 @@ async function start() {
 
   async function przygotujMape(mapa) {
     if (przegladarki.has(mapa.id)) return przegladarki.get(mapa.id);
+    plansze.get(mapa.id)?.remove();
     const plansza = el("div.plansza", {
       atrybuty: {
         tabindex: "0",
@@ -321,9 +322,11 @@ async function start() {
     plansza.append(ladowanie);
     try {
       // Stan miejsc nadany przed wstawieniem mapy — zasłonięte miejsce nie mignie graczowi.
-      await przegladarka.wczytaj(`${kampania.folder}/${mapa.plik}`, stanyElementow(mapa));
+      await przegladarka.wczytaj(`${kampania.folder}/${mapa.plik}`, () => stanyElementow(mapa));
     } catch (e) {
       plansza.append(el("p.formularz-blad", { tekst: `Nie udało się wczytać mapy „${mapa.nazwa}”: ${e.message}` }));
+      // Następne wejście na zakładkę spróbuje jeszcze raz (dotąd błąd zostawał do odświeżenia strony).
+      przegladarki.delete(mapa.id);
     } finally {
       ladowanie.remove();
     }
@@ -431,8 +434,9 @@ async function start() {
       for (const [id, pl] of plansze) pl.hidden = id !== mapa.id;
       if (zmiana) zamknijPanel({ bezHasha: true });
       const p = await przygotujMape(mapa);
-      if (biezaca.id !== mapa.id) return; // w międzyczasie przełączono gdzie indziej
+      if (biezaca?.id !== mapa.id) return; // w międzyczasie przełączono gdzie indziej
       for (const [id, pl] of plansze) pl.hidden = id !== mapa.id;
+      obszarMap.classList.toggle("z-obrazem", plansze.get(mapa.id).classList.contains("z-obrazem"));
       requestAnimationFrame(() => {
         p.pokazano();
         podswietlOdkrycia(); // miejsca odkryte, gdy gracz był na innej zakładce

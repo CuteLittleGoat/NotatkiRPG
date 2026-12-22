@@ -4,6 +4,41 @@ Zmiany specyfikacji rysunku, skryptu map, podglądu, generatorów i przykładów
 najnowszych. Każdy wpis: **co** się zmieniło, **dlaczego** i **skąd wiadomo, że działa**.
 Zasady: [`README.md`](README.md).
 
+## 2026-12-22 — mapy z obrazkiem (JPG, PNG) i strefy kliknięcia
+
+**Co:**
+
+* **Nowy rodzaj mapy:** tłem może być obrazek JPG albo PNG, a miejsca to niewidoczne
+  strefy `data-strefa="true"` w grupach `data-element`. Specyfikacja: nowy rozdział 18
+  (formaty, limity, wymiary, strefy, odkrywanie, lista kontrolna) i poprawki w rozdziałach
+  1, 2, 4, 5.4, 7, 10, 13, 15.
+* **Skrypt map** (`narzedzia/przygotuj_mape.py`): sprawdza obrazki (format, budowa pliku,
+  wielkość, proporcje, położenie) i strefy, usuwa z obrazków dane niewidoczne (GPS, data,
+  miniaturki, dopiski po końcu pliku), wkłada je do pliku mapy bez zmiany pikseli. Mapa z
+  obrazkiem nie dostaje kolorów fosforu.
+* **Podgląd** (`narzedzia/podglad_mapy.cjs`): opcja `--strefy`; uszkodzony obrazek to błąd.
+* **Nowe narzędzie** `narzedzia/przygotuj_obraz.cjs`: zdjęcie → czysty obrazek (obrót,
+  wielkość, bez GPS; także z WebP, AVIF, GIF i BMP).
+* **Aplikacja** (`mapa.js`, `kampania.js`, `slate.css`): osadzone obrazki, kliknięcia tylko w
+  strefy, obrys po najechaniu, stałe kolory mapy z obrazkiem; po nieudanym wczytaniu mapy
+  ponowne wejście na zakładkę próbuje jeszcze raz.
+* **Przykład:** mapa „Wioska” w kampanii „Wzór” (generator `wioska.py`, obrazek użytkownika
+  bez zmian) i jej kopia w `Przyklady/`.
+
+**Dlaczego:** użytkownik chce, żeby mapą mógł być zwykły obrazek z klikalnymi miejscami.
+Projekt i decyzje: [`Analizy/RozbudowaOMapyHybrydowe.md`](../Analizy/RozbudowaOMapyHybrydowe.md).
+Zgłoszenia naprawione przy okazji (były w planie tej rozbudowy):
+[obrazek po cichu przepuszczany przez skrypt i podgląd](Problemy/2026-12-22_Obrazek_na_rysunku_dawal_pusta_mape_bez_bledu.md),
+[mapa nie wczytywała się ponownie po błędzie](Problemy/2026-12-22_Mapa_po_bledzie_wczytania_nie_probuje_ponownie.md).
+
+**Skąd wiadomo, że działa:** testy skryptu map i obrazków 47/47 (w tym zgodność tabel w
+rozdziale 18 z limitami w kodzie), jednostkowe 30/30, cała aplikacja 113/113 (17 nowych kroków:
+kliknięcia, obrys, kolory, odkrywanie bez mignięcia, uszkodzony obrazek, obcy adres, telefony i
+tablet). Dotychczasowe mapy Wzoru i Iliac przygotowane nowym skryptem są takie same poza datą.
+Piksele obrazka na mapie Wioska identyczne z plikiem użytkownika. Czas otwarcia Wioski: 0,33 s na
+komputerze i 1,5 s przy procesorze spowolnionym 6 razy (Kraina: 0,26 s i 1,1 s).
+**Niesprawdzone:** prawdziwe telefony i tablety.
+
 ## 2026-12-22 — ukryte miejsca i zakładki nie pokazują się przed ustawieniami admina
 
 **Co:**

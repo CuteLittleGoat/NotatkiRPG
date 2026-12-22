@@ -4,13 +4,24 @@ Aplikacja internetowa dla graczy kampanii RPG. Łączy **interaktywne mapy w sty
 ekranu Data-Slate** ze **wspólnym notatnikiem drużyny** zapisywanym na żywo
 w Firebase. Pierwsza kampania: **Kopiec Iliac** (Warhammer 40,000 / Wrath & Glory).
 Kampania przykładowa **Wzór** (pierwsza na liście) pokazuje możliwości aplikacji na
-trzech mapach w różnych stylach i jest wzorem do kopiowania przy nowej kampanii —
+czterech mapach w różnych stylach (jedna to zwykły obrazek JPG) i jest wzorem do kopiowania przy nowej kampanii —
 opis: [`kampanie/Template/README.md`](kampanie/Template/README.md).
 
 > **Etap: pierwszy szkic.** Bazę chronią reguły (tylko zapisy używane przez
 > aplikację, konta tylko do odczytu) i App Check (zapytania tylko ze strony
 > aplikacji). Logowanie przez kolekcję `secrets` zostaje świadomie — co z tego
 > wynika, opisuje rozdział [Bezpieczeństwo](#bezpieczeństwo).
+
+## Dokładne opisy
+
+| Pytanie | Dokument |
+|---|---|
+| Jak działa aplikacja — krok po kroku, od logowania do notatek | [`dokumentacja/Jak_dziala_aplikacja.md`](dokumentacja/Jak_dziala_aplikacja.md) |
+| Co, gdzie i kiedy zapisuje się w Firestore; kopia i przywracanie | [`dokumentacja/Zapis_w_Firestore.md`](dokumentacja/Zapis_w_Firestore.md) |
+| Jak dodać mapę; miejsca klikalne, tylko widoczne i ukryte do odkrycia | [`dokumentacja/Dodawanie_map_i_miejsc.md`](dokumentacja/Dodawanie_map_i_miejsc.md) |
+| Jak poprawić istniejącą mapę | [`kampanie/README_Aktualizacja_map.md`](kampanie/README_Aktualizacja_map.md) |
+| Zasady rysowania map i obsługiwane formaty obrazków | [`Template/Specyfikacja_rysunku_mapy.md`](Template/Specyfikacja_rysunku_mapy.md) |
+| Reguły bazy i App Check | [`firebase/README.md`](firebase/README.md) |
 
 ## Spis treści
 
@@ -47,6 +58,11 @@ opis: [`kampanie/Template/README.md`](kampanie/Template/README.md).
   map (**kolory oryginału** — mapa w kolorach rysunku, domyślnie — albo zielony,
   bursztynowy, czerwony) admin ustawia osobno dla każdej mapy, a **kolor interface**
   (ekranu poza mapami; domyślnie zielony) — osobno dla kampanii.
+* **Mapa z obrazka** — mapą może być zwykły obrazek **JPG albo PNG** (skan, ilustracja,
+  mapa z generatora) z niewidocznymi strefami kliknięcia na wybranych miejscach.
+  Obrazek ma zawsze swoje kolory; „Kolor map” zmienia tylko ekran wokół. Przykład:
+  mapa **Wioska** w kampanii Wzór. Formaty i wielkość:
+  [specyfikacja, rozdział 18](Template/Specyfikacja_rysunku_mapy.md#18-mapy-z-obrazkiem).
 * **Miejsca na mapie** — admin ma przy każdym miejscu dwa pola: **◈ klikalne** —
   miejsce dostaje złote narożniki, można je kliknąć i robić przy nim notatki
   (odznaczone wygląda jak zwykłe tło mapy, żeby nie zdradzać, że jest ważne) — oraz
@@ -149,7 +165,8 @@ kliknięcie w tło też wraca do widoku początkowego. Z klawiatury: Tab przecho
 po miejscach, Enter otwiera kartę, strzałki przesuwają, `+`/`-` przybliżają,
 Home — widok początkowy, Esc zamyka kartę albo indeks.
 
-**Miejsca:** kliknij miejsce ze złotymi narożnikami. Otworzy się karta z jawnym
+**Miejsca:** kliknij miejsce z narożnikami (na mapie z obrazkiem po najechaniu widać też
+pełny obrys). Otworzy się karta z jawnym
 opisem i notatkami. Edytor ma tam przycisk „+ DODAJ NOTATKĘ”.
 
 **Indeks:** przycisk INDEKS — na mapie w prawym górnym rogu, na zakładce Notatki
@@ -175,7 +192,8 @@ gracze widzą miejsce od razu; odznaczenie zasłania je bez pytania i odznacza t
 dopóki 👁 jest odznaczone. W zakładce ADMIN są też: kolory („Kolor interface” — ekran
 poza mapami, „Kolor map” — przy każdej mapie), „ZAZNACZ/ODZNACZ WSZYSTKIE” (zmieniają
 tylko ◈ miejsc widocznych — nigdy niczego nie odkrywają), „PRZYWRÓĆ DOMYŚLNE”
-(ustawienia z manifestu — zasłania z powrotem miejsca do odkrycia), kopia i
+(przy każdej mapie; ustawienia z manifestu dla tej mapy — zasłania z powrotem jej
+miejsca do odkrycia), kopia i
 przywracanie. Pole **PODGLĄD GRACZA** w nagłówku pokazuje zakładki, mapy i indeks tak,
 jak widzą je gracze (bez zasłoniętych miejsc).
 
@@ -203,7 +221,7 @@ NotatkiRPG/
 ├── kampanie/                  kampanie — każda w osobnym folderze
 │   ├── README.md              konwencja rysunków MG, nowa wersja mapy, nowa kampania
 │   ├── README_Aktualizacja_map.md  aktualizacja map krok po kroku (dla osoby bez wiedzy technicznej)
-│   ├── Template/              kampania przykładowa „Wzór” (3 mapy: fantasy, plan pałacu, pole bitwy; generatory rysunków)
+│   ├── Template/              kampania przykładowa „Wzór” (4 mapy: fantasy, plan pałacu, pole bitwy, wioska z obrazka JPG; generatory rysunków)
 │   └── Iliac/                 kampania „Kopiec Iliac” (manifest, mapy, rysunki MG)
 ├── Template/                  wzór do pracy nad mapami (dla agentów AI i ludzi):
 │   ├── Specyfikacja_rysunku_mapy.md  jak przygotować rysunek SVG, z którego powstają mapy
@@ -211,9 +229,13 @@ NotatkiRPG/
 │   ├── Problemy/              zgłoszenia problemów z mechanizmem map (RRRR-MM-DD_Opis.md)
 │   ├── Changelog.md           dziennik zmian wzoru
 │   └── README.md              co jest w folderze, polecenie do wklejenia innemu agentowi
-├── narzedzia/                 skrypt przygotowania map, podgląd map w kolorach motywów, szablon kampanii
+├── narzedzia/                 skrypt przygotowania map, podgląd map i stref, czyszczenie obrazków, szablon kampanii
 ├── testy/                     testy automatyczne (jednostkowe, skryptów, reguł bazy, całej aplikacji)
-├── dokumentacja/              materiały pomocnicze (Kod_Wzoru.txt — wzór klikalnej mapy)
+├── dokumentacja/              dokładne opisy i materiały pomocnicze:
+│   ├── Jak_dziala_aplikacja.md     działanie aplikacji krok po kroku
+│   ├── Zapis_w_Firestore.md        każdy zapis w bazie, kopia i przywracanie
+│   ├── Dodawanie_map_i_miejsc.md   nowe mapy, miejsca klikalne, ukryte i do odkrycia
+│   └── Kod_Wzoru.txt               wzór klikalnej mapy z innego projektu
 ├── Analizy/                   analizy pomysłów do decyzji (np. Blokada_kont.md) — nie są częścią aplikacji
 ├── .github/workflows/         testy uruchamiane po każdej zmianie na main
 ├── AGENTS.md                  zasady pracy dla agentów AI (zmienia go tylko użytkownik)
@@ -228,7 +250,7 @@ Moduły w `aplikacja/js/`:
 | `konfiguracja.js` | nazwy kolekcji, motywy, zakładki stałe (`ZAKLADKI_STALE` — nowa zakładka = nowy wpis tutaj) |
 | `sesja.js`, `logowanie.js` | sesja, profile (Admin / Edytor / Gracz), kto widzi którą kampanię; logowanie (kolekcje `secrets`, `admins`) |
 | `dane.js`, `stan.js` | odczyt/zapis w Firestore na żywo; wspólny stan strony i ustawienia domyślne |
-| `mapa.js` | wczytanie mapy SVG, przesuwanie i przybliżanie (mysz, dotyk, klawiatura) |
+| `mapa.js` | wczytanie mapy SVG (także z obrazkiem), strefy kliknięcia, przesuwanie i przybliżanie (mysz, dotyk, klawiatura) |
 | `indeks.js`, `panel.js` | indeks z wyszukiwarką; karta miejsca |
 | `odkrycia.js` | pola admina przy miejscu: 👁 widoczne (odkrycie z potwierdzeniem, zasłonięcie) i ◈ klikalne — wspólne dla indeksu, karty miejsca i zakładki Admin |
 | `notatki.js`, `karty.js`, `formularze.js` | zakładka „Notatki”, karta notatki, okno formularza notatki |
@@ -244,11 +266,14 @@ ją dezaktualizuje (nowy plik, przeniesiona funkcja, nowa ścieżka).
 
 | Zadanie | Miejsce |
 |---|---|
+| opis działania aplikacji / zapisu w bazie / dodawania map (prostym językiem) — **aktualizować razem z kodem** | `dokumentacja/Jak_dziala_aplikacja.md`, `dokumentacja/Zapis_w_Firestore.md`, `dokumentacja/Dodawanie_map_i_miejsc.md` |
+| nowa mapa (z obrazka albo narysowana), miejsce klikalne, tylko widoczne, do odkrycia — gotowe wpisy i polecenia | `dokumentacja/Dodawanie_map_i_miejsc.md` |
+| mapa z obrazkiem: formaty, limity, strefy | zasady: `Template/Specyfikacja_rysunku_mapy.md`, rozdział 18; sprawdzanie i osadzanie: `przygotuj_obrazy()`, `przygotuj_strefy()`, `LIMITY_OBRAZOW` w `narzedzia/przygotuj_mape.py` (te same limity w `mapa.js` — pilnuje test); wyświetlanie: `sprawdzObrazy()`, `dekorujStrefy()` w `aplikacja/js/mapa.js`, klasy `z-obrazem` i `el-obrys` w `slate.css`; czyszczenie zdjęć: `narzedzia/przygotuj_obraz.cjs`; podgląd: `podglad_mapy.cjs … --strefy` |
 | nowa wersja rysunku MG, nowe miejsca, zmiana nazw, miejsce do odkrycia (krok po kroku) | `kampanie/README.md`; dokładna instrukcja aktualizacji map (prostym językiem, z poleceniem dla agenta AI): `kampanie/README_Aktualizacja_map.md` |
 | przygotowanie rysunku mapy (format SVG, znaczniki, kolory, zakazy, miejsca do odkrycia) | `Template/Specyfikacja_rysunku_mapy.md` (rozdział 17 — praktyczne wskazówki); przykłady: `Template/Przyklady/`; podgląd: `node narzedzia/podglad_mapy.cjs … [--na-start]` |
 | przekazanie rysowania mapy innemu agentowi (pliki i polecenie do wklejenia); sprawdzanie rysunku skryptem map i podglądem | `Template/README.md` (specyfikacja jest samodzielna — bez poleceń tego repozytorium; ścieżki do plików w tabeli „Pliki” na jej początku) |
 | problemy i zmiany mechanizmu map | zgłoszenia: `Template/Problemy/`; dziennik: `Template/Changelog.md` |
-| nowa kampania | `kampanie/README.md`, szablon `narzedzia/szablon_kampanii/`; pełny przykład: `kampanie/Template/` (kampania „Wzór”; generatory rysunków zapisują też kopie do `Template/Przyklady/`) |
+| nowa kampania | `dokumentacja/Dodawanie_map_i_miejsc.md` (rozdział 12), `kampanie/README.md`, szablon `narzedzia/szablon_kampanii/`; pełny przykład: `kampanie/Template/` (kampania „Wzór”; generatory rysunków zapisują też kopie do `Template/Przyklady/`) |
 | kolejność kampanii na liście | kolejność wpisów w `kampanie.json` (zmiana z aplikacji — analiza: `Analizy/Kolejnosc.md`) |
 | kolory map i interfejsu (domyślne, lista) | `MOTYWY`, `MOTYW_DOMYSLNY` (interfejs), `MOTYW_MAPY_DOMYSLNY` (mapy) w `aplikacja/js/konfiguracja.js`; wybór w `aplikacja/js/stan.js`; motywy także w `slate.css` i w skrypcie map (muszą się zgadzać — pilnuje test) |
 | wygląd | `aplikacja/css/slate.css` |
@@ -260,11 +285,11 @@ ją dezaktualizuje (nowy plik, przeniesiona funkcja, nowa ścieżka).
 | nowa zakładka (inna niż mapa) | wpis w `ZAKLADKI_STALE` (`konfiguracja.js`), sekcja `widok-{id}` w `kampania.html`, obsługa w `przelacz()` w `kampania.js`; widoczność dla graczy zapisuje się sama w `ustawienia/mapy` → `zakladki.{id}` |
 | widoczność (domyślne z manifestu + ustawienia admina) | `aplikacja/js/stan.js` |
 | ekran przed wczytaniem ustawień („WCZYTYWANIE USTAWIEŃ…”, „BRAK POŁĄCZENIA Z BAZĄ”) | „czekanie na ustawienia” w `aplikacja/js/kampania.js`; napis `#oczekiwanie` w `kampania.html` |
-| zapis/odczyt bazy | `aplikacja/js/dane.js` |
+| zapis/odczyt bazy | `aplikacja/js/dane.js`; opis każdego zapisu i kroki przy nowym polu: `dokumentacja/Zapis_w_Firestore.md` |
 | kopia i przywracanie | `aplikacja/js/kopia.js`, format: `kopia-format.js` |
 | komunikaty i LOG admina | `komunikat()` w `aplikacja/js/narzedzia.js`; pole LOG w `admin.js` |
 | analizy pomysłów do decyzji użytkownika | `Analizy/` (zasady: `AGENTS.md`) |
-| publikacja strony | GitHub Pages: Settings → Pages → Deploy from a branch (`main`, `/`); testy po zmianach: `.github/workflows/testy.yml` |
+| publikacja strony | GitHub Pages: Settings → Pages → Deploy from a branch (`main`, `/`); testy po zmianach: `.github/workflows/testy.yml`; dokument, który zablokowałby publikację, wykrywa `testy/test_publikacja.py` |
 | reguły bazy i ich test | `firebase/firestore.rules`, `testy/reguly/`, opis i wklejanie: `firebase/README.md` |
 | App Check | `aplikacja/js/firebase.js`, klucz witryny w `firebase/firebase-config.js` |
 | testy | `testy/README.md` (polecenia i co sprawdzają) |
@@ -284,6 +309,9 @@ włączone, na komputerze potrzebny jest zarejestrowany **token debugowania** �
 instrukcja w [`firebase/README.md`](firebase/README.md) („Testowanie na własnym komputerze”).
 
 ## Dane w Firestore
+
+To skrócony spis pól. Opis każdej czynności i jej zapisu, przykłady, konflikty i kopia:
+[`dokumentacja/Zapis_w_Firestore.md`](dokumentacja/Zapis_w_Firestore.md).
 
 Dane każdej kampanii są osobno, pod jej identyfikatorem (dla Iliac: `iliac`):
 
@@ -472,10 +500,10 @@ Przyjęte na tym etapie — każdą można zmienić:
 21. **Kampania przykładowa „Wzór”** (Twoja prośba; folder `kampanie/Template`,
     identyfikator `wzor`): **pierwsza na liście** (pierwszy wpis w `kampanie.json`) i od
     początku **widoczna dla graczy** — do prezentacji aplikacji; admin ukrywa ją jednym
-    kliknięciem. Trzy mapy (fantasy z miastem i osadami połączonymi traktami, plan
-    pałacu w stylu szkicu grozy, pole bitwy sci-fi), wszystkie widoczne, w kolorach
-    oryginału; 45 miejsc: 31 klikalnych od początku, 6 widocznych, ale nieklikalnych,
-    i 8 do odkrycia (po 2–3 na każdej mapie). Miejsce „Pałac Kruków” otwiera mapę
+    kliknięciem. Cztery mapy (fantasy z miastem i osadami połączonymi traktami, plan
+    pałacu w stylu szkicu grozy, pole bitwy sci-fi, wioska z obrazka JPG), wszystkie
+    widoczne, w kolorach oryginału; 56 miejsc: 40 klikalnych od początku, 7 widocznych,
+    ale nieklikalnych, i 9 do odkrycia (1–3 na każdej mapie). Miejsce „Pałac Kruków” otwiera mapę
     „Pałac” (przykład mapy szczegółowej). Rysunki zrobiono skryptami z
     `kampanie/Template/generator/` (pomoc dla kolejnych map); ich kopie są w
     `Template/Przyklady/`.
@@ -506,12 +534,19 @@ Przyjęte na tym etapie — każdą można zmienić:
     katalogu głównego), kopie przykładowych rysunków, zgłoszenia problemów
     (`Template/Problemy/`) i dziennik zmian (`Template/Changelog.md`) — do przekazania
     innemu agentowi razem z gotowym poleceniem (`Template/README.md`).
+27. **Mapy z obrazkiem** (Twoje decyzje z 2026-12-22, analiza:
+    [`Analizy/RozbudowaOMapyHybrydowe.md`](Analizy/RozbudowaOMapyHybrydowe.md)): obrazek
+    JPG albo PNG ze strefami kliknięcia; obrazka nie poprawiamy i niczego na nim nie
+    dorysowujemy; kolor zmienia tylko interfejs; przy klikalnych miejscach stałe małe
+    narożniki, a pełny obrys po najechaniu lub wybraniu. Pierwsza taka mapa — „Wioska” w
+    kampanii Wzór: jezioro, pole, chaty osobno i legowisko wilków do odkrycia. Chaty mają
+    neutralne nazwy, bo czyje są, wpisuje edytor w notatkach.
 
 ## Testy — co sprawdzono, a czego nie
 
 Sprawdzone automatycznie (szczegóły i polecenia: [`testy/README.md`](testy/README.md)):
 
-* **Testy jednostkowe** (Node, 29): format CSV (cudzysłowy, przecinki, nowe linie,
+* **Testy jednostkowe** (Node, 30): format CSV (cudzysłowy, przecinki, nowe linie,
   BOM), kodowanie typów Firestore, odczyt błędnych plików, partie po 500,
   wyszukiwanie bez polskich znaków, profile kont (Admin / Edytor / Gracz — tylko z pola `rola`),
   sesja (zapamiętanie na 30 dni bez hasła, tylko karta, wygasanie, stare wersje,
@@ -520,20 +555,22 @@ Sprawdzone automatycznie (szczegóły i polecenia: [`testy/README.md`](testy/REA
   kolory oryginału, pierwsze na liście; interfejs — zielony) oraz pola miejsc
   „widoczne” i „klikalne” (domyślne z manifestu, klikalne tylko widoczne, kropka i
   notatki przy zasłoniętym miejscu, podgląd gracza).
-* **Skrypty** (Python, 18): przygotowanie map — usuwanie materiału MG, przerwanie
+* **Skrypty i dokumenty** (Python, 47): przygotowanie map — usuwanie materiału MG, przerwanie
   przy śladach MG poza grupami `tylko-mg` (bez wypisywania ich treści), usuwanie
   każdego arkusza `<style>` z rysunku (także schowanego w grupie), raport nowych i
   brakujących miejsc, miejsca do odkrycia i grupy `data-nalezy-do` (także błędne);
   dla wszystkich kampanii z rejestru: raport bez uwag, mapy graczy bez śladów materiału
   MG i **aktualne** względem rysunków; kopie przykładów w `Template/Przyklady/`
-  identyczne z rysunkami kampanii „Wzór”.
+  identyczne z rysunkami kampanii „Wzór”; **mapy z obrazkiem** — przyjmowane i odrzucane
+  formaty, uszkodzone pliki, limity, proporcje, usuwanie metadanych (GPS) bez zmiany
+  pikseli, strefy; **publikacja** — czy żaden dokument nie zatrzyma strony na GitHub Pages.
 * **Reguły bazy w emulatorze Firestore** (28): każdy zapis i odczyt aplikacji
   (logowanie, lista kampanii, widoczność kampanii, notatki — także starsze z polem
   `kategoria`, ustawienia admina z widocznością zakładek, odkrywanie i zasłanianie
   miejsc, kopia i przywracanie) przechodzi; obce pola, za długie teksty, widoczność
   inna niż tak/nie, nieznane kolekcje (w tym usunięte `postep` i `powiazania`) i każda
   zmiana kont są odrzucane; partia przywracania z kontem zostaje odrzucona w całości.
-* **Cała aplikacja w przeglądarce** (Chromium, 96 kroków) na **udawanym Firebase**:
+* **Cała aplikacja w przeglądarce** (Chromium, 113 kroków) na **udawanym Firebase**:
   bez logowania nic nie widać (strona startowa bez nazw kampanii, strona kampanii
   przenosi do logowania i po nim wraca), trzy profile (Gracz tylko czyta — nawet z
   `DisplayName` „Skryba”, Edytor pisze — z dowolnym `DisplayName`, Admin ustawia),
@@ -547,7 +584,7 @@ Sprawdzone automatycznie (szczegóły i polecenia: [`testy/README.md`](testy/REA
   ukrywanie i odsłanianie każdej zakładki (bez paska na mapie), kolory bursztynowy,
   czerwony i kolory oryginału (mapa w kolorach rysunku, interfejs zielony; listy
   kolorów — „kolory oryginału” pierwsze i domyślne dla map), „podgląd gracza”,
-  kampania Wzór (pierwsza na liście, trzy mapy w kolorach oryginału, miejsca dostępne
+  kampania Wzór (pierwsza na liście, cztery mapy w kolorach oryginału, miejsca dostępne
   i ukryte, przejście z „Pałacu Kruków” do mapy „Pałac”, bez materiału MG),
   LOG admina (wpisy z godziną, najnowsze na górze, bez wyskakujących potwierdzeń,
   przetrwa odświeżenie, czyści się przyciskiem i przy wylogowaniu; przy błędach
@@ -572,6 +609,10 @@ Sprawdzone automatycznie (szczegóły i polecenia: [`testy/README.md`](testy/REA
   „PRZYWRÓĆ DOMYŚLNE”); **wolna sieć** (ustawienia admina spóźnione, brak połączenia,
   odmowa: Gracz i Edytor ani przez chwilę nie widzą zasłoniętego miejsca i ukrytej
   zakładki; po nadejściu ustawień otwiera się miejsce z adresu; admin nie czeka);
+  **mapy z obrazkiem** (kolory obrazka bez zmian przy każdym kolorze interfejsu, kliknięcia
+  tylko w strefy, obrys, klawiatura, przybliżanie, notatka i kropka na żywo, odkrywanie i
+  zasłanianie bez mignięcia, uszkodzony obrazek i ponowna próba, brak połączeń z obcymi
+  adresami, mapa Wioska, telefony i tablet);
   **telefony (iPhone 13, Pixel 5) i tablet (iPad Mini pionowo i poziomo)**:
   brak przewijania w bok (logowanie, listy kampanii, mapa, indeks na mapie i na
   zakładce Notatki, panel admina,
