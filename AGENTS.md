@@ -339,3 +339,9 @@ cd testy/reguly && npm install && npm test     # po każdej zmianie reguł lub z
   połączenia z prawdziwą bazą).
 * Po zmianach rysunków map obejrzyj podgląd (`node narzedzia/podglad_mapy.cjs …`, także
   z `--na-start`, gdy są miejsca do odkrycia).
+
+### Mapy z obrazkiem i dokumentacja
+
+12. Obrazków użytkownika (`Obraz_*.jpg`, `Obraz_*.png`) nie poprawiaj i niczego na nich nie dorysowuj, jeśli użytkownik o to nie prosi. Zasady, formaty i limity: `Template/Specyfikacja_rysunku_mapy.md`, rozdział 18.
+13. Po każdej zmianie stref kliknięcia albo obrazka obejrzyj podgląd `node narzedzia/podglad_mapy.cjs … --strefy` i pokaż go użytkownikowi — skrypt nie wykryje strefy leżącej obok budynku.
+14. Po zmianie działania aplikacji, zapisu w bazie albo sposobu dodawania map zaktualizuj w tej samej zmianie `dokumentacja/Jak_dziala_aplikacja.md`, `dokumentacja/Zapis_w_Firestore.md` i `dokumentacja/Dodawanie_map_i_miejsc.md`.
