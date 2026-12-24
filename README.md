@@ -86,6 +86,8 @@ opis: [`kampanie/Template/README.md`](kampanie/Template/README.md).
   zamknięciu przeglądarki. Błędy nadal pokazują się na ekranie (najwyżej dwa naraz).
 * **Telefon, tablet, komputer** — przesuwanie palcem, szczypanie, kółko myszy,
   obsługa klawiaturą; bez przewijania strony na boki.
+* **Instalacja na telefonie** — na Androidzie można zainstalować stronę jako aplikację
+  „Notatki RPG” albo utworzyć do niej skrót. Aplikacja działa tylko z internetem.
 * **Wiele kampanii** — każda w osobnym folderze w `kampanie/`.
 
 ## Pierwsze uruchomienie — krok po kroku
@@ -159,6 +161,18 @@ analiza takiej blokady dla kont admina i edytora: [`Analizy/Blokada_kont.md`](An
 
 ## Jak tego używać
 
+**Instalacja na Androidzie:** otwórz stronę w Chrome → menu **⋮** → **Dodaj do ekranu
+głównego** (w niektórych wersjach „Zainstaluj aplikację”) i wybierz:
+
+* **Zainstaluj** — „Notatki RPG” działają jak zwykła aplikacja: własna ikona, własne okno
+  bez paska adresu, miejsce na liście aplikacji;
+* **Utwórz skrót** — sama ikona na ekranie, która otwiera stronę w Chrome.
+
+W obu przypadkach potrzebny jest internet, a nowe wersje aplikacji pojawiają się same — nic
+nie trzeba instalować ponownie. Zapamiętane logowanie z Chrome działa też w zainstalowanej
+aplikacji. Gdy przy „Zainstaluj” jest napis „Nie można zainstalować tej aplikacji”, odśwież
+stronę i otwórz menu jeszcze raz.
+
 **Mapa:** przeciągnij (myszą albo palcem), żeby przesunąć; kółko myszy albo dwa
 palce — przybliżanie; przyciski `+` `−` `⌂` (⌂ = widok początkowy); podwójne
 kliknięcie w tło też wraca do widoku początkowego. Z klawiatury: Tab przechodzi
@@ -212,10 +226,11 @@ i na liście kampanii. Przycisk WYCZYŚĆ opróżnia log.
 NotatkiRPG/
 ├── index.html                 strona startowa: logowanie, potem wybór kampanii
 ├── kampania.html              strona kampanii (?k=iliac): notatki, mapy, admin
+├── manifest.webmanifest       instalacja i skrót na telefonie: nazwa „Notatki RPG”, ikony, kolory
 ├── kampanie.json              rejestr kampanii (id, nazwa, folder, widocznaDomyslnie); kolejność = kolejność na liście
 ├── aplikacja/                 wspólny kod aplikacji
 │   ├── css/slate.css          wygląd Data-Slate (motywy zielony / bursztynowy / czerwony / kolory oryginału)
-│   ├── grafika/ikona.svg      ikona karty przeglądarki
+│   ├── grafika/               ikona.svg — ikona karty przeglądarki; ikona-….png — ikony aplikacji na telefonie (robi je skrypt)
 │   └── js/                    moduły ES (opis niżej)
 ├── firebase/                  firebase-config.js, firestore.rules, README.md (reguły, App Check)
 ├── kampanie/                  kampanie — każda w osobnym folderze
@@ -229,7 +244,7 @@ NotatkiRPG/
 │   ├── Problemy/              zgłoszenia problemów z mechanizmem map (RRRR-MM-DD_Opis.md)
 │   ├── Changelog.md           dziennik zmian wzoru
 │   └── README.md              co jest w folderze, polecenie do wklejenia innemu agentowi
-├── narzedzia/                 skrypt przygotowania map, podgląd map i stref, czyszczenie obrazków, szablon kampanii
+├── narzedzia/                 skrypt przygotowania map, podgląd map i stref, czyszczenie obrazków, ikony aplikacji, szablon kampanii
 ├── testy/                     testy automatyczne (jednostkowe, skryptów, reguł bazy, całej aplikacji)
 ├── dokumentacja/              dokładne opisy i materiały pomocnicze:
 │   ├── Jak_dziala_aplikacja.md     działanie aplikacji krok po kroku
@@ -277,6 +292,7 @@ ją dezaktualizuje (nowy plik, przeniesiona funkcja, nowa ścieżka).
 | kolejność kampanii na liście | kolejność wpisów w `kampanie.json` (zmiana z aplikacji — analiza: `Analizy/Kolejnosc.md`) |
 | kolory map i interfejsu (domyślne, lista) | `MOTYWY`, `MOTYW_DOMYSLNY` (interfejs), `MOTYW_MAPY_DOMYSLNY` (mapy) w `aplikacja/js/konfiguracja.js`; wybór w `aplikacja/js/stan.js`; motywy także w `slate.css` i w skrypcie map (muszą się zgadzać — pilnuje test) |
 | wygląd | `aplikacja/css/slate.css` |
+| instalacja i skrót na telefonie (nazwa, ikony, kolory) | `manifest.webmanifest`; odnośnik do niego i `theme-color` w `index.html` i `kampania.html`; ikony PNG: po zmianie `aplikacja/grafika/ikona.svg` uruchom `node narzedzia/przygotuj_ikony.cjs`; pilnuje `testy/test_instalacja.py`. Bez service workera (aplikacja działa tylko online) — powód: `dokumentacja/Jak_dziala_aplikacja.md`, rozdział 21 |
 | zachowanie mapy (przesuwanie, dotyk, strefy kliknięcia) | `aplikacja/js/mapa.js` |
 | logowanie, lista kampanii (widoczność kampanii) | `aplikacja/js/start.js`, `logowanie.js`; profile i dostęp do kampanii: `sesja.js` |
 | zakładki, przepływ strony kampanii | `aplikacja/js/kampania.js` |
@@ -555,7 +571,7 @@ Sprawdzone automatycznie (szczegóły i polecenia: [`testy/README.md`](testy/REA
   kolory oryginału, pierwsze na liście; interfejs — zielony) oraz pola miejsc
   „widoczne” i „klikalne” (domyślne z manifestu, klikalne tylko widoczne, kropka i
   notatki przy zasłoniętym miejscu, podgląd gracza).
-* **Skrypty i dokumenty** (Python, 47): przygotowanie map — usuwanie materiału MG, przerwanie
+* **Skrypty i dokumenty** (Python, 50): przygotowanie map — usuwanie materiału MG, przerwanie
   przy śladach MG poza grupami `tylko-mg` (bez wypisywania ich treści), usuwanie
   każdego arkusza `<style>` z rysunku (także schowanego w grupie), raport nowych i
   brakujących miejsc, miejsca do odkrycia i grupy `data-nalezy-do` (także błędne);
@@ -563,14 +579,15 @@ Sprawdzone automatycznie (szczegóły i polecenia: [`testy/README.md`](testy/REA
   MG i **aktualne** względem rysunków; kopie przykładów w `Template/Przyklady/`
   identyczne z rysunkami kampanii „Wzór”; **mapy z obrazkiem** — przyjmowane i odrzucane
   formaty, uszkodzone pliki, limity, proporcje, usuwanie metadanych (GPS) bez zmiany
-  pikseli, strefy; **publikacja** — czy żaden dokument nie zatrzyma strony na GitHub Pages.
+  pikseli, strefy; **publikacja** — czy żaden dokument nie zatrzyma strony na GitHub Pages;
+  **instalacja na telefonie** — nazwa, strona startowa i ikony w manifeście aplikacji.
 * **Reguły bazy w emulatorze Firestore** (28): każdy zapis i odczyt aplikacji
   (logowanie, lista kampanii, widoczność kampanii, notatki — także starsze z polem
   `kategoria`, ustawienia admina z widocznością zakładek, odkrywanie i zasłanianie
   miejsc, kopia i przywracanie) przechodzi; obce pola, za długie teksty, widoczność
   inna niż tak/nie, nieznane kolekcje (w tym usunięte `postep` i `powiazania`) i każda
   zmiana kont są odrzucane; partia przywracania z kontem zostaje odrzucona w całości.
-* **Cała aplikacja w przeglądarce** (Chromium, 113 kroków) na **udawanym Firebase**:
+* **Cała aplikacja w przeglądarce** (Chromium, 114 kroków) na **udawanym Firebase**:
   bez logowania nic nie widać (strona startowa bez nazw kampanii, strona kampanii
   przenosi do logowania i po nim wraca), trzy profile (Gracz tylko czyta — nawet z
   `DisplayName` „Skryba”, Edytor pisze — z dowolnym `DisplayName`, Admin ustawia),
@@ -658,6 +675,9 @@ Sprawdzone automatycznie (szczegóły i polecenia: [`testy/README.md`](testy/REA
      „ODKRYJ” — u Gracza jaskinia pojawia się od razu z napisem „Nowe odkrycie…”.
      Zaznacz ◈ — Gracz może ją kliknąć. Odznacz 👁 — znika u Gracza, a ◈ odznacza się
      samo. Na koniec „PRZYWRÓĆ DOMYŚLNE” przy mapie Kraina w zakładce ADMIN.
+* **Instalacji na prawdziwym Androidzie** — test sprawdza tylko, że Chromium na komputerze nie
+  widzi przeszkód do instalacji. Po publikacji: Chrome → menu ⋮ → Dodaj do ekranu głównego —
+  „Zainstaluj” i „Utwórz skrót” powinny być dostępne, z nazwą „Notatki RPG”.
 * **Prawdziwych telefonów i tabletów** — testy używały emulacji w Chromium. Warto
   sprawdzić przesuwanie i szczypanie na telefonie i tablecie przy stole.
 

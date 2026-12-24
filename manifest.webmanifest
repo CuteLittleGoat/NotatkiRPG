@@ -1,0 +1,17 @@
+{
+  "id": "/NotatkiRPG/",
+  "name": "Notatki RPG",
+  "short_name": "Notatki RPG",
+  "description": "Notatki drużyny i interaktywne mapy kampanii RPG.",
+  "lang": "pl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#020b05",
+  "theme_color": "#020b05",
+  "icons": [
+    { "src": "aplikacja/grafika/ikona-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "aplikacja/grafika/ikona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "aplikacja/grafika/ikona-maska-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

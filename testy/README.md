@@ -8,6 +8,7 @@ Polecenia uruchamiaj z katalogu głównego repozytorium.
 | skrypt map i mapy graczy wszystkich kampanii z rejestru (bez śladów materiału MG, zgodne z manifestem, aktualne względem rysunków), miejsca do odkrycia i `data-nalezy-do`, kopie przykładów w `Template/Przyklady/` | `python3 -m unittest discover -s testy -p "test_*.py" -v` | Python 3.9+ |
 | mapy z obrazkiem: formaty, uszkodzone pliki, limity, usuwanie metadanych, strefy (`test_obrazy.py`) | uruchamia się tym samym poleceniem co wyżej | Python 3.9+ |
 | **publikacja strony**: czy żaden dokument nie zatrzyma GitHub Pages (`test_publikacja.py`) | jw. | Python 3.9+, Git |
+| **instalacja na telefonie**: nazwa, strona startowa i ikony w `manifest.webmanifest` (`test_instalacja.py`) | jw. | Python 3.9+ |
 | cała aplikacja w przeglądarce (komputer, telefony, tablet) | `node testy/e2e/uruchom.cjs` | pakiet `playwright` + Chromium |
 | reguły bazy (`firebase/firestore.rules`) w emulatorze Firestore | `cd testy/reguly && npm install && npm test` | Node 20+, Java 11+ (pakiety instaluje `npm install` w tym folderze) |
 

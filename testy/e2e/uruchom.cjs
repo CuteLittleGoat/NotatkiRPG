@@ -197,6 +197,35 @@ async function bezPrzewijaniaWBok(strona) {
     await s.screenshot({ path: path.join(WYNIKI, "01_start.png") });
   });
 
+  await krok("instalacja: przeglądarka uznaje stronę za możliwą do zainstalowania jako „Notatki RPG”", async () => {
+    // Pełne Chromium ze zwykłym (nie prywatnym) profilem: uproszczona przeglądarka testowa nie
+    // sprawdza instalacji i zawsze odpowiada „bez przeszkód”.
+    const zwykla = await chromium.launchPersistentContext("", { channel: "chromium" });
+    try {
+      await zwykla.route((u) => !u.href.startsWith(ADRES), (r) => r.abort());
+      const przeszkody = async () => {
+        const strona = await zwykla.newPage();
+        await strona.goto(`${ADRES}/index.html`);
+        const cdp = await zwykla.newCDPSession(strona);
+        const { installabilityErrors } = await cdp.send("Page.getInstallabilityErrors");
+        const { data } = await cdp.send("Page.getAppManifest");
+        await strona.close();
+        return { bledy: installabilityErrors.map((x) => x.errorId).join(), nazwa: data ? JSON.parse(data).name : "" };
+      };
+      const wynik = await przeszkody();
+      zalozenie(wynik.bledy === "", `strony nie da się zainstalować: ${wynik.bledy}`);
+      zalozenie(wynik.nazwa === "Notatki RPG", `zła nazwa aplikacji: ${wynik.nazwa}`);
+      // Próba kontrolna: bez manifestu przeglądarka musi zgłosić przeszkodę.
+      await zwykla.route(/\/index\.html$/, async (r) => {
+        const odp = await r.fetch();
+        await r.fulfill({ response: odp, body: (await odp.text()).replace(/<link rel="manifest"[^>]*>/, "") });
+      });
+      zalozenie((await przeszkody()).bledy === "no-manifest", "przeglądarka testowa nie sprawdza możliwości instalacji");
+    } finally {
+      await zwykla.close();
+    }
+  });
+
   await krok("bez logowania: strona kampanii przekierowuje do logowania (bez nazwy i map)", async () => {
     await s.goto(`${ADRES}/kampania.html?k=iliac#okolice`);
     await s.waitForURL(/index\.html\?k=iliac#okolice$/);

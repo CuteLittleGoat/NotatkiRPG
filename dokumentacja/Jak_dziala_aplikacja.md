@@ -33,6 +33,7 @@ Powiązane dokumenty:
 18. [Komunikaty na ekranie](#18-komunikaty-na-ekranie)
 19. [Jak zmiany w repozytorium trafiają na stronę](#19-jak-zmiany-w-repozytorium-trafiają-na-stronę)
 20. [Czego aplikacja nie robi](#20-czego-aplikacja-nie-robi)
+21. [Instalacja na telefonie](#21-instalacja-na-telefonie)
 
 ## 1. Z czego składa się aplikacja
 
@@ -47,7 +48,8 @@ Porównanie: strona to **wydrukowana plansza do gry**, a baza to **kartki przykl
 niej w trakcie gry**. Wymiana planszy (nowa wersja mapy) nie rusza kartek. Każda kartka
 jest przypięta do miejsca po jego stałym identyfikatorze, nie po nazwie.
 
-Całość działa w przeglądarce. Nie ma osobnego serwera ani programu do instalowania.
+Całość działa w przeglądarce. Nie ma osobnego serwera ani programu ze sklepu. Na
+telefonie stronę można zainstalować jako aplikację (rozdział 21).
 
 > **Dla programisty:** statyczny HTML/CSS i moduły ES bez kroku budowania; `index.html` →
 > `aplikacja/js/start.js`, `kampania.html` → `uruchom-kampanie.js` → `kampania.js`.
@@ -413,3 +415,28 @@ niefortunnym zestawem znaków) chroni test publikacji — [`testy/README.md`](..
 * **Nie zapisuje map ani nazw miejsc w bazie** — są w plikach.
 * **Nie robi kopii sama** (poza kopią tuż przed przywracaniem). Rób ją po każdej sesji.
 * **Nie działa bez internetu** od początku; już otwarta mapa zostaje na ekranie.
+
+## 21. Instalacja na telefonie
+
+W Chrome na Androidzie: menu **⋮** → **Dodaj do ekranu głównego**. Do wyboru są:
+
+| | Zainstaluj | Utwórz skrót |
+|---|---|---|
+| ikona „Notatki RPG” na ekranie | ✔ | ✔ |
+| otwiera się | we własnym oknie, bez paska adresu | w Chrome |
+| jest na liście aplikacji telefonu | ✔ | — |
+| wymaga internetu | ✔ | ✔ |
+
+* To nadal **ta sama strona** — ta sama baza, konta i mapy. Zapamiętane logowanie z Chrome
+  działa też w zainstalowanej aplikacji.
+* Nowej wersji nie trzeba instalować: aplikacja za każdym razem pobiera aktualną stronę.
+  Tylko zmiana nazwy albo ikony może dotrzeć na telefon z opóźnieniem.
+* Zainstalowana aplikacja zawsze otwiera się na stronie startowej (lista kampanii).
+* Bez internetu aplikacja się nie otworzy — Chrome pokaże informację o braku połączenia.
+* Odinstalowanie — jak każdej aplikacji. Notatki zostają w bazie.
+
+> **Dla programisty:** `manifest.webmanifest` (odnośnik w `index.html` i `kampania.html`),
+> ikony PNG robi `narzedzia/przygotuj_ikony.cjs`. Service workera celowo nie ma: Chrome nie
+> wymaga go do instalacji, a aplikacja działa tylko online. Nie działałby też trwale — strona
+> główna WrathAndGlory leży pod tym samym adresem `cutelittlegoat.github.io` i przy każdym
+> otwarciu wyrejestrowuje wszystkie service workery z tego adresu.
